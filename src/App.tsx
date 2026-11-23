@@ -686,6 +686,60 @@ const sideItems: MenuItem[] = [
 ];
 
 const beverageItems: MenuItem[] = [
+  {
+    name: 'Fountain Soda (Medium 20 oz)',
+    price: '$2.99',
+    calories: '150 cal',
+    description: 'Any fountain flavor: Pepsi, Diet Coke, Sprite, Dr Pepper, Mountain Dew, Orange Soda, Pink Lemonade',
+  },
+  {
+    name: 'Fountain Soda (Large 32 oz)',
+    price: '$3.25',
+    calories: '240 cal',
+    description: 'Any fountain flavor: Pepsi, Diet Coke, Sprite, Dr Pepper, Mountain Dew, Orange Soda, Pink Lemonade',
+  },
+  {
+    name: 'Unsweetened Black Tea',
+    price: '$2.99',
+    calories: '0 cal',
+    description: 'Groves Best fresh brewed black tea',
+  },
+  {
+    name: 'Sweet Black Tea',
+    price: '$2.99',
+    calories: '110 cal',
+    description: 'Groves Best fresh brewed sweet tea',
+  },
+  {
+    name: 'Raspberry Tea',
+    price: '$2.99',
+    calories: '120 cal',
+    description: 'Groves Best brewed raspberry tea',
+  },
+  {
+    name: 'Strawberry Lemonade',
+    price: '$3.49',
+    calories: '150 cal',
+    description: "Craft '62 pure cane beverage",
+  },
+  {
+    name: 'Filtered Ice Water',
+    price: '$0.00',
+    calories: '0 cal',
+    description: 'Crisp filtered ice water',
+  },
+  {
+    name: 'Mango Lassi',
+    price: '$3.99',
+    calories: '210 cal',
+    description: 'Traditional creamy sweet yogurt drink blended with ripe Alphonso mango.',
+  },
+  {
+    name: 'Rose Lassi',
+    price: '$3.99',
+    calories: '200 cal',
+    description: 'Fragrant chilled sweet yogurt drink infused with delicate rose syrup.',
+  },
   { name: 'Sprite', price: '$2.99 | $3.25', calories: '140 cal', description: 'Crisp lemon-lime sparkling fountain soda served chilled over ice.' },
   { name: 'Coca-Cola', price: '$2.99 | $3.25', calories: '140 cal', description: 'Classic crisp fountain Coca-Cola served chilled over ice.' },
   { name: 'Diet Coke', price: '$2.99 | $3.25', calories: '0 cal', description: 'Crisp, refreshing zero-calorie Diet Coke served over ice.' },
@@ -1579,96 +1633,6 @@ function VineDecor({ className = "", light = false, flip = false }: { className?
   );
 }
 
-function PromoPopupModal({
-  isOpen,
-  onClose,
-}: {
-  isOpen: boolean;
-  onClose: () => void;
-}) {
-  const [copied, setCopied] = useState(false);
-
-  if (!isOpen) return null;
-
-  const handleCopyCode = () => {
-    try {
-      navigator.clipboard?.writeText('JustDashIt');
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2400);
-    } catch {
-      // fallback
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2400);
-    }
-  };
-
-  return (
-    <div
-      className="promo-popup-backdrop"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-label="DoorDash Special Offer: Get $5 Off your first delivery of $15 or more"
-    >
-      <div
-        className="promo-popup-card promo-doordash-card"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button
-          className="promo-popup-close-btn"
-          onClick={onClose}
-          aria-label="Close special offer"
-          title="Close (Esc)"
-        >
-          <X size={20} />
-        </button>
-
-        <div className="promo-popup-image-wrap">
-          <img
-            src="/assets/images/promo_doordash_offer.jpg"
-            alt="DoorDash Special Offer - Get $5 Off your first delivery of $15 or more. Use promo code JustDashIt at checkout."
-            className="promo-popup-img"
-          />
-        </div>
-
-        <div className="promo-popup-footer doordash-popup-footer">
-          <div className="doordash-promo-code-box">
-            <span className="code-label">PROMO CODE AT CHECKOUT:</span>
-            <div className="code-badge-wrap">
-              <span className="code-highlight">JustDashIt</span>
-              <button 
-                type="button" 
-                className="code-copy-btn" 
-                onClick={handleCopyCode}
-                title="Click to copy promo code"
-              >
-                {copied ? '✓ COPIED!' : 'COPY CODE'}
-              </button>
-            </div>
-          </div>
-          <div className="promo-popup-actions">
-            <a
-              href="https://www.doordash.com/search/store/dasari%20fusion%20grill/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="promo-popup-order-btn doordash-btn"
-              onClick={onClose}
-            >
-              ORDER ON DOORDASH <ArrowRight size={16} />
-            </a>
-            <button
-              className="promo-popup-dismiss-btn"
-              onClick={onClose}
-            >
-              Dismiss
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function SectionIntro({ eyebrow, title, copy, light = false }: { eyebrow?: string; title: string; copy?: string; light?: boolean }) {
   return (
     <div className="section-intro">
@@ -1684,8 +1648,6 @@ function App() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedMap, setSelectedMap] = useState<'google' | 'apple'>('google');
-  // Instant DoorDash promo popup on website load
-  const [promoOpen, setPromoOpen] = useState(true);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 32);
@@ -1693,17 +1655,7 @@ function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close promo popup with Escape key
-  useEffect(() => {
-    if (!promoOpen) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setPromoOpen(false);
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [promoOpen]);
-
-  return <div id="top" className="app"><LoadingScreen /><PromoPopupModal isOpen={promoOpen} onClose={() => setPromoOpen(false)} /><Header scrolled={scrolled} onMenuToggle={setMenuOpen} />
+  return <div id="top" className="app"><LoadingScreen /><Header scrolled={scrolled} onMenuToggle={setMenuOpen} />
     <main>
       <section className="hero"><div className="hero-bg"><img src="/assets/images/hero_farm_mountains_bg.jpg" alt="Dasari Fusion Grill farm feast with rotisserie machine, Indian mountains, and table spread" /></div><div className="hero-overlay" /><div className="hero-content"><p className="eyebrow hero-eyebrow">INDIAN FUSION · INDIAN FLAVORS · BOWLS · NAAN</p><h1><span>DASARI</span><em>FUSION GRILL</em></h1><p className="hero-subtitle">AUTHENTIC INDIAN FLAVORS.<br />BUILT YOUR WAY.</p><p className="hero-body">Slow-roasted and spice-simmered.</p></div><div className="hero-mark">EST. IN FLAVOR<br /><span>01</span></div></section>
 
