@@ -99,7 +99,7 @@ function TempleWireframe({ className = "", light = false }: { className?: string
   );
 }
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Flame, Leaf, MapPin, Menu, X } from 'lucide-react';
 import {
   PuneFloralBorder,
@@ -169,7 +169,7 @@ function LoadingScreen() {
   );
 }
 
-function Header({ scrolled, onMenuToggle }: { scrolled: boolean; onMenuToggle?: (open: boolean) => void }) {
+function Header({ scrolled, pastHero, onMenuToggle }: { scrolled: boolean; pastHero: boolean; onMenuToggle?: (open: boolean) => void }) {
   const { text, items, media } = useEditableFields();
 
   const [open, setOpen] = useState(false);
@@ -186,7 +186,7 @@ function Header({ scrolled, onMenuToggle }: { scrolled: boolean; onMenuToggle?: 
     onMenuToggle?.(false);
   };
   return (
-    <header className={`site-header ${scrolled ? 'header-scrolled' : ''} ${open ? 'header-menu-open' : ''}`}>
+    <header className={`site-header ${scrolled ? 'header-scrolled' : ''} ${pastHero ? 'header-past-hero' : ''} ${open ? 'header-menu-open' : ''}`}>
       <div className="header-inner">
         <Logo light />
         <nav>
@@ -434,7 +434,8 @@ function handlePreviewLink(event: React.MouseEvent<HTMLDivElement>) {
 export function OriginalLayout({children}: {children: React.ReactNode}) {
   const { text, media, items, appearance } = useEditableFields();
   const preview = useSitePreview();
-  const [scrolled, setScrolled] = useState(false);
+  const mainRef = useRef<HTMLElement>(null);
+  const [scrollPosition, setScrollPosition] = useState<'top' | 'hero' | 'past-hero'>('top');
   const [menuOpen, setMenuOpen] = useState(false);
   const mapsUrl = text("google-maps");
   const storePhone = text("phone");
@@ -442,10 +443,22 @@ export function OriginalLayout({children}: {children: React.ReactNode}) {
   const phoneHref = "tel:" + storePhone.replace(/[^+\d]/g, "");
   const emailHref = "mailto:" + storeEmail;
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32);
+    if (preview) return;
+    const onScroll = () => {
+      const firstSection = mainRef.current?.firstElementChild;
+      const pastHero = firstSection?.getAttribute('data-block') === 'hero'
+        ? firstSection.getBoundingClientRect().bottom <= 0
+        : window.scrollY >= window.innerHeight;
+      setScrollPosition(pastHero ? 'past-hero' : window.scrollY > 32 ? 'hero' : 'top');
+    };
+    onScroll();
     window.addEventListener("scroll", onScroll, {passive: true});
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [preview]);
   return <div
     id="top"
     className="app"
@@ -455,8 +468,8 @@ export function OriginalLayout({children}: {children: React.ReactNode}) {
     onAuxClickCapture={preview ? handlePreviewLink : undefined}
   >
     {!preview && <LoadingScreen />}
-    <Header scrolled={scrolled} onMenuToggle={setMenuOpen} />
-    <main>{children}</main>
+    <Header scrolled={scrollPosition !== 'top'} pastHero={scrollPosition === 'past-hero'} onMenuToggle={setMenuOpen} />
+    <main ref={mainRef}>{children}</main>
     <footer className="footer">
       <PuneFloralBorder color="#d4a74a" opacity={0.3} className="footer-pune-border" />
       <div className="footer-top">

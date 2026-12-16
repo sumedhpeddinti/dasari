@@ -20,7 +20,7 @@ button { font: inherit; }
   z-index: 200;
   color: var(--cream);
   background: var(--espresso);
-  transition: background .3s, color .3s, box-shadow .3s;
+  transition: background .3s, color .3s, box-shadow .3s, transform .22s ease-out, visibility 0s;
   overflow: hidden;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 1px 0 rgba(212, 167, 74, 0.3);
 }
@@ -45,6 +45,15 @@ button { font: inherit; }
 }
 .header-scrolled::before {
   opacity: 0.35;
+}
+.site-header.header-past-hero:not(:has(:focus-visible)) {
+  transform: translateY(-100%);
+  visibility: hidden;
+  pointer-events: none;
+  transition-delay: 0s, 0s, 0s, 0s, .22s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header, .site-header.header-past-hero:not(:has(:focus-visible)) { transition: none; }
 }
 .header-inner { max-width: 1320px; margin: auto; padding: 12px 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; position: relative; z-index: 1; }
 .logo { display: inline-flex; align-items: center; text-decoration: none; border: none; background: transparent; }
@@ -1227,6 +1236,12 @@ h2 i { color: var(--terracotta); font-weight: 600; }
 /* ─── TABLET (≤ 900px) ─────────────────────────────────────── */
 @media (max-width: 900px) {
   /* Header */
+  .site-header.header-past-hero.header-menu-open {
+    transform: none;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
   .site-header nav, .header-actions { display: none; }
   .mobile-header-actions { display: flex; align-items: center; gap: 8px; }
   .mobile-halal-badge, .menu-toggle {
