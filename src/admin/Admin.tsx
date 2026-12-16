@@ -1,6 +1,6 @@
 import { Puck } from '@puckeditor/core';
 import { ArrowUpRight, Check, LogOut } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { ApiError, jsonRequest, request, type SavedSite } from '../content/api';
 import { siteDataSchema, type SiteData } from '../content/model';
 import { puckConfig } from '../content/puck-config';
@@ -93,8 +93,9 @@ function Editor({ initial, onReload, onSignOut }: { initial: SavedSite; onReload
   const savePending = useRef(false);
   const confirmPublish = useRef<HTMLDialogElement>(null);
   const publishData = useRef<unknown>(null);
+  const savedDraft = useMemo(() => JSON.stringify(siteDataSchema.parse(version.draft)), [version.draft]);
   const validatedWorking = siteDataSchema.safeParse(working);
-  const draftChanged = !validatedWorking.success || JSON.stringify(validatedWorking.data) !== JSON.stringify(version.draft);
+  const draftChanged = !validatedWorking.success || JSON.stringify(validatedWorking.data) !== savedDraft;
 
   useEffect(() => {
     function onExit(event: BeforeUnloadEvent) {
