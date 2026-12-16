@@ -1180,6 +1180,20 @@ function SectionIntro({ eyebrow, title, copy, light = false }: { eyebrow?: strin
   );
 }
 
+function handlePreviewLink(event: React.MouseEvent<HTMLDivElement>) {
+  const target = event.target as Element;
+  const href = target.closest?.('a[href]')?.getAttribute('href');
+  if (href == null) return;
+
+  // Fragment links in a srcdoc frame can resolve to the enclosing admin URL.
+  event.preventDefault();
+  if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (href.startsWith('#') || href.startsWith('/#')) {
+    const id = href.slice(href.indexOf('#') + 1);
+    event.currentTarget.ownerDocument.getElementById(id)?.scrollIntoView({ block: 'start' });
+  }
+}
+
 export function OriginalLayout({children}: {children: React.ReactNode}) {
   const { text, media, items, appearance } = useEditableFields();
   const preview = useSitePreview();
@@ -1195,7 +1209,14 @@ export function OriginalLayout({children}: {children: React.ReactNode}) {
     window.addEventListener("scroll", onScroll, {passive: true});
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  return <div id="top" className="app" data-site-preview={preview} style={themeStyle(appearance)}>
+  return <div
+    id="top"
+    className="app"
+    data-site-preview={preview}
+    style={themeStyle(appearance)}
+    onClickCapture={preview ? handlePreviewLink : undefined}
+    onAuxClickCapture={preview ? handlePreviewLink : undefined}
+  >
     {!preview && <LoadingScreen />}
     <Header scrolled={scrolled} onMenuToggle={setMenuOpen} />
     <main>{children}</main>
