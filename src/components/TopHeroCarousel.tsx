@@ -1,111 +1,27 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { ChevronLeft, ChevronRight, ArrowRight, Flame, Clock, MapPin, Sparkles } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowRight, Flame, MapPin } from 'lucide-react';
 import { FloralFleuronDivider } from './FloralMotifs';
+import { useEditableFields, useSitePreview } from '../content/site-context';
+import { imageProps, type ContentItem } from '../content/model';
 
-interface HeroSlide {
-  id: string;
-  image: string;
-  title: string;
-  subtitle: string;
-  alt: string;
-  badge: string;
-  ctaText: string;
-  ctaLink: string;
-}
-
-const HERO_SLIDES: HeroSlide[] = [
-  {
-    id: 'hyderabadi-biryani-coming-soon',
-    image: '/assets/images/hero_banner_hyderabadi_biryani.jpg',
-    title: 'Real Hyderabadi Fry Piece Biryani',
-    subtitle: 'Coming Soon · Straight from my Home · Hyderabad to Akron',
-    alt: 'Real Hyderabadi Fry Piece Biryani Coming Soon to Dasari Fusion Grill South Indian Restaurant Akron Ohio',
-    badge: 'COMING SOON · SPECIAL ANNOUNCEMENT',
-    ctaText: 'COMING SOON',
-    ctaLink: '#menu'
-  },
-  {
-    id: 'indian-curry-bowls-menu',
-    image: '/assets/images/hero_banner_indian_curry_bowls.jpg',
-    title: 'Indian Curry Bowls with Tandoori Bread',
-    subtitle: 'Chicken Tikka · Butter Chicken · Chicken Korma · Paneer Tikka · Chana Masala · Saag Paneer · $12.99',
-    alt: 'Dasari Fusion Grill Indian Curry Bowls with Fresh Tandoori Bread and White Basmati Rice - $12.99',
-    badge: 'ALL BOWLS $12.99 · TANDOORI BREAD INCLUDED',
-    ctaText: 'EXPLORE BOWLS',
-    ctaLink: '#menu'
-  },
-  {
-    id: 'curry-bowl-combo-special',
-    image: '/assets/images/promo_curry_bowl_combo.jpg',
-    title: 'Indian Curry Bowl Combo · Only $14.99',
-    subtitle: 'Any Curry Bowl + Tandoor Bread + White Basmati Rice + Drink · Only $14.99',
-    alt: 'Dasari Fusion Grill Indian Curry Bowl Combo: Any Curry Bowl + Tandoor Bread + White Basmati Rice + Drink for Only $14.99',
-    badge: 'COMBO SPECIAL · $14.99',
-    ctaText: 'EXPLORE COMBO',
-    ctaLink: '#menu'
-  },
-  {
-    id: 'crazy-crispy-chicken-combos',
-    image: '/assets/images/hero_banner_crazy_crispy_chicken.jpg',
-    title: 'Crazy Crispy Chicken Combos',
-    subtitle: 'Includes Crispy Chicken + Crispy Fries + Any Drink + Garlic Mayonnaise · From $10.99',
-    alt: 'Dasari Fusion Grill Crazy Crispy Chicken Combos: 4 Piece $10.99, 6 Piece $14.99, 8 Piece $18.99 with Crispy Fries, Any Drink and Garlic Mayonnaise',
-    badge: 'NEW SPECIAL · CRISPY CHICKEN COMBOS',
-    ctaText: 'EXPLORE COMBOS',
-    ctaLink: '#crispy-chicken-combos'
-  },
-  {
-    id: 'rotisserie-order',
-    image: '/assets/images/hero_banner_1.png',
-    title: 'Rotisserie Chicken',
-    subtitle: 'Slow-Roasted · Indian Spiced · Fire Grilled',
-    alt: 'Dasari Fusion Grill Rotisserie Chicken with bold flavors, fresh ingredients, chutneys and naan',
-    badge: 'SIGNATURE SPECIAL',
-    ctaText: 'ORDER NOW',
-    ctaLink: '#menu'
-  },
-  {
-    id: 'rotisserie-flame',
-    image: '/assets/images/hero_banner_2.png',
-    title: 'Fresh Tandoori Naan & Rotisserie',
-    subtitle: 'Flames Roasting · Garlic Butter Naan Baked to Order',
-    alt: 'Dasari Fusion Grill rotisserie oven with flame-roasted chickens and freshly baked tandoori naan',
-    badge: 'FRESH-BAKED DAILY',
-    ctaText: 'EXPLORE MENU',
-    ctaLink: '#chef-select'
-  },
-  {
-    id: 'feast-spread',
-    image: '/assets/images/hero_banner_3.png',
-    title: 'Great Food Better Together',
-    subtitle: 'Curry Bowls · Biryani · Dal Tadka · Family Feasts',
-    alt: 'Dasari Fusion Grill Indian feast table spread with rotisserie chicken, biryani, curries, lentils and naan',
-    badge: 'FAMILY & CATERING',
-    ctaText: 'INDIAN CURRY BOWLS',
-    ctaLink: '#menu'
-  },
-  {
-    id: 'flavor-fire-fresh',
-    image: '/assets/images/hero_banner_4.png',
-    title: 'Flavor · Fire · Fresh',
-    subtitle: 'Bowls, Fresh Tandoori Naan, Succulent Carved Chicken Plates',
-    alt: 'Dasari Fusion Grill Rotisserie Chicken platter, sliced roasted chicken and fresh tandoori naan',
-    badge: 'CHEF PICKS',
-    ctaText: 'SEE POPULAR PICKS',
-    ctaLink: '#popular'
-  }
-];
-
-const AUTOPLAY_INTERVAL = 4500; // 4.5 seconds
+const AUTOPLAY_INTERVAL = 4500;
 
 export function TopHeroCarousel() {
+  const fields = useEditableFields();
+  const slides = fields.items("slides").filter(slide => slide.image);
+  if (!slides.length) return null;
+  return <Carousel key={slides.map(slide => slide.id).join(",")} slides={slides} text={fields.text} />;
+}
+
+function Carousel({ slides, text }: { slides: ContentItem[]; text: (key: string) => string }) {
+  const preview = useSitePreview();
   // Clones: [slide4, slide1, slide2, slide3, slide4, slide1]
   // Indices:  0        1       2       3       4       5
-  const slideCount = HERO_SLIDES.length;
+  const slideCount = slides.length;
   const extendedSlides = [
-    HERO_SLIDES[slideCount - 1],
-    ...HERO_SLIDES,
-    HERO_SLIDES[0]
+    slides[slideCount - 1],
+    ...slides,
+    slides[0]
   ];
 
   const [currentIndex, setCurrentIndex] = useState(1);
@@ -143,7 +59,7 @@ export function TopHeroCarousel() {
 
   // Autoplay loop
   useEffect(() => {
-    if (isPaused || isDragging) {
+    if (preview || slideCount < 2 || isPaused || isDragging) {
       if (autoplayTimerRef.current) clearInterval(autoplayTimerRef.current);
       return;
     }
@@ -155,7 +71,7 @@ export function TopHeroCarousel() {
     return () => {
       if (autoplayTimerRef.current) clearInterval(autoplayTimerRef.current);
     };
-  }, [isPaused, isDragging, goToNext]);
+  }, [preview, slideCount, isPaused, isDragging, goToNext]);
 
   // Touch gesture handlers for mobile
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -214,16 +130,6 @@ export function TopHeroCarousel() {
     setIsPaused(false);
   };
 
-  // Keyboard navigation
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowLeft') goToPrev();
-      if (e.key === 'ArrowRight') goToNext();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [goToPrev, goToNext]);
-
   // Transform calculation
   const slidePercent = -currentIndex * 100;
   const transformStyle = isDragging && touchStartX !== null && containerRef.current
@@ -231,9 +137,9 @@ export function TopHeroCarousel() {
     : `translateX(${slidePercent}%)`;
 
   return (
-    <section 
-      className="top-hero-carousel-section" 
-      aria-label="Featured Rotisserie and Fusion Grill Showcase"
+    <section
+      className="top-hero-carousel-section"
+      aria-label={text("featured-rotisserie-and-fusion-grill-showcase")}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => {
         if (!isDragging) setIsPaused(false);
@@ -244,13 +150,13 @@ export function TopHeroCarousel() {
 
       {/* Section Head for Second Section */}
       <div className="top-hero-section-head">
-        <p className="eyebrow top-hero-head-eyebrow">FEATURED HIGHLIGHTS &amp; SPECIALS</p>
-        <h2 className="top-hero-head-title">Fresh Off the Spit &amp; <i>Tandoor.</i></h2>
+        <p className="eyebrow top-hero-head-eyebrow">{text("featured-highlights-amp-specials")}</p>
+        <h2 className="top-hero-head-title">{text("fresh-off-the-spit-amp")}{' '}<i>{text("tandoor")}</i></h2>
         <FloralFleuronDivider color="#d4a74a" size={36} opacity={0.75} />
       </div>
 
       {/* Main Carousel Viewport */}
-      <div 
+      <div
         className="top-hero-carousel-viewport"
         ref={containerRef}
         onTouchStart={handleTouchStart}
@@ -261,7 +167,7 @@ export function TopHeroCarousel() {
         onMouseUp={handleMouseUp}
       >
         {/* Slides Track */}
-        <div 
+        <div
           className="top-hero-carousel-track"
           style={{
             transform: transformStyle,
@@ -270,25 +176,25 @@ export function TopHeroCarousel() {
           onTransitionEnd={handleTransitionEnd}
         >
           {extendedSlides.map((slide, idx) => (
-            <div 
-              key={`${slide.id}-${idx}`} 
+            <div
+              key={`${slide.id}-${idx}`}
               className="top-hero-carousel-slide"
               aria-hidden={idx !== currentIndex}
             >
-              <a 
-                href={slide.ctaLink} 
+              <a
+                href={slide.href || undefined}
                 className="top-hero-slide-link"
                 tabIndex={idx === currentIndex ? 0 : -1}
-                aria-label={`${slide.title}: ${slide.subtitle}`}
+                aria-label={`${slide.name}: ${slide.description}`}
               >
-                <div 
-                  className="top-hero-slide-bg-glow" 
-                  style={{ backgroundImage: `url(${slide.image})` }} 
-                  aria-hidden="true" 
+                <div
+                  className="top-hero-slide-bg-glow"
+                  style={{ backgroundImage: `url(${slide.image})` }}
+                  aria-hidden="true"
                 />
-                <img 
-                  src={slide.image} 
-                  alt={slide.alt}
+                <img
+                  {...imageProps(slide)}
+                  alt={slide.alt || slide.name}
                   className="top-hero-image-main"
                   loading={idx === 1 || idx === 0 ? "eager" : "lazy"}
                   decoding="async"
@@ -299,9 +205,9 @@ export function TopHeroCarousel() {
         </div>
 
         {/* Previous Button */}
-        <button 
+        <button
           type="button"
-          className="top-hero-nav-btn top-hero-prev-btn" 
+          className="top-hero-nav-btn top-hero-prev-btn"
           onClick={(e) => { e.preventDefault(); goToPrev(); }}
           aria-label="Previous slide"
         >
@@ -309,9 +215,9 @@ export function TopHeroCarousel() {
         </button>
 
         {/* Next Button */}
-        <button 
+        <button
           type="button"
-          className="top-hero-nav-btn top-hero-next-btn" 
+          className="top-hero-nav-btn top-hero-next-btn"
           onClick={(e) => { e.preventDefault(); goToNext(); }}
           aria-label="Next slide"
         >
@@ -321,7 +227,7 @@ export function TopHeroCarousel() {
 
       {/* Minimal Clean Dots */}
       <div className="top-hero-minimal-dots" role="tablist" aria-label="Slide indicators">
-        {HERO_SLIDES.map((slide, idx) => {
+        {slides.map((slide, idx) => {
           const isActive = idx === ((currentIndex - 1 + slideCount) % slideCount);
           return (
             <button
@@ -344,23 +250,19 @@ export function TopHeroCarousel() {
       <div className="top-hero-action-ribbon">
         <div className="top-hero-ribbon-item">
           <Flame size={16} className="ribbon-icon-fire" />
-          <span>Slow-Roasted Rotisserie · Fresh Tandoori Naan</span>
+          <span>{text("slow-roasted-rotisserie-fresh-tandoori-naan")}</span>
         </div>
         <div className="top-hero-ribbon-actions">
-          <a href="#menu" className="top-hero-ribbon-btn primary-btn">
-            EXPLORE MENU <ArrowRight size={15} />
+          <a href={text("link-menu")} className="top-hero-ribbon-btn primary-btn">{text("explore-menu")}{' '}<ArrowRight size={15} />
           </a>
-          <a href="#menu" className="top-hero-ribbon-btn secondary-btn">
-            CURRY BOWLS ($12.99)
-          </a>
-          <a 
-            href="https://maps.app.goo.gl/sFDW3pSq3YrCTpS77" 
-            target="_blank" 
-            rel="noopener noreferrer" 
+          <a href={text("link-menu-2")} className="top-hero-ribbon-btn secondary-btn">{text("curry-bowls-12-99")}</a>
+          <a
+            href={text("link-https-maps-app-goo-gl-sfdw3psq3yrctps77")}
+            target="_blank"
+            rel="noopener noreferrer"
             className="top-hero-ribbon-btn ghost-btn"
           >
-            <MapPin size={14} /> GET DIRECTIONS
-          </a>
+            <MapPin size={14} />{' '}{text("get-directions")}</a>
         </div>
       </div>
     </section>

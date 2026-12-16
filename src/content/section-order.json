@@ -1,0 +1,23 @@
+{
+  "top": [
+    "hero",
+    "highlights",
+    "intro",
+    "popular",
+    "curry-bowls",
+    "menu",
+    "about",
+    "location"
+  ],
+  "menu": [
+    "crispy-chicken-combos",
+    "chef-select",
+    "food-banner",
+    "street-snacks",
+    "rotisserie",
+    "family-meals",
+    "lentils-and-masalas",
+    "sides-and-extras",
+    "beverages"
+  ]
+}

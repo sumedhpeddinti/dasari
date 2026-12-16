@@ -108,6 +108,8 @@ import {
   SerlioArabesqueTailpiece
 } from './components/FloralMotifs';
 import { TopHeroCarousel } from './components/TopHeroCarousel';
+import { themeStyle, useEditableFields, useSitePreview, useSiteText } from './content/site-context';
+import { imageProps, safeMapEmbed, type ContentItem } from './content/model';
 
 function AppleIcon({ size = 14 }: { size?: number }) {
   return (
@@ -117,161 +119,19 @@ function AppleIcon({ size = 14 }: { size?: number }) {
   );
 }
 
-type FoodItem = { name: string; price: string; description: string; image: string; calories?: string; badge?: 'V' | 'VE' | 'GF' };
-type MenuItem = { name: string; price: string; description?: string; calories?: string; badge?: 'V' | 'VE' | 'GF' };
-
-const mapsUrl = 'https://maps.app.goo.gl/sFDW3pSq3YrCTpS77?g_st=iw';
-const appleMapsUrl = 'https://maps.apple/p/CSG~CZN8E23uHd';
-const mapEmbedUrl = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2994.482845341209!2d-81.4762186!3d41.1020812!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88312944ddfd8a29%3A0x6ee709f8b7c5ea11!2s1163%20E%20Tallmadge%20Ave%2C%20Akron%2C%20OH%2044310!5e0!3m2!1sen!2sus!4v1710000000000!5m2!1sen!2sus';
-const storePhone = '+1 (234) 208-8523';
-const storeEmail = 'info@dasarifusiongrill.com';
-const photos = {
-  feast: '/assets/images/curry_masala_bowls.jpg',
-  tikka: '/assets/images/bowl_chicken_tikka_masala.jpg',
-  butterChicken: '/assets/images/bowl_butter_chicken.jpg',
-  chickenKorma: '/assets/images/bowl_chicken_korma.jpg',
-  paneerTikka: '/assets/images/bowl_paneer_tikka_masala.jpg',
-  chanaMasala: '/assets/images/bowl_chana_masala.jpg',
-  saagPaneer: '/assets/images/bowl_saag_paneer.jpg',
-  lambBowl: '/assets/images/lamb_bowl.jpg',
-  paneer: '/assets/images/bowl_paneer_tikka_masala.jpg',
-  vegan: '/assets/images/vegan_bowl.jpg',
-  pavBhaji: '/assets/images/pav_bhaji.jpg',
-  samosa: '/assets/images/samosas_plate.jpg',
-  rotisserie: '/assets/images/rotisserie_chicken_dish.jpg',
-  curry: '/assets/images/curry_masala_bowls.jpg',
-};
-
-const popular: FoodItem[] = [
-  { name: 'Chicken Tikka Masala Bowl', price: '$12.99', calories: '680 cal', description: 'Creamy tomato sauce with aromatic spices. Includes fresh tandoori bread & white basmati rice.', image: photos.tikka },
-  { name: 'Butter Chicken Bowl', price: '$12.99', calories: '710 cal', description: 'Rich & flavorful creamy curry. Includes fresh tandoori bread & white basmati rice.', image: photos.butterChicken },
-  { name: 'Chicken Korma Bowl', price: '$12.99', calories: '650 cal', description: 'Mild & creamy curry with cashews and aromatic spices. Includes fresh tandoori bread & white basmati rice.', image: photos.chickenKorma },
-  { name: 'Paneer Tikka Masala Bowl', price: '$12.99', calories: '640 cal', description: 'Grilled paneer in spiced tomato sauce. Includes fresh tandoori bread & white basmati rice.', image: photos.paneer, badge: 'V' },
-  { name: 'Chana Masala Bowl', price: '$12.99', calories: '560 cal', description: 'Classic chickpea curry with Indian spices. Includes fresh tandoori bread & white basmati rice.', image: photos.chanaMasala, badge: 'VE' },
-  { name: 'Saag Paneer Bowl', price: '$12.99', calories: '620 cal', description: 'Fresh spinach curry with paneer. Includes fresh tandoori bread & white basmati rice.', image: photos.saagPaneer, badge: 'V' },
-];
-
-const snackItems: FoodItem[] = [
-  { name: 'Samosas', price: '$3.35', calories: '290 cal / 2 pcs', description: 'Savory pastries filled with potatoes, peas and spices.', image: photos.samosa, badge: 'V' },
-];
-
-const rotisserieItems: FoodItem[] = [
-  { name: 'Half Rotisserie Chicken', price: '$9.99', calories: '540 cal', description: 'Slow-roasted Indian-spiced chicken with your choice of sauce.', image: photos.rotisserie },
-  { name: 'Whole Rotisserie Chicken', price: '$18.99', calories: '1,080 cal', description: 'Perfect for sharing. Served with your choice of two sides.', image: photos.rotisserie },
-  { name: 'Rotisserie Chicken Plate', price: '$13.99', calories: '720 cal', description: 'Rotisserie chicken, basmati rice, roasted vegetables and your choice of sauce.', image: photos.rotisserie },
-  { name: 'Rotisserie Chicken Family Meal', price: '$34.99', calories: '2,250 cal', description: 'Whole chicken, large basmati rice, large roasted vegetables, 4 naan and 2 sauces.', image: photos.rotisserie },
-];
-
-const lentilItems: FoodItem[] = [
-  { name: 'Butter Masala', price: '$9.95 | $19.90', calories: '240 cal / 8 oz', description: 'Creamy tomato-based masala.', image: photos.curry, badge: 'V' },
-  { name: 'Tikka Masala', price: '$9.95 | $19.90', calories: '220 cal / 8 oz', description: 'Classic Indian spiced tomato masala.', image: photos.curry },
-  { name: 'Chickpea Masala', price: '$9.95 | $19.90', calories: '180 cal / 8 oz', description: 'Chickpeas simmered in aromatic spices.', image: photos.curry, badge: 'VE' },
-  { name: 'Yellow Lentil', price: '$9.95 | $19.90', calories: '150 cal / 8 oz', description: 'Comforting yellow lentil dal.', image: photos.curry, badge: 'VE' },
-  { name: 'Black Lentil', price: '$9.95 | $19.90', calories: '190 cal / 8 oz', description: 'Rich, slow-cooked lentils.', image: photos.curry, badge: 'VE' },
-  { name: 'Veggie Bhaji', price: '$13.95 | $21.90', calories: '160 cal / 8 oz', description: 'Flavorful vegetable bhaji.', image: photos.pavBhaji, badge: 'VE' },
-];
-
-const categories = ['INDIAN CURRY BOWLS', 'CRISPY CHICKEN COMBOS', 'CHEF SELECT', 'STREET SNACKS', 'ROTISSERIE', 'FAMILY MEALS', 'LENTILS & MASALAS', 'SIDES & EXTRAS', 'BEVERAGES'];
-
-interface SignatureBowlOption {
-  id: string;
-  name: string;
-  price: string;
-  description: string;
-  image: string;
-  badge?: 'V' | 'VE';
-  calories: string;
-}
-
-const signatureBowls: SignatureBowlOption[] = [
-  {
-    id: 'chicken-tikka',
-    name: 'Chicken Tikka Masala',
-    price: '$12.99',
-    description: 'Creamy tomato sauce with aromatic spices',
-    calories: '680 cal',
-    image: '/assets/images/bowl_chicken_tikka_masala.jpg',
-  },
-  {
-    id: 'butter-chicken',
-    name: 'Butter Chicken',
-    price: '$12.99',
-    description: 'Rich & flavorful creamy curry',
-    calories: '710 cal',
-    image: '/assets/images/bowl_butter_chicken.jpg',
-  },
-  {
-    id: 'chicken-korma',
-    name: 'Chicken Korma',
-    price: '$12.99',
-    description: 'Mild & creamy curry with cashews and aromatic spices',
-    calories: '650 cal',
-    image: '/assets/images/bowl_chicken_korma.jpg',
-  },
-  {
-    id: 'paneer-tikka',
-    name: 'Paneer Tikka Masala',
-    price: '$12.99',
-    description: 'Grilled paneer in spiced tomato sauce',
-    calories: '640 cal',
-    image: '/assets/images/bowl_paneer_tikka_masala.jpg',
-    badge: 'V',
-  },
-  {
-    id: 'chana-masala',
-    name: 'Chana Masala',
-    price: '$12.99',
-    description: 'Classic chickpea curry with Indian spices',
-    calories: '560 cal',
-    image: '/assets/images/bowl_chana_masala.jpg',
-    badge: 'VE',
-  },
-  {
-    id: 'saag-paneer',
-    name: 'Saag Paneer',
-    price: '$12.99',
-    description: 'Fresh spinach curry with paneer',
-    calories: '620 cal',
-    image: '/assets/images/bowl_saag_paneer.jpg',
-    badge: 'V',
-  },
-];
-
-const sauceOptions = [
-  {
-    id: 'mint',
-    name: 'Mint Sauce',
-    price: 'Included',
-    description: 'Cool, herbaceous fresh mint and cilantro chutney',
-    image: '/assets/images/sauce_mint.jpg',
-    included: true,
-  },
-  {
-    id: 'tamarind',
-    name: 'Tamarind Sauce',
-    price: 'Included',
-    description: 'Sweet & tangy spiced tamarind chutney',
-    image: '/assets/images/sauce_tamarind.jpg',
-    included: true,
-  },
-  {
-    id: 'garlic-mayo',
-    name: 'Garlic Mayonnaise',
-    price: '+$1.25 Extra',
-    description: 'Rich, velvety roasted garlic crema dip',
-    image: '/assets/images/sauce_garlic_mayo.jpg',
-    included: false,
-  },
-];
+type FoodItem = ContentItem;
+type MenuItem = ContentItem;
 
 function IndianCurryBowlsShowcase() {
+  const { text, media, items } = useEditableFields();
+  const signatureBowls = items("dishes");
+  const sauceOptions = items("sauces");
   return (
     <div className="bowl-showcase-container">
       {/* Indian Curry Bowls Menu Poster Banner */}
       <div className="curry-bowls-poster-card">
         <img
-          src="/assets/images/hero_banner_indian_curry_bowls.jpg"
-          alt="Dasari Fusion Grill Indian Curry Bowls With Fresh Tandoori Bread Included - All Bowls $12.99"
+          {...media("hero-banner-indian-curry-bowls")}
           className="curry-bowls-poster-img"
           loading="lazy"
         />
@@ -281,17 +141,17 @@ function IndianCurryBowlsShowcase() {
       <div className="showcase-block">
         <div className="showcase-block-header">
           <div>
-            <span className="showcase-badge">INDIAN CURRY BOWLS</span>
-            <h3>6 Classic Indian Curry Bowls</h3>
+            <span className="showcase-badge">{text("indian-curry-bowls")}</span>
+            <h3>{text("6-classic-indian-curry-bowls")}</h3>
           </div>
-          <span className="showcase-price-pill">ALL BOWLS $12.99</span>
+          <span className="showcase-price-pill">{text("all-bowls-12-99")}</span>
         </div>
 
         <div className="signature-bowls-showcase-grid">
           {signatureBowls.map((bowl) => (
             <div key={bowl.id} className="signature-bowl-card-display">
               <div className="bowl-card-img-wrap">
-                <img src={bowl.image} alt={bowl.name} loading="lazy" />
+                <img {...imageProps(bowl)} alt={bowl.alt || bowl.name} loading="lazy" />
                 {bowl.badge && (
                   <span className={`card-badge badge-${bowl.badge.toLowerCase()}`}>
                     {bowl.badge}
@@ -306,7 +166,7 @@ function IndianCurryBowlsShowcase() {
                 </div>
                 <p>{bowl.description}</p>
                 <div className="bowl-card-foot">
-                  <span>Includes Tandoori Bread & White Basmati Rice</span>
+                  <span>{text("includes-tandoori-bread-white-basmati-rice")}</span>
                 </div>
               </div>
             </div>
@@ -318,30 +178,27 @@ function IndianCurryBowlsShowcase() {
       <div className="showcase-inclusions-card">
         <div className="inclusions-photo-wrap">
           <img
-            src="/assets/images/rice_and_tandoor_bread.jpg"
-            alt="Included Fresh Tandoori Bread and White Basmati Rice"
+            {...media("rice-and-tandoor-bread")}
             loading="lazy"
           />
         </div>
         <div className="inclusions-info-col">
-          <span className="inclusions-eyebrow">✦ ALL BOWLS COME WITH ✦</span>
-          <h3>Fresh Tandoori Bread & White Basmati Rice</h3>
-          <p className="inclusions-desc">
-            Every signature Indian curry bowl is served complete with blistered, fresh-baked tandoori bread from our clay tandoor oven and slow-steamed aromatic long-grain white basmati rice.
-          </p>
+          <span className="inclusions-eyebrow">{text("all-bowls-come-with")}</span>
+          <h3>{text("fresh-tandoori-bread-white-basmati-rice")}</h3>
+          <p className="inclusions-desc">{text("every-signature-indian-curry-bowl-is-served-complete")}</p>
           <div className="inclusions-tags-row">
             <div className="inclusion-tag-item">
-              <span className="tag-icon">🫓</span>
+              <span className="tag-icon">{text("label")}</span>
               <div>
-                <strong>Fresh Tandoori Bread</strong>
-                <small>Baked fresh in clay tandoor oven</small>
+                <strong>{text("fresh-tandoori-bread")}</strong>
+                <small>{text("baked-fresh-in-clay-tandoor-oven")}</small>
               </div>
             </div>
             <div className="inclusion-tag-item">
-              <span className="tag-icon">🍚</span>
+              <span className="tag-icon">{text("label-2")}</span>
               <div>
-                <strong>White Basmati Rice</strong>
-                <small>Slow-steamed & aromatic</small>
+                <strong>{text("white-basmati-rice")}</strong>
+                <small>{text("slow-steamed-aromatic")}</small>
               </div>
             </div>
           </div>
@@ -353,14 +210,14 @@ function IndianCurryBowlsShowcase() {
         {/* Sauces Showcase */}
         <div className="showcase-extra-card sauces-card">
           <div className="extra-card-head">
-            <h4>Fresh Sauces & Chutneys</h4>
-            <span className="extra-badge">CHUTNEYS</span>
+            <h4>{text("fresh-sauces-chutneys")}</h4>
+            <span className="extra-badge">{text("chutneys")}</span>
           </div>
           <div className="sauces-showcase-list">
             {sauceOptions.map((sauce) => (
               <div key={sauce.id} className="sauce-display-item">
                 <div className="sauce-display-thumb">
-                  <img src={sauce.image} alt={sauce.name} loading="lazy" />
+                  <img {...imageProps(sauce)} alt={sauce.alt || sauce.name} loading="lazy" />
                 </div>
                 <div className="sauce-display-info">
                   <div className="sauce-display-title">
@@ -379,136 +236,61 @@ function IndianCurryBowlsShowcase() {
         {/* Drinks Showcase - Each Drink Listed Separately */}
         <div className="showcase-extra-card soda-card">
           <div className="extra-card-head">
-            <h4>Chilled Drinks &amp; Lassis</h4>
-            <span className="extra-badge">INDIVIDUAL DRINKS</span>
+            <h4>{text("chilled-drinks-amp-lassis")}</h4>
+            <span className="extra-badge">{text("individual-drinks")}</span>
           </div>
           <div className="soda-showcase-text-body">
             {/* Chilled Sodas - Each Drink Separate */}
             <div className="drinks-text-section">
               <div className="drinks-text-sec-head">
-                <span className="drinks-sec-title">CHILLED SODAS (MED $2.99 · LRG $3.25)</span>
-                <span className="drinks-sec-sub">Each soda served crisp and chilled over ice:</span>
+                <span className="drinks-sec-title">{text("chilled-sodas-med-2-99-lrg-3-25")}</span>
+                <span className="drinks-sec-sub">{text("each-soda-served-crisp-and-chilled-over-ice")}</span>
               </div>
               <div className="separate-drinks-grid">
-                <div className="separate-drink-item">
-                  <div className="separate-drink-info">
-                    <strong>Sprite</strong>
-                    <small>Crisp lemon-lime sparkling soda · 140 cal</small>
+                {items("sodas").map((drink) => (
+                  <div className="separate-drink-item" key={drink.id}>
+                    <div className="separate-drink-info">
+                      {drink.image && <img className="managed-drink-thumbnail" {...imageProps(drink)} alt={drink.alt || drink.name} loading="lazy" />}
+                      <strong>{drink.name}</strong>
+                      <small>{drink.description}</small>
+                    </div>
+                    <span className="separate-drink-price">{drink.price}</span>
                   </div>
-                  <span className="separate-drink-price">$2.99 | $3.25</span>
-                </div>
-                <div className="separate-drink-item">
-                  <div className="separate-drink-info">
-                    <strong>Coca-Cola</strong>
-                    <small>Classic crisp original formula · 140 cal</small>
-                  </div>
-                  <span className="separate-drink-price">$2.99 | $3.25</span>
-                </div>
-                <div className="separate-drink-item">
-                  <div className="separate-drink-info">
-                    <strong>Diet Coke</strong>
-                    <small>Crisp &amp; refreshing zero calorie · 0 cal</small>
-                  </div>
-                  <span className="separate-drink-price">$2.99 | $3.25</span>
-                </div>
-                <div className="separate-drink-item">
-                  <div className="separate-drink-info">
-                    <strong>Pepsi</strong>
-                    <small>Ice-cold bold fountain Pepsi · 150 cal</small>
-                  </div>
-                  <span className="separate-drink-price">$2.99 | $3.25</span>
-                </div>
-                <div className="separate-drink-item">
-                  <div className="separate-drink-info">
-                    <strong>Dr Pepper</strong>
-                    <small>23 signature distinct flavors · 150 cal</small>
-                  </div>
-                  <span className="separate-drink-price">$2.99 | $3.25</span>
-                </div>
-                <div className="separate-drink-item">
-                  <div className="separate-drink-info">
-                    <strong>Mountain Dew</strong>
-                    <small>Exhilarating citrus charged soda · 170 cal</small>
-                  </div>
-                  <span className="separate-drink-price">$2.99 | $3.25</span>
-                </div>
-                <div className="separate-drink-item">
-                  <div className="separate-drink-info">
-                    <strong>Orange Soda</strong>
-                    <small>Bright bubbly citrus orange soda · 160 cal</small>
-                  </div>
-                  <span className="separate-drink-price">$2.99 | $3.25</span>
-                </div>
-                <div className="separate-drink-item">
-                  <div className="separate-drink-info">
-                    <strong>Pink Lemonade</strong>
-                    <small>Groves Best refreshing pink lemonade · 140 cal</small>
-                  </div>
-                  <span className="separate-drink-price">$2.99 | $3.25</span>
-                </div>
+                ))}
               </div>
             </div>
 
             {/* Fresh Brewed Teas & Lemonade */}
             <div className="drinks-text-section">
-              <span className="drinks-sec-title">FRESH BREWED TEAS &amp; CRAFT DRINKS</span>
+              <span className="drinks-sec-title">{text("fresh-brewed-teas-amp-craft-drinks")}</span>
               <div className="brewed-drinks-text-list">
-                <div className="brewed-drink-row">
-                  <div>
-                    <strong>Unsweetened Black Tea</strong>
-                    <small>Groves Best fresh brewed black tea · 0 cal</small>
+                {items("teas").map((drink) => (
+                  <div className="brewed-drink-row" key={drink.id}>
+                    <div>
+                      {drink.image && <img className="managed-drink-thumbnail" {...imageProps(drink)} alt={drink.alt || drink.name} loading="lazy" />}
+                      <strong>{drink.name}</strong>
+                      <small>{drink.description}</small>
+                    </div>
+                    <span className={drink.price === "Free" ? "drink-row-free" : "drink-row-price"}>{drink.price}</span>
                   </div>
-                  <span className="drink-row-price">$2.99</span>
-                </div>
-                <div className="brewed-drink-row">
-                  <div>
-                    <strong>Sweet Black Tea</strong>
-                    <small>Groves Best fresh brewed sweet tea · 110 cal</small>
-                  </div>
-                  <span className="drink-row-price">$2.99</span>
-                </div>
-                <div className="brewed-drink-row">
-                  <div>
-                    <strong>Raspberry Tea</strong>
-                    <small>Groves Best brewed raspberry tea · 120 cal</small>
-                  </div>
-                  <span className="drink-row-price">$2.99</span>
-                </div>
-                <div className="brewed-drink-row">
-                  <div>
-                    <strong>Strawberry Lemonade</strong>
-                    <small>Craft '62 pure cane beverage · 150 cal</small>
-                  </div>
-                  <span className="drink-row-price">$3.49</span>
-                </div>
-                <div className="brewed-drink-row">
-                  <div>
-                    <strong>Filtered Ice Water</strong>
-                    <small>Crisp filtered ice water · 0 cal</small>
-                  </div>
-                  <span className="drink-row-free">Free</span>
-                </div>
+                ))}
               </div>
             </div>
 
             {/* House Specialty Lassis */}
             <div className="drinks-text-section lassi-section">
-              <span className="drinks-sec-title">HOUSE SPECIALTY LASSIS</span>
+              <span className="drinks-sec-title">{text("house-specialty-lassis")}</span>
               <div className="lassi-drinks-row">
-                <div className="lassi-drink-pill">
-                  <div>
-                    <strong>Mango Lassi</strong>
-                    <small>Sweet Alphonso mango &amp; yogurt · 210 cal</small>
+                {items("lassis").map((drink) => (
+                  <div className="lassi-drink-pill" key={drink.id}>
+                    <div>
+                      {drink.image && <img className="managed-drink-thumbnail" {...imageProps(drink)} alt={drink.alt || drink.name} loading="lazy" />}
+                      <strong>{drink.name}</strong>
+                      <small>{drink.description}</small>
+                    </div>
+                    <span className="lassi-price">{drink.price}</span>
                   </div>
-                  <span className="lassi-price">$3.99</span>
-                </div>
-                <div className="lassi-drink-pill">
-                  <div>
-                    <strong>Rose Lassi</strong>
-                    <small>Fragrant rose syrup &amp; yogurt · 200 cal</small>
-                  </div>
-                  <span className="lassi-price">$3.99</span>
-                </div>
+                ))}
               </div>
             </div>
           </div>
@@ -518,65 +300,16 @@ function IndianCurryBowlsShowcase() {
   );
 }
 
-const crispyCombosList = [
-  {
-    pieces: '4 Piece Combo',
-    price: '$10.99',
-    badge: 'VALUE COMBO',
-    description: '4 pieces of golden crispy chicken tossed in your choice of signature flavor. Includes crispy fries, any cold drink, and house garlic mayo dip.',
-    includes: ['4 Pcs Crispy Chicken', 'Crispy Golden Fries', 'Any Ice-Cold Drink', 'Garlic Mayonnaise Dip']
-  },
-  {
-    pieces: '6 Piece Combo',
-    price: '$14.99',
-    badge: 'MOST POPULAR',
-    description: '6 pieces of golden crispy chicken tossed in your choice of signature flavor. Includes crispy fries, any cold drink, and house garlic mayo dip.',
-    includes: ['6 Pcs Crispy Chicken', 'Crispy Golden Fries', 'Any Ice-Cold Drink', 'Garlic Mayonnaise Dip']
-  },
-  {
-    pieces: '8 Piece Combo',
-    price: '$18.99',
-    badge: 'HUNGRY FEAST',
-    description: '8 pieces of golden crispy chicken tossed in your choice of signature flavor. Includes crispy fries, any cold drink, and house garlic mayo dip.',
-    includes: ['8 Pcs Crispy Chicken', 'Crispy Golden Fries', 'Any Ice-Cold Drink', 'Garlic Mayonnaise Dip']
-  },
-];
-
-const crispyFlavorsList = [
-  {
-    name: 'Garlic Parmesan',
-    icon: '🧄',
-    tag: 'SAVORY & HERBED',
-    description: 'Rich roasted garlic butter crema tossed with savory aged parmesan cheese.'
-  },
-  {
-    name: 'Honey Hot',
-    icon: '🍯',
-    tag: 'SWEET & SPICY',
-    description: 'Pure sweet clover honey blended with fiery red chili glaze for the perfect kick.'
-  },
-  {
-    name: 'Buffalo',
-    icon: '🔥',
-    tag: 'ZESTY CLASSIC',
-    description: 'Classic tangy, zesty cayenne buffalo pepper sauce with signature vinegary heat.'
-  },
-  {
-    name: 'Spicy Tandoori',
-    icon: '🌶️',
-    tag: 'SIGNATURE FUSION',
-    description: 'Fiery tandoori dry rub with crushed cumin, coriander, fenugreek & Indian aromatics.'
-  },
-];
-
 function CrazyCrispyChickenShowcase() {
+  const { text, media, items } = useEditableFields();
+  const crispyCombosList = items("dishes");
+  const crispyFlavorsList = items("flavors");
   return (
     <div className="crispy-showcase-container">
       {/* Visual Banner */}
       <div className="crispy-banner-card">
         <img
-          src="/assets/images/hero_banner_crazy_crispy_chicken.jpg"
-          alt="Dasari Fusion Grill Crazy Crispy Chicken Combos: 4pc $10.99, 6pc $14.99, 8pc $18.99"
+          {...media("hero-banner-crazy-crispy-chicken")}
           className="crispy-banner-img"
           loading="lazy"
         />
@@ -585,27 +318,27 @@ function CrazyCrispyChickenShowcase() {
       {/* Every Combo Includes Ribbon */}
       <div className="crispy-inclusions-ribbon">
         <div className="crispy-ribbon-title">
-          <span>EVERY COMBO INCLUDES</span>
+          <span>{text("every-combo-includes")}</span>
         </div>
         <div className="crispy-ribbon-items">
           <div className="crispy-ribbon-item">
-            <span className="ribbon-item-icon">🍗</span>
-            <strong>Crispy Chicken</strong>
+            <span className="ribbon-item-icon">{text("label")}</span>
+            <strong>{text("crispy-chicken")}</strong>
           </div>
           <span className="ribbon-plus">+</span>
           <div className="crispy-ribbon-item">
-            <span className="ribbon-item-icon">🍟</span>
-            <strong>Crispy Fries</strong>
+            <span className="ribbon-item-icon">{text("label-2")}</span>
+            <strong>{text("crispy-fries")}</strong>
           </div>
           <span className="ribbon-plus">+</span>
           <div className="crispy-ribbon-item">
-            <span className="ribbon-item-icon">🥤</span>
-            <strong>Any Drink</strong>
+            <span className="ribbon-item-icon">{text("label-3")}</span>
+            <strong>{text("any-drink")}</strong>
           </div>
           <span className="ribbon-plus">+</span>
           <div className="crispy-ribbon-item">
-            <span className="ribbon-item-icon">🥣</span>
-            <strong>Garlic Mayonnaise</strong>
+            <span className="ribbon-item-icon">{text("label-4")}</span>
+            <strong>{text("garlic-mayonnaise")}</strong>
           </div>
         </div>
       </div>
@@ -613,17 +346,18 @@ function CrazyCrispyChickenShowcase() {
       {/* 3 Combo Cards */}
       <div className="crispy-combos-grid">
         {crispyCombosList.map((combo) => (
-          <div key={combo.pieces} className="crispy-combo-card">
+          <div key={combo.name} className="crispy-combo-card">
+            {combo.image && <img className="managed-combo-photo" {...imageProps(combo)} alt={combo.alt || combo.name} loading="lazy" />}
             <div className="crispy-card-top">
               <span className="crispy-combo-badge">{combo.badge}</span>
               <div className="crispy-combo-price">{combo.price}</div>
             </div>
-            <h3 className="crispy-combo-name">{combo.pieces}</h3>
+            <h3 className="crispy-combo-name">{combo.name}</h3>
             <p className="crispy-combo-desc">{combo.description}</p>
             <ul className="crispy-combo-includes-list">
-              {combo.includes.map((inc, i) => (
+              {(combo.includes ?? []).map((inc, i) => (
                 <li key={i}>
-                  <span className="check-bullet">✓</span> {inc}
+                  <span className="check-bullet">{text("label-5")}</span> {inc}
                 </li>
               ))}
             </ul>
@@ -634,9 +368,9 @@ function CrazyCrispyChickenShowcase() {
       {/* Flavors Section */}
       <div className="crispy-flavors-block">
         <div className="crispy-flavors-head">
-          <span className="flavors-eyebrow">CHOOSE YOUR FLAVOR</span>
-          <h4>4 Signature Tossed Flavors</h4>
-          <p>Every combo comes tossed in your choice of our scratch-made bold seasonings.</p>
+          <span className="flavors-eyebrow">{text("choose-your-flavor")}</span>
+          <h4>{text("4-signature-tossed-flavors")}</h4>
+          <p>{text("every-combo-comes-tossed-in-your-choice-of-our-scrat")}</p>
         </div>
         <div className="crispy-flavors-grid">
           {crispyFlavorsList.map((flavor) => (
@@ -655,113 +389,15 @@ function CrazyCrispyChickenShowcase() {
   );
 }
 
-const chefBowls: MenuItem[] = [
-  { name: 'Chicken Tikka Masala Bowl', price: '$12.99', calories: '680 cal', description: 'Creamy tomato sauce with aromatic spices. Includes fresh tandoori bread & white basmati rice.' },
-  { name: 'Butter Chicken Bowl', price: '$12.99', calories: '710 cal', description: 'Rich & flavorful creamy curry. Includes fresh tandoori bread & white basmati rice.' },
-  { name: 'Chicken Korma Bowl', price: '$12.99', calories: '650 cal', description: 'Mild & creamy curry with cashews and aromatic spices. Includes fresh tandoori bread & white basmati rice.' },
-  { name: 'Paneer Tikka Masala Bowl', price: '$12.99', calories: '640 cal', description: 'Grilled paneer in spiced tomato sauce. Includes fresh tandoori bread & white basmati rice.', badge: 'V' },
-  { name: 'Chana Masala Bowl', price: '$12.99', calories: '560 cal', description: 'Classic chickpea curry with Indian spices. Includes fresh tandoori bread & white basmati rice.', badge: 'VE' },
-  { name: 'Saag Paneer Bowl', price: '$12.99', calories: '620 cal', description: 'Fresh spinach curry with paneer. Includes fresh tandoori bread & white basmati rice.', badge: 'V' },
-];
-
-const familyItems: MenuItem[] = [
-  { name: 'Chicken Tikka Masala', price: 'Pint $12.75 · Quart $25.50', calories: '320 cal / 4 oz' },
-  { name: 'Butter Chicken', price: 'Pint $12.75 · Quart $25.50', calories: '340 cal / 4 oz' },
-  { name: 'Paneer Tikka Masala', price: 'Pint $12.75 · Quart $25.50', calories: '310 cal / 4 oz', badge: 'V' },
-  { name: 'Butter Paneer', price: 'Pint $12.75 · Quart $25.50', calories: '330 cal / 4 oz', badge: 'V' },
-  { name: 'Rotisserie Chicken', price: 'Pint $16 · Quart $32', calories: '280 cal / 4 oz' },
-  { name: 'Chicken', price: 'Pint $15 · Quart $30', calories: '240 cal / 4 oz' },
-  { name: 'Spicy Chicken', price: 'Pint $15 · Quart $30', calories: '250 cal / 4 oz' },
-  { name: 'Paneer', price: 'Pint $15 · Quart $30', calories: '290 cal / 4 oz', badge: 'V' },
-  { name: 'Tofu', price: 'Pint $15 · Quart $30', calories: '180 cal / 4 oz', badge: 'VE' },
-];
-
-const sideItems: MenuItem[] = [
-  { name: 'Basmati Rice', price: '$3.25 pint | $6.50 quart', calories: '210 cal', description: 'Fragrant basmati rice' },
-  { name: 'Naan', price: '5 for $9 · 10 for $18', calories: '290 cal', description: 'Housemade. Pillowy soft. Fresh baked.' },
-  { name: 'Wheat Naan', price: '5 for $9 · 10 for $18', calories: '270 cal', description: 'Fresh-baked wheat naan.' },
-  { name: 'Samosas', price: '10 for $11.50', calories: '140 cal / pc', description: 'Savory pastries filled with potatoes, peas and spices.' },
-  { name: 'Sauces', price: '$5', calories: '80 cal / 2 oz', description: '8 oz signature sauce bottle' },
-  { name: 'Hot Sauce Bottle', price: '$5.99', calories: '15 cal / tbsp', description: 'Dasari signature spicy hot sauce bottle' },
-];
-
-const beverageItems: MenuItem[] = [
-  {
-    name: 'Fountain Soda (Medium 20 oz)',
-    price: '$2.99',
-    calories: '150 cal',
-    description: 'Any fountain flavor: Pepsi, Diet Coke, Sprite, Dr Pepper, Mountain Dew, Orange Soda, Pink Lemonade',
-  },
-  {
-    name: 'Fountain Soda (Large 32 oz)',
-    price: '$3.25',
-    calories: '240 cal',
-    description: 'Any fountain flavor: Pepsi, Diet Coke, Sprite, Dr Pepper, Mountain Dew, Orange Soda, Pink Lemonade',
-  },
-  {
-    name: 'Unsweetened Black Tea',
-    price: '$2.99',
-    calories: '0 cal',
-    description: 'Groves Best fresh brewed black tea',
-  },
-  {
-    name: 'Sweet Black Tea',
-    price: '$2.99',
-    calories: '110 cal',
-    description: 'Groves Best fresh brewed sweet tea',
-  },
-  {
-    name: 'Raspberry Tea',
-    price: '$2.99',
-    calories: '120 cal',
-    description: 'Groves Best brewed raspberry tea',
-  },
-  {
-    name: 'Strawberry Lemonade',
-    price: '$3.49',
-    calories: '150 cal',
-    description: "Craft '62 pure cane beverage",
-  },
-  {
-    name: 'Filtered Ice Water',
-    price: '$0.00',
-    calories: '0 cal',
-    description: 'Crisp filtered ice water',
-  },
-  {
-    name: 'Mango Lassi',
-    price: '$3.99',
-    calories: '210 cal',
-    description: 'Traditional creamy sweet yogurt drink blended with ripe Alphonso mango.',
-  },
-  {
-    name: 'Rose Lassi',
-    price: '$3.99',
-    calories: '200 cal',
-    description: 'Fragrant chilled sweet yogurt drink infused with delicate rose syrup.',
-  },
-  { name: 'Sprite', price: '$2.99 | $3.25', calories: '140 cal', description: 'Crisp lemon-lime sparkling fountain soda served chilled over ice.' },
-  { name: 'Coca-Cola', price: '$2.99 | $3.25', calories: '140 cal', description: 'Classic crisp fountain Coca-Cola served chilled over ice.' },
-  { name: 'Diet Coke', price: '$2.99 | $3.25', calories: '0 cal', description: 'Crisp, refreshing zero-calorie Diet Coke served over ice.' },
-  { name: 'Pepsi', price: '$2.99 | $3.25', calories: '150 cal', description: 'Ice-cold refreshing fountain Pepsi served chilled over ice.' },
-  { name: 'Dr Pepper', price: '$2.99 | $3.25', calories: '150 cal', description: 'Authentic blend of 23 signature distinct flavors served over ice.' },
-  { name: 'Mountain Dew', price: '$2.99 | $3.25', calories: '170 cal', description: 'Exhilarating bold citrus fountain soda served over ice.' },
-  { name: 'Orange Soda', price: '$2.99 | $3.25', calories: '160 cal', description: 'Bright and bubbly sweet citrus orange fountain soda.' },
-  { name: 'Pink Lemonade', price: '$2.99 | $3.25', calories: '140 cal', description: 'Groves Best refreshing chilled pink lemonade served over ice.' },
-  { name: 'Unsweetened Black Tea', price: '$2.99', calories: '0 cal', description: 'Groves Best fresh brewed black tea' },
-  { name: 'Sweet Black Tea', price: '$2.99', calories: '110 cal', description: 'Groves Best fresh brewed sweet tea' },
-  { name: 'Raspberry Tea', price: '$2.99', calories: '120 cal', description: 'Groves Best brewed raspberry tea' },
-  { name: 'Strawberry Lemonade', price: '$3.49', calories: '150 cal', description: "Craft '62 pure cane beverage" },
-  { name: 'Filtered Ice Water', price: '$0.00', calories: '0 cal', description: 'Crisp filtered ice water' },
-  { name: 'Mango Lassi', price: '$3.99', calories: '210 cal', description: 'Traditional creamy sweet yogurt drink blended with ripe Alphonso mango.' },
-  { name: 'Rose Lassi', price: '$3.99', calories: '200 cal', description: 'Fragrant chilled sweet yogurt drink infused with delicate rose syrup.' },
-];
-
 function Logo({ light = false }: { light?: boolean }) {
-  return <a className={`logo ${light ? 'logo-light' : ''}`} href="#top" aria-label="Dasari Fusion Grill home"><img className="brand-banner-logo" src="/assets/images/dasari-logo-banner.png" alt="Dasari Fusion Grill Indian Cuisine" /></a>;
+  const { text, media } = useEditableFields();
+
+  return <a className={`logo ${light ? 'logo-light' : ''}`} href="#top" aria-label={text("dasari-fusion-grill-home")}><img className="brand-banner-logo" {...media("dasari-logo-banner")}  /></a>;
 }
 
 function LoadingScreen() {
+  const { text, media } = useEditableFields();
+
   const [progress, setProgress] = useState(0);
   const [fadingOut, setFadingOut] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -787,23 +423,23 @@ function LoadingScreen() {
     <div className={`loading-screen ${fadingOut ? 'fade-out' : ''}`}>
       <div className="loading-content">
         <div className="loading-art-wrapper">
-          <img src="/assets/images/dasari-loading-art.png" alt="Dasari Tandoor Artwork" className="loading-art-img" />
+          <img {...media("dasari-loading-art")}  className="loading-art-img" />
           <div className="loading-art-glow" />
         </div>
         <div className="loading-text">
-          <h2>DASARI FUSION GRILL</h2>
-          <p className="loading-tag">AUTHENTIC FLAVORS · FUSION EXPERIENCE</p>
+          <h2>{text("dasari-fusion-grill")}</h2>
+          <p className="loading-tag">{text("authentic-flavors-fusion-experience")}</p>
           <div className="loading-bar-container">
             <div className="loading-bar-fill" style={{ width: `${progress}%` }} />
           </div>
-          <span className="loading-percentage">{progress}%</span>
+          <span className="loading-percentage">{progress}{text("label")}</span>
         </div>
       </div>
     </div>
   );
 }
 
-function Badge({ value }: { value?: 'V' | 'VE' | 'GF' }) {
+function Badge({ value }: { value?: string }) {
   return value ? <span className={`badge badge-${value.toLowerCase()}`}>{value}</span> : null;
 }
 
@@ -812,7 +448,7 @@ function PlateCard({ item, active }: { item: FoodItem; active?: boolean }) {
     <article className={`plate-card ${active ? 'plate-active' : ''}`}>
       <div className="plate">
         <div className="plate-inner">
-          <img src={item.image} alt={`Dasari Fusion Grill ${item.name} - ${item.description}`} loading="lazy" />
+          <img {...imageProps(item)} alt={item.alt || item.name} loading="lazy" />
         </div>
       </div>
       <div className="plate-copy">
@@ -831,20 +467,15 @@ function PlateCard({ item, active }: { item: FoodItem; active?: boolean }) {
 }
 
 function PlateCarousel({ items, id }: { items: FoodItem[]; id?: string }) {
+  if (items.length <= 1) return <div className="single-plate-wrapper" id={id}>{items.map(item => <PlateCard key={item.id} item={item} />)}</div>;
+  return <ScrollingPlates items={items} id={id} />;
+}
+
+function ScrollingPlates({ items, id }: { items: FoodItem[]; id?: string }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [dragging, setDragging] = useState(false);
   const dragStart = useRef(0);
   const scrollStart = useRef(0);
-
-  if (items.length <= 1) {
-    return (
-      <div className="single-plate-wrapper" id={id}>
-        {items.map((item, idx) => (
-          <PlateCard key={`${item.name}-${idx}`} item={item} active={false} />
-        ))}
-      </div>
-    );
-  }
 
   // Repeat items to create a seamless infinite loop (at least 18 cards)
   const totalCopies = Math.max(6, Math.ceil(18 / (items.length || 1)));
@@ -953,14 +584,17 @@ function MenuRows({ items }: { items: MenuItem[] }) {
   return (
     <div className="menu-rows">
       {items.map((item) => (
-        <article className="menu-row" key={item.name}>
-          <div>
+        <article className="menu-row" key={item.id}>
+          <div className="managed-menu-row-content">
+            {item.image && <img className="managed-menu-thumbnail" {...imageProps(item)} alt={item.alt || item.name} loading="lazy" />}
+            <div>
             <div className="row-title">
               <h3>{item.name}</h3>
               <Badge value={item.badge} />
               {item.calories && <span className="calorie-tag">{item.calories}</span>}
             </div>
             {item.description && <p>{item.description}</p>}
+            </div>
           </div>
           {item.price && <strong>{item.price}</strong>}
         </article>
@@ -970,8 +604,11 @@ function MenuRows({ items }: { items: MenuItem[] }) {
 }
 
 function Header({ scrolled, onMenuToggle }: { scrolled: boolean; onMenuToggle?: (open: boolean) => void }) {
+  const { text, items } = useEditableFields();
+
   const [open, setOpen] = useState(false);
-  const links = [['MENU', '#menu'], ['POPULAR', '#popular'], ['ABOUT', '#about'], ['LOCATION', '#location']];
+  const links = items("navigation");
+  const mapsUrl = text("google-maps");
   const toggleMenu = () => {
     const next = !open;
     setOpen(next);
@@ -986,11 +623,11 @@ function Header({ scrolled, onMenuToggle }: { scrolled: boolean; onMenuToggle?: 
       <div className="header-inner">
         <Logo light />
         <nav>
-          {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+          {links.map(({ id, name, href }) => <a key={id} href={href}>{name}</a>)}
         </nav>
         <div className="header-actions">
-          <a className="text-link" href={mapsUrl} target="_blank" rel="noreferrer">GET DIRECTIONS</a>
-          <a className="button button-small" href="#menu">VIEW MENU <ArrowRight size={15} /></a>
+          <a className="text-link" href={mapsUrl} target="_blank" rel="noreferrer">{text("get-directions")}</a>
+          <a className="button button-small" href={text("link-menu")}>{text("view-menu")}{' '}<ArrowRight size={15} /></a>
         </div>
         <button className="menu-toggle" aria-label={open ? 'Close menu' : 'Open menu'} onClick={toggleMenu}>
           {open ? <X /> : <Menu />}
@@ -998,13 +635,12 @@ function Header({ scrolled, onMenuToggle }: { scrolled: boolean; onMenuToggle?: 
       </div>
       {open && (
         <div className="mobile-nav">
-          {links.map(([label, href]) => (
-            <a key={href} href={href} onClick={closeMenu}>
-              {label}<ArrowRight size={18} />
+          {links.map(({ id, name, href }) => (
+            <a key={id} href={href} onClick={closeMenu}>
+              {name}<ArrowRight size={18} />
             </a>
           ))}
-          <a href={mapsUrl} target="_blank" rel="noreferrer" onClick={closeMenu}>
-            GET DIRECTIONS<ArrowRight size={18} />
+          <a href={mapsUrl} target="_blank" rel="noreferrer" onClick={closeMenu}>{text("get-directions-2")}<ArrowRight size={18} />
           </a>
         </div>
       )}
@@ -1029,7 +665,7 @@ function ElephantFloralArt({ className = "", light = false }: { className?: stri
       <g strokeWidth="1.2">
         <path d="M 40 450 L 40 180 C 40 100 110 40 190 40 C 270 40 340 100 340 180 L 340 450" strokeWidth="1.4" opacity="0.8" />
         <path d="M 52 450 L 52 185 C 52 110 115 54 190 54 C 265 54 328 110 328 185 L 328 450" strokeWidth="0.8" strokeDasharray="3 3" opacity="0.5" />
-        
+
         {/* Multi-Cusped Mughal / Rajasthani Arch */}
         <path d="M 60 210 C 60 170 85 155 105 160 C 125 140 150 135 168 148 C 178 128 202 128 212 148 C 230 135 255 140 275 160 C 295 155 320 170 320 210" strokeWidth="1.5" />
         <path d="M 70 210 C 70 178 92 165 110 170 C 128 152 150 148 166 158 C 176 140 204 140 214 158 C 230 148 252 152 270 170 C 288 165 310 178 310 210" strokeWidth="0.8" opacity="0.7" />
@@ -1037,7 +673,7 @@ function ElephantFloralArt({ className = "", light = false }: { className?: stri
         {/* Arch Finial & Top Lotus Crest */}
         <path d="M 190 40 L 190 16 M 182 28 C 182 18 190 14 190 14 C 190 14 198 18 198 28 Z" strokeWidth="1.3" />
         <circle cx="190" cy="12" r="2.5" />
-        
+
         {/* Hanging Palace Bells (Ghanta) from Arch Cusps */}
         <line x1="105" y1="160" x2="105" y2="185" strokeWidth="0.9" />
         <path d="M 100 193 C 100 185 110 185 110 193 Z" strokeWidth="1.1" />
@@ -1063,7 +699,7 @@ function ElephantFloralArt({ className = "", light = false }: { className?: stri
         {/* Head & Forehead */}
         <path d="M 172 230 C 158 210 128 210 112 226 C 100 238 96 254 94 276 C 92 298 80 312 66 310 C 56 308 54 296 61 286 C 68 274 84 276 83 290 C 82 296 77 298 72 296" strokeWidth="1.8" />
         <path d="M 112 254 C 106 268 102 282 100 298 C 98 308 92 314 80 314" strokeWidth="1.4" />
-        
+
         {/* Trunk Ridges */}
         <path d="M 98 264 Q 104 268 108 263" strokeWidth="1" />
         <path d="M 96 276 Q 102 280 106 275" strokeWidth="1" />
@@ -1134,7 +770,7 @@ function ElephantFloralArt({ className = "", light = false }: { className?: stri
         {/* ── CEREMONIAL SADDLE BLANKET (JHOOL) ── */}
         <path d="M 170 238 C 188 234 210 237 226 242 L 232 294 C 212 302 186 302 165 294 Z" strokeWidth="1.6" />
         <path d="M 168 244 C 186 240 208 243 223 248 L 228 288 C 211 295 188 295 170 288 Z" strokeWidth="1" opacity="0.8" />
-        
+
         {/* Intricate Diamond Jaali & Lotus Center on Saddle */}
         <g opacity="0.85">
           <line x1="174" y1="250" x2="222" y2="284" strokeWidth="0.8" />
@@ -1271,7 +907,7 @@ function RoyalFloralFrieze({
         <g strokeWidth="1.2">
           <path d="M 15 180 C 40 150 80 165 120 175 C 160 185 210 155 250 145 C 280 138 310 135 340 142" strokeWidth="1.6" />
           <path d="M 25 185 C 55 160 95 175 130 182 C 170 190 215 165 250 152" strokeWidth="0.8" opacity="0.7" />
-          
+
           <g transform="translate(65, 168)" strokeWidth="1">
             <circle cx="0" cy="0" r="4" strokeWidth="1.2" />
             <circle cx="0" cy="0" r="1.5" fill={strokeColor} />
@@ -1468,10 +1104,6 @@ function LotusBorderBottom({ className = "" }: { className?: string }) {
   return <RoyalFloralFrieze className={`lotus-border-bottom ${className}`} color="#3a5c3a" flipY />;
 }
 
-function IndianFloralDivider({ className = "", light = false }: { className?: string; light?: boolean }) {
-  return <RoyalFloralFrieze className={`indian-floral-divider ${className}`} light={light} />;
-}
-
 function EdgeFiligreeDecor({ className = "", light = false, flip = false }: { className?: string; light?: boolean; flip?: boolean }) {
   const strokeColor = light ? "#d4a74a" : "#3a5c3a";
   return (
@@ -1534,105 +1166,9 @@ function EdgeFiligreeDecor({ className = "", light = false, flip = false }: { cl
   );
 }
 
-function LotusDecor({ size = 120, className = "", light = false }: { size?: number; className?: string; light?: boolean }) {
-  const c = light ? "rgba(212,167,74,0.22)" : "rgba(58,92,58,0.18)";
-  return (
-    <svg viewBox="0 0 120 120" width={size} height={size} fill="none" stroke={c} strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" className={`flower-decor ${className}`} aria-hidden="true">
-      {/* Outer petals */}
-      {[0,30,60,90,120,150,180,210,240,270,300,330].map((a,i)=>{
-        const r = a * Math.PI / 180;
-        const x = 60 + 40 * Math.cos(r), y = 60 + 40 * Math.sin(r);
-        const cx1 = 60 + 28*Math.cos(r-0.4), cy1 = 60 + 28*Math.sin(r-0.4);
-        const cx2 = 60 + 28*Math.cos(r+0.4), cy2 = 60 + 28*Math.sin(r+0.4);
-        return <path key={i} d={`M60 60 C${cx1} ${cy1} ${x-4*Math.cos(r+1.2)} ${y-4*Math.sin(r+1.2)} ${x} ${y} C${x-4*Math.cos(r-1.2)} ${y-4*Math.sin(r-1.2)} ${cx2} ${cy2} 60 60`} />;
-      })}
-      {/* Inner petals */}
-      {[15,75,135,195,255,315].map((a,i)=>{
-        const r = a * Math.PI / 180;
-        const x = 60 + 22 * Math.cos(r), y = 60 + 22 * Math.sin(r);
-        return <path key={i} d={`M60 60 Q${60+15*Math.cos(r-0.5)} ${60+15*Math.sin(r-0.5)} ${x} ${y} Q${60+15*Math.cos(r+0.5)} ${60+15*Math.sin(r+0.5)} 60 60`} />;
-      })}
-      <circle cx="60" cy="60" r="8" />
-      <circle cx="60" cy="60" r="4" />
-      <circle cx="60" cy="60" r="1.5" />
-    </svg>
-  );
-}
-
 /* ── Mandala Decor ── */
-function MandalaDecor({ size = 180, className = "", light = false }: { size?: number; className?: string; light?: boolean }) {
-  const c = light ? "rgba(212,167,74,0.18)" : "rgba(58,92,58,0.15)";
-  const rings = [12, 20, 30, 42, 54];
-  return (
-    <svg viewBox="0 0 140 140" width={size} height={size} fill="none" stroke={c} strokeWidth="0.9" strokeLinecap="round" strokeLinejoin="round" className={`flower-decor ${className}`} aria-hidden="true">
-      {rings.map((r,ri)=>(
-        <g key={ri}>
-          <circle cx="70" cy="70" r={r} />
-          {Array.from({length: 6+ri*3},(_,i)=>{
-            const a = (i/(6+ri*3))*2*Math.PI;
-            return <line key={i} x1={70+r*Math.cos(a)} y1={70+r*Math.sin(a)} x2={70+(r+4)*Math.cos(a)} y2={70+(r+4)*Math.sin(a)} strokeWidth="0.7" />;
-          })}
-        </g>
-      ))}
-      {/* Petal ring */}
-      {Array.from({length:12},(_,i)=>{
-        const a = i/12*2*Math.PI, r1=42, r2=58;
-        const x1=70+r1*Math.cos(a), y1=70+r1*Math.sin(a);
-        const x2=70+r2*Math.cos(a), y2=70+r2*Math.sin(a);
-        const cx=70+(r1+r2)/2*Math.cos(a-0.25)+8*Math.cos(a+Math.PI/2), cy=70+(r1+r2)/2*Math.sin(a-0.25)+8*Math.sin(a+Math.PI/2);
-        const cx2=70+(r1+r2)/2*Math.cos(a+0.25)+8*Math.cos(a-Math.PI/2), cy2=70+(r1+r2)/2*Math.sin(a+0.25)+8*Math.sin(a-Math.PI/2);
-        return <path key={i} d={`M${x1} ${y1} C${cx} ${cy} ${cx2} ${cy2} ${x2} ${y2}`} />;
-      })}
-      <circle cx="70" cy="70" r="6" />
-      <circle cx="70" cy="70" r="2" />
-    </svg>
-  );
-}
-
 /* ── Kolam / Rangoli Grid Pattern ── */
-function KolamDecor({ size = 100, className = "", light = false }: { size?: number; className?: string; light?: boolean }) {
-  const c = light ? "rgba(212,167,74,0.2)" : "rgba(58,92,58,0.16)";
-  return (
-    <svg viewBox="0 0 100 100" width={size} height={size} fill="none" stroke={c} strokeWidth="0.9" className={`flower-decor ${className}`} aria-hidden="true">
-      {/* Diamond grid */}
-      {[20,35,50,65,80].map(x=>[20,35,50,65,80].map(y=>(
-        <g key={`${x}-${y}`}>
-          <rect x={x-6} y={y-6} width="12" height="12" transform={`rotate(45 ${x} ${y})`} strokeWidth="0.8" />
-          <circle cx={x} cy={y} r="2" />
-        </g>
-      )))}
-      {/* Connecting lines */}
-      {[20,35,50,65,80].map(x=><line key={x} x1={x} y1="14" x2={x} y2="86" strokeWidth="0.5" opacity="0.5" />)}
-      {[20,35,50,65,80].map(y=><line key={y} x1="14" y1={y} x2="86" y2={y} strokeWidth="0.5" opacity="0.5" />)}
-    </svg>
-  );
-}
-
 /* ── Vine/Flower corner decoration ── */
-function VineDecor({ className = "", light = false, flip = false }: { className?: string; light?: boolean; flip?: boolean }) {
-  const c = light ? "rgba(212,167,74,0.2)" : "rgba(58,92,58,0.16)";
-  return (
-    <svg viewBox="0 0 160 160" width="160" height="160" fill="none" stroke={c} strokeWidth="1" strokeLinecap="round" className={`flower-decor vine-decor ${className}`} aria-hidden="true" style={{ transform: flip ? 'scaleX(-1)' : undefined }}>
-      {/* Main vine curve */}
-      <path d="M10 150 C40 120 80 100 100 60 C115 30 100 10 80 15" strokeWidth="1.2" />
-      {/* Flower buds along vine */}
-      {[[45,115],[65,90],[85,65],[95,45]].map(([x,y],i)=>(
-        <g key={i}>
-          <circle cx={x} cy={y} r={8-i} />
-          {[0,60,120,180,240,300].map((a,j)=>{
-            const r = a*Math.PI/180, r2=7-i;
-            return <path key={j} d={`M${x} ${y} Q${x+r2*0.7*Math.cos(r-0.5)} ${y+r2*0.7*Math.sin(r-0.5)} ${x+r2*Math.cos(r)} ${y+r2*Math.sin(r)} Q${x+r2*0.7*Math.cos(r+0.5)} ${y+r2*0.7*Math.sin(r+0.5)} ${x} ${y}`} strokeWidth="0.8" />;
-          })}
-        </g>
-      ))}
-      {/* Leaves */}
-      <path d="M45 115 C35 100 25 108 30 118 C35 128 50 120 45 115" />
-      <path d="M70 88 C80 78 90 85 85 96 C80 107 65 98 70 88" />
-      <path d="M87 62 C78 52 68 58 72 68 C76 78 92 72 87 62" />
-    </svg>
-  );
-}
-
 function SectionIntro({ eyebrow, title, copy, light = false }: { eyebrow?: string; title: string; copy?: string; light?: boolean }) {
   return (
     <div className="section-intro">
@@ -1644,51 +1180,126 @@ function SectionIntro({ eyebrow, title, copy, light = false }: { eyebrow?: strin
   );
 }
 
-function App() {
+export function OriginalLayout({children}: {children: React.ReactNode}) {
+  const { text, media, items, appearance } = useEditableFields();
+  const preview = useSitePreview();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [selectedMap, setSelectedMap] = useState<'google' | 'apple'>('google');
-
+  const mapsUrl = text("google-maps");
+  const storePhone = text("phone");
+  const storeEmail = text("email");
+  const phoneHref = "tel:" + storePhone.replace(/[^+\d]/g, "");
+  const emailHref = "mailto:" + storeEmail;
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 32);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener("scroll", onScroll, {passive: true});
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
+  return <div id="top" className="app" data-site-preview={preview} style={themeStyle(appearance)}>
+    {!preview && <LoadingScreen />}
+    <Header scrolled={scrolled} onMenuToggle={setMenuOpen} />
+    <main>{children}</main>
+    <footer className="footer">
+      <PuneFloralBorder color="#d4a74a" opacity={0.3} className="footer-pune-border" />
+      <div className="footer-top">
+        <div className="footer-brand-col">
+          <Logo light />
+          <p className="footer-tag">{text("indian-fusion-indian-flavors-bowls-naan")}</p>
+          <div className="footer-contact">
+            <a href={phoneHref} className="footer-contact-link">
+              <span className="footer-contact-icon">{text("label-2")}</span>{storePhone}
+            </a>
+            <a href={emailHref} className="footer-contact-link">
+              <span className="footer-contact-icon">{text("label-3")}</span>{storeEmail}
+            </a>
+          </div>
+        </div>
+        <div className="footer-halal-badge">
+          <img
+            {...media("halal-badge")}
+            className="halal-badge-img"
+          />
+          <div className="halal-badge-copy">
+            <span className="halal-pill-label">{text("100-certified")}</span>
+            <strong>{text("halal-food")}</strong>
+            <small>{text("all-meats-amp-ingredients-certified-halal")}</small>
+          </div>
+        </div>
+        <p className="footer-services">{text("dine-in-take-out-catering")}</p>
+        <a className="button button-cream" href={mapsUrl} target="_blank" rel="noreferrer">{text("get-directions-3")}{' '}<ArrowRight size={16} />
+        </a>
+      </div>
+      <div className="footer-arabesque">
+        <SerlioArabesqueTailpiece size={64} color="#d4a74a" opacity={0.65} />
+      </div>
+      <div className="footer-bottom">
+        <div className="footer-halal-inline">
+          <img
+            {...media("halal-badge")}
+            className="halal-badge-inline-img"
+          />
+          <span>{text("100-halal-food-certified-authentic-indian-taste-your")}</span>
+        </div>
+        <div className="footer-nav">
+          {items("footer-links").map(({ id, name, href }) => (
+            <a href={href} key={id}>{name}</a>
+          ))}
+        </div>
+        <span>{text("gf-gluten-free-v-vegetarian-ve-vegan")}</span>
+      </div>
+    </footer>
+    {!menuOpen && media("halal-badge").src && <a href={text("link-about")} className="floating-halal-badge" title={text("100-halal-food-certified")} aria-label={text("100-halal-food-certified-2")}>
+        <img
+          {...media("halal-badge")}
+          className="floating-halal-img"
+        />
+      </a>}
+  </div>;
+}
 
-  return <div id="top" className="app"><LoadingScreen /><Header scrolled={scrolled} onMenuToggle={setMenuOpen} />
-    <main>
-      <section className="hero"><div className="hero-bg"><img src="/assets/images/hero_farm_mountains_bg.jpg" alt="Dasari Fusion Grill farm feast with rotisserie machine, Indian mountains, and table spread" /></div><div className="hero-overlay" /><div className="hero-content"><p className="eyebrow hero-eyebrow">INDIAN FUSION · INDIAN FLAVORS · BOWLS · NAAN</p><h1><span>DASARI</span><em>FUSION GRILL</em></h1><p className="hero-subtitle">AUTHENTIC INDIAN FLAVORS.<br />BUILT YOUR WAY.</p><p className="hero-body">Slow-roasted and spice-simmered.</p></div><div className="hero-mark">EST. IN FLAVOR<br /><span>01</span></div></section>
-
-      {/* Section 2: Featured Banners Infinite Carousel */}
-      <TopHeroCarousel />
-
-      <section className="intro section-pad" id="intro">
-        <div className="intro-mark" title="Sacred Indian Temple Architecture">
+export function OriginalSection({type}: {type: string}) {
+  const {text, media, items, category} = useEditableFields();
+  const siteText = useSiteText();
+  const [selectedMap, setSelectedMap] = useState<"google" | "apple">("google");
+  const mapsUrl = siteText("google-maps");
+  const storePhone = siteText("phone");
+  const storeEmail = siteText("email");
+  const phoneHref = "tel:" + storePhone.replace(/[^+\d]/g, "");
+  const emailHref = "mailto:" + storeEmail;
+  const appleMapsUrl = siteText("apple-maps");
+  const fullAddress = [siteText("street"), siteText("city")].filter(Boolean).join(", ");
+  switch (type) {
+    case "highlights": return <TopHeroCarousel />;
+    case "hero":
+      return (<section className="hero"><div className="hero-bg"><img {...media("hero-farm-mountains-bg")}  /></div><div className="hero-overlay" /><div className="hero-content"><p className="eyebrow hero-eyebrow">{text("indian-fusion-indian-flavors-bowls-naan")}</p><h1><span>{text("dasari")}</span><em>{text("fusion-grill")}</em></h1><p className="hero-subtitle">{text("authentic-indian-flavors")}<br />{text("built-your-way")}</p><p className="hero-body">{text("slow-roasted-and-spice-simmered")}</p></div><div className="hero-mark">{text("est-in-flavor")}<br /><span>01</span></div></section>);
+    case "intro":
+      return (<section className="intro section-pad" id="intro">
+        <div className="intro-mark" title={text("sacred-indian-temple-architecture")}>
           <TempleWireframe />
         </div>
         <div className="intro-content">
-          <p className="eyebrow">THE DASARI WAY</p>
-          <h2>Authentic flavors.<br /><i>Modern fusion.</i></h2>
-          <p>Indian classics meet authentic homestyle cooking. Enjoy our $12.99 Indian curry bowls with fresh tandoori bread, savory rotisserie chicken, crazy crispy chicken combos, and street snacks.</p>
+          <p className="eyebrow">{text("the-dasari-way")}</p>
+          <h2>{text("authentic-flavors")}<br /><i>{text("modern-fusion")}</i></h2>
+          <p>{text("indian-classics-meet-authentic-homestyle-cooking-enj")}</p>
           <div style={{ margin: '14px 0 16px 0' }}>
             <FloralFleuronDivider color="#3a5c3a" size={42} opacity={0.6} />
           </div>
-          <a className="underlined-link" href="#about">OUR STORY <ArrowRight size={16} /></a>
+          <a className="underlined-link" href={text("link-about")}>{text("our-story")}{' '}<ArrowRight size={16} /></a>
         </div>
-        <div className="intro-right" title="Royal Indian Ceremonial Elephant">
+        <div className="intro-right" title={text("royal-indian-ceremonial-elephant")}>
           <ElephantFloralArt />
         </div>
-      </section>
-
-      <section className="popular section-pad section-dark" id="popular">
+      </section>);
+    case "popular":
+      return (<section className="popular section-pad section-dark" id="popular">
         <div className="section-head">
-          <SectionIntro eyebrow="THE CROWD FAVORITES" title="Popular picks" copy="The plates people come back for." light />
-          <div className="section-number">01 <span>/ 04</span></div>
+          <SectionIntro eyebrow={text("the-crowd-favorites")} title={text("popular-picks")} copy={text("the-plates-people-come-back-for")} light />
+          <div className="section-number">01 <span>{text("04")}</span></div>
         </div>
-        <PlateCarousel items={popular} />
-      </section>
-
-      <section className="bowl-section section-pad" id="menu">
+        <PlateCarousel items={items("dishes")} />
+      </section>);
+    case "curry-bowls":
+      return (<section className="bowl-section section-pad" id="menu">
         <FloralCornerAccent position="top-left" size={64} color="#d4a74a" opacity={0.35} />
         <FloralCornerAccent position="top-right" size={64} color="#d4a74a" opacity={0.35} />
         <div className="bowl-edge-decor-left">
@@ -1703,18 +1314,16 @@ function App() {
 
         <div className="bowl-heading">
           <div>
-            <p className="eyebrow">WITH FRESH TANDOORI BREAD &amp; WHITE BASMATI RICE</p>
-            <h2>Indian Curry <i>Bowls.</i></h2>
+            <p className="eyebrow">{text("with-fresh-tandoori-bread-amp-white-basmati-rice")}</p>
+            <h2>{text("indian-curry")}{' '}<i>{text("bowls")}</i></h2>
           </div>
           <div className="price-callout">
-            <span>ALL BOWLS</span>
-            <strong>$12.99</strong>
+            <span>{text("all-bowls")}</span>
+            <strong>{text("12-99")}</strong>
           </div>
         </div>
 
-        <p className="bowl-lede">
-          Choose your favorite Indian curry bowl, served complete with fresh-baked tandoori bread, fragrant white basmati rice, signature sauces, and a cold drink.
-        </p>
+        <p className="bowl-lede">{text("choose-your-favorite-indian-curry-bowl-served-comple")}</p>
 
         <IndianCurryBowlsShowcase />
 
@@ -1722,94 +1331,23 @@ function App() {
         <LotusBorderBottom />
         <FloralCornerAccent position="bottom-left" size={64} color="#d4a74a" opacity={0.35} />
         <FloralCornerAccent position="bottom-right" size={64} color="#d4a74a" opacity={0.35} />
-      </section>
-
-      <section className="menu-section section-pad"><div className="category-bar">{categories.map((category, index) => <a key={category} className={index === 0 ? 'active' : ''} href={index === 0 ? '#menu' : `#${category.toLowerCase().replace(/ /g, '-').replace('&', 'and')}`}>{category}</a>)}</div>
-        <section className="menu-block" id="crispy-chicken-combos">
-          <div className="menu-block-head">
-            <SectionIntro
-              eyebrow="EXTRA CRUNCHY · EXTRA BOLD"
-              title="Crazy Crispy Chicken Combos"
-              copy="Every combo includes golden crispy chicken tossed in your choice of signature flavor, crispy golden fries, any ice-cold drink, and our house garlic mayonnaise dip."
-            />
-            <span className="menu-index">02</span>
-          </div>
-          <CrazyCrispyChickenShowcase />
-        </section>
-        <section className="menu-block" id="chef-select"><div className="menu-block-head"><SectionIntro eyebrow="CHOOSE A DASARI FAVORITE" title="Chef select bowls" copy="Already built, already balanced. A Dasari favorite in one order." /><span className="menu-index">03</span></div><MenuRows items={chefBowls} /></section>
-        <div className="visual-break"><img src={photos.feast} alt="Dasari Fusion Grill Indian food spread with curries, basmati rice and fresh tandoori naan" loading="lazy" /><div><p>Slow-roasted.<br /><i>Fresh-baked.</i><br />Spice-simmered.</p><FloralFleuronDivider color="#d4a74a" size={38} opacity={0.75} /><span>DASARI FUSION GRILL</span></div></div>
-        <section className="menu-block snack-block" id="street-snacks"><div className="menu-block-head"><SectionIntro eyebrow="SMALL PLATES FOR THE TABLE" title="Street snacks" copy="Or for one determined person." /><span className="menu-index">04</span></div><PlateCarousel items={snackItems} /></section>
-        <section className="rotisserie-showcase-section" id="rotisserie">
-          <div className="rotisserie-showcase-bg">
-            <img src="/assets/images/rotisserie_farm_bg.jpg" alt="Dasari farm feast background" className="rotisserie-bg-img" />
-            <div className="rotisserie-bg-overlay" />
-          </div>
-          <div className="rotisserie-showcase-container">
-            <div className="rotisserie-machine-col">
-              <div className="rotisserie-machine-card">
-                <div className="rotisserie-oven-glow" />
-                <img
-                  src="/assets/images/rotisserie_machine.jpg"
-                  alt="Articia Rotisserie Oven with golden roasted chickens at Dasari Fusion Grill"
-                  className="rotisserie-machine-img"
-                />
-              </div>
-            </div>
-            <div className="rotisserie-content-col">
-              <h2 className="rotisserie-hero-title">
-                <span>OUR SIGNATURE</span>
-                <em>ROTISSERIE CHICKEN</em>
-              </h2>
-              <p className="rotisserie-hero-subtitle">Slow-Roasted · Spice-Marinated · Flame-Seared</p>
-              <p className="rotisserie-hero-description">
-                Slow-roasted daily in our open-flame rotisserie oven. Marinated for 24 hours in authentic Indian aromatics, yielding golden crispy skin and exceptionally tender, juicy meat.
-              </p>
-              
-              <div className="rotisserie-clean-specs">
-                <div className="spec-bullet">
-                  <Flame size={18} className="spec-icon" />
-                  <div>
-                    <strong>Slow Open-Flame Roasting</strong>
-                    <span>Cooked naturally over open heat with zero heavy oils or greases.</span>
-                  </div>
-                </div>
-                <div className="spec-bullet">
-                  <Leaf size={18} className="spec-icon" />
-                  <div>
-                    <strong>100% Whole Spices &amp; Real Ingredients</strong>
-                    <span>House-ground Indian masala rub, free from artificial colors or flavorings.</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="rotisserie-dishes-header">
-            <SectionIntro eyebrow="SERVED FRESH FROM THE ROTISSERIE" title="Rotisserie Chicken Plates" copy="Served whole, half, or over basmati rice with your choice of signature sauces." />
-          </div>
-          <PlateCarousel items={rotisserieItems} />
-        </section>
-        <section className="menu-block compact-block" id="family-meals"><div className="menu-block-head"><SectionIntro eyebrow="SERVES THE TABLE · SOLD BY THE PINT OR QUART" title="Family meals" /><span className="menu-index">05</span></div><MenuRows items={familyItems} /></section>
-        <section className="menu-block compact-block" id="lentils-and-masalas"><div className="menu-block-head"><SectionIntro eyebrow="PINT OR QUART · ON THEIR OWN OR PILED OVER RICE" title="Lentils & masalas" /><span className="menu-index">06</span></div><MenuRows items={lentilItems} /></section>
-        <section className="menu-block compact-block" id="sides-and-extras"><div className="menu-block-head"><SectionIntro eyebrow="ROUND OUT ANY ORDER" title="Sides & extras" /><span className="menu-index">07</span></div><MenuRows items={sideItems} /></section>
-        <section className="menu-block compact-block" id="beverages"><div className="menu-block-head"><SectionIntro eyebrow="LASSI & CHILLED FOUNTAIN DRINKS" title="Beverages" copy="Refreshing Mango & Rose lassis, fountain sodas (Pepsi, Coca-Cola, Orange, Diet Coke, Sprite), brewed teas, and lemonade." /><span className="menu-index">08</span></div><MenuRows items={beverageItems} /></section>
-      </section>
-
-      <section className="about-section section-pad" id="about"><div className="about-art"><div className="art-circle"><img src="/assets/images/dasari-loading-art.png" alt="Dasari Fusion Grill brand artwork" loading="lazy" onError={(event) => { event.currentTarget.src = photos.feast; }} /></div><span className="art-label">AUTHENTIC<br />TASTE</span></div><div className="about-copy"><p className="eyebrow">MORE THAN A MEAL</p><h2>Authentic Indian taste,<br /><i>your way.</i></h2><p>We keep the classics close and give you room to make them yours. Fresh ingredients, slow-roasted meats, fresh-baked naan and masalas that take their time.</p><div className="service-list"><span>DINE IN</span><span>TAKE OUT</span><span>CATERING</span><span>100% HALAL</span></div><p className="small-note">Ask us about family meals, catering trays and party-size orders.</p></div></section>
-
-      <section className="location-section section-pad" id="location">
+      </section>);
+    case "about":
+      return (<section className="about-section section-pad" id="about"><div className="about-art"><div className="art-circle"><img {...media("dasari-loading-art")}  loading="lazy" /></div><span className="art-label">{text("authentic")}<br />{text("taste")}</span></div><div className="about-copy"><p className="eyebrow">{text("more-than-a-meal")}</p><h2>{text("authentic-indian-taste")}<br /><i>{text("your-way")}</i></h2><p>{text("we-keep-the-classics-close-and-give-you-room-to-make")}</p><div className="service-list"><span>{text("dine-in")}</span><span>{text("take-out")}</span><span>{text("catering")}</span><span>{text("100-halal")}</span></div><p className="small-note">{text("ask-us-about-family-meals-catering-trays-and-party-s")}</p></div></section>);
+    case "location":
+      return (<section className="location-section section-pad" id="location">
         <div className="location-panel">
           <div className="location-copy">
-            <p className="eyebrow">MAKE A LITTLE ROOM</p>
-            <h2>Come find us.</h2>
+            <p className="eyebrow">{text("make-a-little-room")}</p>
+            <h2>{text("come-find-us")}</h2>
             <div className="location-address-block">
-              <p className="location-restaurant-title">DASARI FUSION GRILL</p>
+              <p className="location-restaurant-title">{text("dasari-fusion-grill")}</p>
               <p className="location-street-address">
-                <MapPin size={18} className="location-pin-icon" /> 1163 E Tallmadge Ave
-              </p>
-              <p className="location-city-state">Akron, OH 44310</p>
-              <span className="location-subtag">Indian fusion · Indian flavors · Bowls · Naan</span>
+                <MapPin size={18} className="location-pin-icon" />{' '}{siteText("street")}</p>
+              <p className="location-city-state">{siteText("city")}</p>
+              <span className="location-subtag">{text("indian-fusion-indian-flavors-bowls-naan")}</span>
             </div>
+            {siteText("hours") && <p className="site-opening-hours">{siteText("hours")}</p>}
             <div className="location-actions">
               <div className="location-buttons-row">
                 <a
@@ -1819,8 +1357,7 @@ function App() {
                   rel="noopener noreferrer"
                   onClick={() => setSelectedMap('google')}
                 >
-                  <MapPin size={16} /> GOOGLE MAPS ↗
-                </a>
+                  <MapPin size={16} />{' '}{text("google-maps")}</a>
                 <a
                   className={`button map-select-btn button-apple-maps ${selectedMap === 'apple' ? 'active-apple-btn' : 'inactive-map-btn'}`}
                   href={appleMapsUrl}
@@ -1828,8 +1365,7 @@ function App() {
                   rel="noopener noreferrer"
                   onClick={() => setSelectedMap('apple')}
                 >
-                  <AppleIcon size={14} /> APPLE MAPS ↗
-                </a>
+                  <AppleIcon size={14} />{' '}{text("apple-maps")}</a>
               </div>
             </div>
           </div>
@@ -1840,20 +1376,18 @@ function App() {
                 className={`map-switch-tab ${selectedMap === 'google' ? 'tab-active-google' : ''}`}
                 onClick={() => setSelectedMap('google')}
               >
-                <MapPin size={14} /> Google Maps
-              </button>
+                <MapPin size={14} />{' '}{text("google-maps-2")}</button>
               <button
                 type="button"
                 className={`map-switch-tab ${selectedMap === 'apple' ? 'tab-active-apple' : ''}`}
                 onClick={() => setSelectedMap('apple')}
               >
-                <AppleIcon size={13} /> Apple Maps
-              </button>
+                <AppleIcon size={13} />{' '}{text("apple-maps-2")}</button>
             </div>
             {selectedMap === 'google' ? (
               <iframe
-                src={mapEmbedUrl}
-                title="Dasari Fusion Grill location on Google Maps - 1163 E Tallmadge Ave, Akron, OH 44310"
+                src={safeMapEmbed(text("map-embed-url"))}
+                title={text("dasari-fusion-grill-location-on-google-maps-1163-e-t")}
                 loading="lazy"
                 allowFullScreen
                 referrerPolicy="no-referrer-when-downgrade"
@@ -1861,8 +1395,7 @@ function App() {
             ) : (
               <div className="apple-map-view">
                 <img
-                  src="/assets/images/apple-map-preview.png"
-                  alt="Apple Maps preview for Dasari Fusion Grill"
+                  {...media("apple-map-preview")}
                   className="apple-map-bg-img"
                 />
                 <div className="apple-map-content-overlay">
@@ -1871,15 +1404,15 @@ function App() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="apple-map-pin-marker"
-                    title="Open Dasari Fusion Grill in Apple Maps"
+                    title={text("open-dasari-fusion-grill-in-apple-maps")}
                   >
                     <div className="apple-pin-pulse" />
                     <div className="apple-pin-head">
                       <MapPin size={22} className="apple-pin-icon" />
                     </div>
                     <div className="apple-pin-callout">
-                      <strong>DASARI FUSION GRILL</strong>
-                      <span>1163 E Tallmadge Ave, Akron, OH 44310</span>
+                      <strong>{text("dasari-fusion-grill-2")}</strong>
+                      <span>{fullAddress}</span>
                     </div>
                   </a>
 
@@ -1888,89 +1421,98 @@ function App() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="apple-map-launch-btn"
-                    title="Open in Apple Maps"
+                    title={text("open-in-apple-maps")}
                   >
-                    <AppleIcon size={15} /> Open in Apple Maps ↗
-                  </a>
+                    <AppleIcon size={15} />{' '}{text("open-in-apple-maps-2")}</a>
                 </div>
               </div>
             )}
             <div className="map-overlay-note">
               <MapPin size={17} />
               <div>
-                <strong>DASARI FUSION GRILL</strong>
-                <span>1163 E Tallmadge Ave, Akron, OH 44310</span>
-                <a href={`tel:${storePhone.replace(/\s/g,'')}`} className="map-contact-link">📞 {storePhone}</a>
-                <a href={`mailto:${storeEmail}`} className="map-contact-link">✉ {storeEmail}</a>
+                <strong>{text("dasari-fusion-grill-3")}</strong>
+                <span>{fullAddress}</span>
+                <a href={phoneHref} className="map-contact-link">{text("label")}{' '}{storePhone}</a>
+                <a href={emailHref} className="map-contact-link">{text("label-2")}{' '}{storeEmail}</a>
               </div>
             </div>
           </div>
         </div>
-      </section>
-    </main>
-    <footer className="footer">
-      <PuneFloralBorder color="#d4a74a" opacity={0.3} className="footer-pune-border" />
-      <div className="footer-top">
-        <div className="footer-brand-col">
-          <Logo light />
-          <p className="footer-tag">INDIAN FUSION · INDIAN FLAVORS · BOWLS · NAAN</p>
-          <div className="footer-contact">
-            <a href={`tel:${storePhone.replace(/\s/g,'')}`} className="footer-contact-link">
-              <span className="footer-contact-icon">📞</span>{storePhone}
-            </a>
-            <a href={`mailto:${storeEmail}`} className="footer-contact-link">
-              <span className="footer-contact-icon">✉</span>{storeEmail}
-            </a>
+      </section>);
+    case "crispy-chicken-combos":
+      return (<section className="menu-block" id="crispy-chicken-combos">
+          <div className="menu-block-head">
+            <SectionIntro
+              eyebrow={text("extra-crunchy-extra-bold")}
+              title={text("crazy-crispy-chicken-combos")}
+              copy={text("every-combo-includes-golden-crispy-chicken-tossed-in")}
+            />
+            <span className="menu-index">02</span>
           </div>
-        </div>
-        <div className="footer-halal-badge">
-          <img
-            src="/assets/images/halal-certified-badge.png"
-            alt="Halal Food Certified"
-            className="halal-badge-img"
-          />
-          <div className="halal-badge-copy">
-            <span className="halal-pill-label">100% CERTIFIED</span>
-            <strong>HALAL FOOD</strong>
-            <small>All meats &amp; ingredients certified Halal</small>
+          <CrazyCrispyChickenShowcase />
+        </section>);
+    case "chef-select":
+      return (<section className="menu-block" id="chef-select"><div className="menu-block-head"><SectionIntro eyebrow={text("choose-a-dasari-favorite")} title={text("chef-select-bowls")} copy={text("already-built-already-balanced-a-dasari-favorite-in")} /><span className="menu-index">03</span></div><MenuRows items={items("dishes")} /></section>);
+    case "food-banner":
+      return (<div className="visual-break"><img {...media("curry-masala-bowls")}  loading="lazy" /><div><p>{text("slow-roasted")}<br /><i>{text("fresh-baked")}</i><br />{text("spice-simmered")}</p><FloralFleuronDivider color="#d4a74a" size={38} opacity={0.75} /><span>{text("dasari-fusion-grill")}</span></div></div>);
+    case "street-snacks":
+      return (<section className="menu-block snack-block" id="street-snacks"><div className="menu-block-head"><SectionIntro eyebrow={text("small-plates-for-the-table")} title={text("street-snacks")} copy={text("or-for-one-determined-person")} /><span className="menu-index">04</span></div><PlateCarousel items={items("dishes")} /></section>);
+    case "rotisserie":
+      return (<section className="rotisserie-showcase-section" id="rotisserie">
+          <div className="rotisserie-showcase-bg">
+            <img {...media("rotisserie-farm-bg")}  className="rotisserie-bg-img" />
+            <div className="rotisserie-bg-overlay" />
           </div>
-        </div>
-        <p className="footer-services">DINE IN · TAKE OUT · CATERING</p>
-        <a className="button button-cream" href={mapsUrl} target="_blank" rel="noreferrer">
-          GET DIRECTIONS <ArrowRight size={16} />
-        </a>
-      </div>
-      <div className="footer-arabesque">
-        <SerlioArabesqueTailpiece size={64} color="#d4a74a" opacity={0.65} />
-      </div>
-      <div className="footer-bottom">
-        <div className="footer-halal-inline">
-          <img
-            src="/assets/images/halal-certified-badge.png"
-            alt="Halal Food Certified"
-            className="halal-badge-inline-img"
-          />
-          <span>100% Halal Food Certified · Authentic Indian taste, your way.</span>
-        </div>
-        <div className="footer-nav">
-          {[['MENU', '#menu'], ['ABOUT', '#about'], ['POPULAR', '#popular'], ['LOCATION', '#location']].map(([label, href]) => (
-            <a href={href} key={href}>{label}</a>
-          ))}
-        </div>
-        <span>GF = Gluten Free · V = Vegetarian · VE = Vegan</span>
-      </div>
-    </footer>
-    {/* Floating Halal badge on right side - clean badge only, hidden when mobile menu is open */}
-    {!menuOpen && (
-      <a href="#about" className="floating-halal-badge" title="100% Halal Food Certified" aria-label="100% Halal Food Certified">
-        <img
-          src="/assets/images/halal-certified-badge.png"
-          alt="Halal Food Certified"
-          className="floating-halal-img"
-        />
-      </a>
-    )}
-  </div>;
-}
+          <div className="rotisserie-showcase-container">
+            <div className="rotisserie-machine-col">
+              <div className="rotisserie-machine-card">
+                <div className="rotisserie-oven-glow" />
+                <img
+                  {...media("rotisserie-machine")}
+                  className="rotisserie-machine-img"
+                />
+              </div>
+            </div>
+            <div className="rotisserie-content-col">
+              <h2 className="rotisserie-hero-title">
+                <span>{text("our-signature")}</span>
+                <em>{text("rotisserie-chicken")}</em>
+              </h2>
+              <p className="rotisserie-hero-subtitle">{text("slow-roasted-spice-marinated-flame-seared")}</p>
+              <p className="rotisserie-hero-description">{text("slow-roasted-daily-in-our-open-flame-rotisserie-oven")}</p>
 
-export default App;
+              <div className="rotisserie-clean-specs">
+                <div className="spec-bullet">
+                  <Flame size={18} className="spec-icon" />
+                  <div>
+                    <strong>{text("slow-open-flame-roasting")}</strong>
+                    <span>{text("cooked-naturally-over-open-heat-with-zero-heavy-oils")}</span>
+                  </div>
+                </div>
+                <div className="spec-bullet">
+                  <Leaf size={18} className="spec-icon" />
+                  <div>
+                    <strong>{text("100-whole-spices-amp-real-ingredients")}</strong>
+                    <span>{text("house-ground-indian-masala-rub-free-from-artificial")}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="rotisserie-dishes-header">
+            <SectionIntro eyebrow={text("served-fresh-from-the-rotisserie")} title={text("rotisserie-chicken-plates")} copy={text("served-whole-half-or-over-basmati-rice-with-your-cho")} />
+          </div>
+          <PlateCarousel items={items("dishes")} />
+        </section>);
+    case "family-meals":
+      return (<section className="menu-block compact-block" id="family-meals"><div className="menu-block-head"><SectionIntro eyebrow={text("serves-the-table-sold-by-the-pint-or-quart")} title={text("family-meals")} /><span className="menu-index">05</span></div><MenuRows items={items("dishes")} /></section>);
+    case "lentils-and-masalas":
+      return (<section className="menu-block compact-block" id="lentils-and-masalas"><div className="menu-block-head"><SectionIntro eyebrow={text("pint-or-quart-on-their-own-or-piled-over-rice")} title={text("lentils-masalas")} /><span className="menu-index">06</span></div><MenuRows items={items("dishes")} /></section>);
+    case "sides-and-extras":
+      return (<section className="menu-block compact-block" id="sides-and-extras"><div className="menu-block-head"><SectionIntro eyebrow={text("round-out-any-order")} title={text("sides-extras")} /><span className="menu-index">07</span></div><MenuRows items={items("dishes")} /></section>);
+    case "beverages":
+      return (<section className="menu-block compact-block" id="beverages"><div className="menu-block-head"><SectionIntro eyebrow={text("lassi-chilled-fountain-drinks")} title={text("beverages")} copy={text("refreshing-mango-rose-lassis-fountain-sodas-pepsi-co")} /><span className="menu-index">08</span></div><MenuRows items={items("dishes")} /></section>);
+    default: return <section className="menu-block compact-block" id={category.anchor}><div className="menu-block-head"><SectionIntro title={category.label} copy={category.description} /></div><MenuRows items={items("dishes")} /></section>;
+  }
+}
