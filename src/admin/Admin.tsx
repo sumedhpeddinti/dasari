@@ -1,6 +1,6 @@
 import { Puck } from '@puckeditor/core';
 import { ArrowRight, ArrowUpRight, Check, Eye, EyeOff, KeyRound, LogOut } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { ApiError, jsonRequest, request, type SavedSite } from '../content/api';
 import { siteDataSchema, type SiteData } from '../content/model';
 import { puckConfig } from '../content/puck-config';
@@ -9,6 +9,25 @@ import { Inspector } from './Inspector';
 import { McpDialog } from './McpDialog';
 import '@puckeditor/core/puck.css';
 import './admin.css';
+
+// Puck remounts an override whenever its function changes, which would drop the cursor and
+// reset the panel on every keystroke. Keep the overrides stable and pass changing state through context.
+const HeaderActionsContext = createContext<ReactNode>(null);
+function HeaderActions() {
+  return <>{useContext(HeaderActionsContext)}</>;
+}
+const overrides = {
+  headerActions: HeaderActions,
+  fields: ({ children, fields, isLoading, itemSelector }: {
+    children: ReactNode; fields: Partial<Record<string, ReactNode>>; isLoading: boolean;
+    itemSelector?: { zone?: string; index: number } | null;
+  }) => (
+    <Inspector
+      fields={fields} isLoading={isLoading}
+      selection={itemSelector ? itemSelector.zone + ':' + itemSelector.index : 'site'}
+    >{children}</Inspector>
+  ),
+};
 
 function messageFor(error: unknown) {
   return error instanceof Error ? error.message : 'Something went wrong. Try again.';
@@ -192,26 +211,20 @@ function Editor({ initial, onReload, onSignOut }: { initial: SavedSite; onReload
 
   return <div className="dasari-admin">
     <SiteProvider data={working} preview>
+      <HeaderActionsContext.Provider value={actions()}>
       <Puck
         config={puckConfig}
         data={initial.draft}
         headerTitle="Dasari website"
         headerPath=""
         dictionary={{ 'header-publish': 'Publish' }}
-        overrides={{
-          headerActions: actions,
-          fields: ({ children, fields, isLoading, itemSelector }) => (
-            <Inspector
-              fields={fields} isLoading={isLoading}
-              selection={itemSelector ? itemSelector.zone + ':' + itemSelector.index : 'site'}
-            >{children}</Inspector>
-          ),
-        }}
+        overrides={overrides}
         iframe={{ enabled: true, syncHostStyles: true }}
         onChange={(data) => { setWorking(data as SiteData); setMessage(''); }}
         onPublish={previewPublish}
         viewports={[{ width: 390, height: 'auto', label: 'Phone' }, { width: 768, height: 'auto', label: 'Tablet' }, { width: 1440, height: 'auto', label: 'Desktop' }, { width: '100%', height: 'auto', label: 'Fit editor' }]}
       />
+      </HeaderActionsContext.Provider>
     </SiteProvider>
     {mcpOpen && <McpDialog onClose={() => setMcpOpen(false)} />}
     <dialog ref={confirmPublish} className="admin-dialog">
