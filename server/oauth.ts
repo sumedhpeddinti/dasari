@@ -2,16 +2,15 @@ import { createHash, createHmac, randomUUID } from 'node:crypto';
 import { jwtVerify, SignJWT, type JWTPayload } from 'jose';
 import { z } from 'zod';
 import { assertSameOrigin, equalSecrets, hasSession, secret } from './auth.js';
+import { allowedCallback, clientName, sameCallback } from './oauth-clients.js';
 import { json, noStore, readLimit, requestOrigin } from './http.js';
 import { digest, HttpError, write, WriteConflict } from './storage.js';
 
 export const mcpScope = 'dasari:draft';
 const pkceValue = z.string().regex(/^[A-Za-z0-9._~-]{43,128}$/);
-const chatGptCallback = 'https://chatgpt.com/connector_platform_oauth_redirect';
 const settings = () => ({
   id: process.env.MCP_OAUTH_CLIENT_ID ?? '',
   secret: process.env.MCP_OAUTH_CLIENT_SECRET ?? '',
-  callbacks: [chatGptCallback, ...(process.env.MCP_OAUTH_REDIRECT_URIS ?? '').split(',').map((uri) => uri.trim()).filter(Boolean)],
 });
 
 function oauthError(error: string, description: string, status = 400) {
@@ -83,12 +82,12 @@ function authMetadata(origin: string) {
 }
 
 const authorization = z.object({
-  client_id: z.string().min(1).max(2000),
+  client_id: z.string().min(1).max(6000),
   redirect_uri: z.string().url(),
   code_challenge: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
   code_challenge_method: z.literal('S256'),
   response_type: z.literal('code'),
-  state: z.string().min(1).max(1200),
+  state: z.string().min(1).max(4000),
   scope: z.string().max(400).optional(),
   resource: z.string().url().optional(),
 });
@@ -98,7 +97,7 @@ function clientSecret(clientId: string) {
 }
 
 const registration = z.object({
-  redirect_uris: z.array(z.string().url()).min(1).max(6),
+  redirect_uris: z.array(z.string().url()).min(1).max(10),
   token_endpoint_auth_method: z.enum(['client_secret_post', 'client_secret_basic', 'none']).default('client_secret_post'),
 });
 
@@ -112,8 +111,8 @@ async function register(request: Request, origin: string) {
   }
   const input = registration.safeParse(body);
   if (!input.success) return oauthError('invalid_client_metadata', 'The OAuth client metadata is invalid.');
-  if (!input.data.redirect_uris.every((uri) => settings().callbacks.includes(uri))) {
-    return oauthError('invalid_redirect_uri', 'Use the registered ChatGPT callback for this Dasari project.');
+  if (!input.data.redirect_uris.every(allowedCallback)) {
+    return oauthError('invalid_redirect_uri', 'This app’s callback address is not on the Dasari allow list.');
   }
   const method = input.data.token_endpoint_auth_method;
   const id = await new SignJWT({ redirects: input.data.redirect_uris, method })
@@ -126,13 +125,13 @@ async function register(request: Request, origin: string) {
 
 async function registeredClient(id: string, origin: string) {
   const configured = settings();
-  if (id === configured.id && configured.secret.length >= 32) return { callbacks: configured.callbacks, secret: configured.secret };
-  if (!id || id.length > 2000) return null;
+  if (id === configured.id && configured.secret.length >= 32) return { allows: allowedCallback, secret: configured.secret };
+  if (!id || id.length > 6000) return null;
   const payload = await verify(id, 'dasari-oauth-client', origin);
   const callbacks = z.array(z.string()).safeParse(payload?.redirects);
   if (!callbacks.success) return null;
   return {
-    callbacks: callbacks.data.filter((uri) => configured.callbacks.includes(uri)),
+    allows: (uri: string) => allowedCallback(uri) && callbacks.data.some((registered) => sameCallback(registered, uri)),
     secret: payload?.method === 'none' ? '' : clientSecret(id),
   };
 }
@@ -141,20 +140,23 @@ async function authorize(request: Request, url: URL, origin: string) {
   if (request.method === 'GET') {
     const result = authorization.safeParse(Object.fromEntries(url.searchParams));
     const client = result.success ? await registeredClient(result.data.client_id, origin) : null;
-    if (!result.success || !client?.callbacks.includes(result.data.redirect_uri)) {
-      return oauthError('invalid_request', 'The client, ChatGPT callback or PKCE settings did not match.');
+    if (!result.success || !client?.allows(result.data.redirect_uri)) {
+      return oauthError('invalid_request', 'The client, callback address or PKCE settings did not match.');
     }
     if (result.data.resource && result.data.resource !== mcpUrl(request)) return oauthError('invalid_target', 'Use this Dasari MCP server as the resource.');
-    if (result.data.scope && result.data.scope !== mcpScope) return oauthError('invalid_scope', 'This connection can edit drafts only.');
+    if (result.data.scope?.split(' ').some((scope) => scope && scope !== mcpScope && scope !== 'offline_access')) return oauthError('invalid_scope', 'This connection can edit drafts only.');
     if (!await hasSession(request)) return redirect('/admin?continue=' + encodeURIComponent(url.pathname + url.search));
     const ticket = await sign(result.data, 'dasari-oauth-consent', origin, '10m');
+    const name = escapeHtml(clientName(result.data.redirect_uri) ?? 'this app');
+    const destination = escapeHtml(new URL(result.data.redirect_uri).host);
     return new Response(
       '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-      '<title>Connect ChatGPT to Dasari</title><style>body{margin:2rem auto;padding:0 1rem;max-width:32rem;background:#f3f5ef;color:#17271e;font:16px/1.5 system-ui}main{background:white;padding:1.5rem;border:1px solid #d6dfd7;border-radius:.75rem}h1{font-size:1.5rem}button{background:#264f37;color:white;padding:.7rem 1rem;border:0;border-radius:.35rem;font:inherit;cursor:pointer}button+button{margin-left:.5rem;background:white;color:#264f37;border:1px solid #264f37}</style>' +
-      '<main><h1>Connect ChatGPT to Dasari</h1><p>Allow ChatGPT to read the website draft and prepare photo or dish edits for your review in the editor.</p>' +
+      '<title>Connect ' + name + ' to Dasari</title><style>body{margin:2rem auto;padding:0 1rem;max-width:32rem;background:#f3f5ef;color:#17271e;font:16px/1.5 system-ui}main{background:white;padding:1.5rem;border:1px solid #d6dfd7;border-radius:.75rem}h1{font-size:1.5rem}button{background:#264f37;color:white;padding:.7rem 1rem;border:0;border-radius:.35rem;font:inherit;cursor:pointer}button+button{margin-left:.5rem;background:white;color:#264f37;border:1px solid #264f37}</style>' +
+      '<main><h1>Connect ' + name + ' to Dasari</h1><p>Allow ' + name + ' to read the website draft and prepare photo or dish edits for your review in the editor.</p>' +
+      '<p>Returns to <strong>' + destination + '</strong>. Allow only if you just started this connection yourself.</p>' +
       '<form method="post" action="/api/oauth?action=authorize"><input type="hidden" name="ticket" value="' + escapeHtml(ticket) + '">' +
       '<button name="decision" value="allow">Allow draft edits</button><button name="decision" value="deny">Cancel</button></form></main></html>',
-      { headers: { ...noStore, 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'", 'Referrer-Policy': 'no-referrer' } },
+      { headers: { ...noStore, 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'", 'Referrer-Policy': 'same-origin' } },
     );
   }
   if (request.method !== 'POST') return oauthError('invalid_request', 'Use GET or POST.', 405);
@@ -164,7 +166,7 @@ async function authorize(request: Request, url: URL, origin: string) {
   const consent = await verify(payload.get('ticket') ?? '', 'dasari-oauth-consent', origin);
   const input = authorization.safeParse(consent);
   const client = input.success ? await registeredClient(input.data.client_id, origin) : null;
-  if (!input.success || !client?.callbacks.includes(input.data.redirect_uri)) {
+  if (!input.success || !client?.allows(input.data.redirect_uri)) {
     return oauthError('invalid_request', 'The request expired. Start the connection again.');
   }
   const callback = new URL(input.data.redirect_uri);
@@ -203,7 +205,7 @@ async function exchange(request: Request, origin: string) {
   const refresh = grant === 'refresh_token';
   if (!refresh && grant !== 'authorization_code') return oauthError('unsupported_grant_type', 'Unsupported grant type.');
   const payload = await verify(body.get(refresh ? 'refresh_token' : 'code') ?? '', refresh ? 'dasari-oauth-refresh' : 'dasari-oauth-code', origin);
-  if (!payload?.jti || payload.client_id !== id || payload.resource !== resource || payload.kind !== (refresh ? 'refresh' : 'code')) return oauthError('invalid_grant', 'Reconnect ChatGPT to Dasari.');
+  if (!payload?.jti || payload.client_id !== id || payload.resource !== resource || payload.kind !== (refresh ? 'refresh' : 'code')) return oauthError('invalid_grant', 'Reconnect this app to Dasari.');
   if (!refresh) {
     const verifier = pkceValue.safeParse(body.get('code_verifier'));
     const hashed = verifier.success && createHash('sha256').update(verifier.data).digest('base64url');

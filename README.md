@@ -17,9 +17,17 @@ Connect a **private Vercel Blob store** to the existing project. Vercel can prov
 
 Preview branch drafts and uploads use separate storage paths from production. Publishing in a preview updates that preview. Publishing at the production domain updates the live site.
 
-## ChatGPT
+## Connecting AI apps
 
-In a ChatGPT workspace that supports custom MCP write tools, add a custom MCP plugin with the production URL `https://your-dasari-domain/api/mcp`. Choose OAuth with dynamic client registration. The authorization server advertises the stable ChatGPT callback and redirects to Dasari’s owner login for consent. If ChatGPT displays a different exact callback URI, add that URI to the Vercel `MCP_OAUTH_REDIRECT_URIS` variable and redeploy.
+Add `https://your-dasari-domain/api/mcp` as a custom MCP connector and sign in with the editor password when asked. Leave the OAuth client ID and secret empty: apps register themselves.
+
+- **Claude:** Settings → Connectors → Add custom connector.
+- **ChatGPT:** add a custom MCP plugin with OAuth, in a workspace that supports custom MCP write tools.
+- **Gemini:** Settings → Connectors → add a custom app.
+
+`server/oauth-clients.ts` lists the accepted callback addresses (ChatGPT, Claude, Gemini, VS Code, Cursor and apps on your own computer). Add any other exact callback URI to `MCP_OAUTH_REDIRECT_URIS` and redeploy. Set `SITE_ORIGIN_ALIASES` to other addresses of the site, comma-separated, that should also work as MCP URLs.
+
+Dish edits work from every app. Replacing a photo with a chat attachment works from ChatGPT only; in other apps, upload photos in `/admin`.
 
 The **MCP** button in `/admin` copies the configured server URL. Clients that support bearer API keys can also use **Copy key** and send it in the `Authorization: Bearer <key>` header. For each deployment that needs key access, set a sensitive `MCP_API_KEY` environment variable with the prefix `dasari_mcp_` followed by 32 random bytes encoded as unpadded Base64URL. Replace that variable and redeploy to rotate the key.
 
