@@ -42,7 +42,13 @@ export async function readJson(request: Request, size = 1024 * 1024) {
 
 export function requestOrigin(request: Request) {
   const configured = process.env.SITE_ORIGIN;
-  if (configured && process.env.VERCEL_ENV === 'production') return new URL(configured).origin;
+  if (configured && process.env.VERCEL_ENV === 'production') {
+    // Other addresses of this site keep their own origin, so the MCP URL a client typed still matches.
+    const aliases = (process.env.SITE_ORIGIN_ALIASES ?? '').split(',').map((value) => value.trim()).filter(Boolean);
+    const current = new URL(request.url).origin;
+    const alias = aliases.some((value) => new URL(value).origin === current);
+    return alias ? current : new URL(configured).origin;
+  }
   if (process.env.VERCEL_ENV === 'production' && process.env.VERCEL_PROJECT_PRODUCTION_URL) {
     return 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL;
   }
