@@ -1,0 +1,196 @@
+import { Puck } from '@puckeditor/core';
+import { ArrowUpRight, Check, LogOut } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { ApiError, jsonRequest, request, type SavedSite } from '../content/api';
+import { siteDataSchema, type SiteData } from '../content/model';
+import { puckConfig } from '../content/puck-config';
+import { SiteProvider } from '../content/SiteProvider';
+import { Inspector } from './Inspector';
+import '@puckeditor/core/puck.css';
+import './admin.css';
+
+function messageFor(error: unknown) {
+  return error instanceof Error ? error.message : 'Something went wrong. Try again.';
+}
+
+export default function Admin() {
+  const [saved, setSaved] = useState<SavedSite | null>(null);
+  const [authorized, setAuthorized] = useState<boolean>();
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [connection, setConnection] = useState(0);
+
+  const load = useCallback(async () => {
+    try {
+      setSaved(await request<SavedSite>('/api/site?action=editor'));
+      setAuthorized(true);
+      setError('');
+    } catch (cause) {
+      if (cause instanceof ApiError && cause.status === 401) setAuthorized(false);
+      else setError(messageFor(cause));
+    }
+  }, []);
+
+  useEffect(() => {
+    document.title = 'Dasari | Website editor';
+    void load();
+  }, [load]);
+
+  async function enter(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy(true);
+    setError('');
+    try {
+      const password = new FormData(event.currentTarget).get('password');
+      await request('/api/site?action=login', jsonRequest('POST', { password }));
+      const next = new URLSearchParams(location.search).get('continue') ?? '';
+      if (next.startsWith('/api/oauth?') && !next.includes('\\') && !/\s/.test(next)) {
+        location.assign(next);
+        return;
+      }
+      await load();
+    } catch (cause) {
+      setError(messageFor(cause));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (!saved || !authorized) {
+    return <div className="admin-signin">
+      <div className="admin-signin-card">
+        <img className="admin-brand" src="/assets/images/dasari-logo-banner.png" alt="Dasari Fusion Grill" />
+        <h1>Website editor</h1>
+        {authorized === false ? <form onSubmit={(event) => { void enter(event); }}>
+          <label htmlFor="admin-password">Password</label>
+          <input type="password" id="admin-password" name="password" autoComplete="current-password" autoFocus required />
+          <button type="submit" className="admin-primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
+        </form> : !error && <p role="status">Loading editor…</p>}
+        {error && <p className="admin-inline-error" role="alert">{error}</p>}
+        {error && authorized !== false && <button type="button" className="admin-control" onClick={() => void load()}>Try again</button>}
+        <a href="/">Back to Dasari <ArrowUpRight size={15} /></a>
+      </div>
+    </div>;
+  }
+
+  return <Editor key={connection} initial={saved} onReload={async () => {
+    await load();
+    setConnection((value) => value + 1);
+  }} onSignOut={async () => {
+    await request('/api/site?action=logout', jsonRequest('POST', {}));
+    setSaved(null);
+    setAuthorized(false);
+  }} />;
+}
+
+function Editor({ initial, onReload, onSignOut }: { initial: SavedSite; onReload: () => Promise<void>; onSignOut: () => Promise<void> }) {
+  const [working, setWorking] = useState(initial.draft);
+  const [version, setVersion] = useState(initial);
+  const [busy, setBusy] = useState<'draft' | 'publish' | 'logout' | null>(null);
+  const [message, setMessage] = useState(initial.draftAt && initial.draftAt !== initial.publishedAt ? 'Draft ready for review' : '');
+  const [error, setError] = useState('');
+  const [conflict, setConflict] = useState(false);
+  const savePending = useRef(false);
+  const confirmPublish = useRef<HTMLDialogElement>(null);
+  const publishData = useRef<unknown>(null);
+  const validatedWorking = siteDataSchema.safeParse(working);
+  const draftChanged = !validatedWorking.success || JSON.stringify(validatedWorking.data) !== JSON.stringify(version.draft);
+
+  useEffect(() => {
+    function onExit(event: BeforeUnloadEvent) {
+      if (draftChanged) event.preventDefault();
+    }
+    window.addEventListener('beforeunload', onExit);
+    return () => window.removeEventListener('beforeunload', onExit);
+  }, [draftChanged]);
+
+  async function save(data: unknown, publish: boolean) {
+    if (savePending.current) return;
+    const checked = siteDataSchema.safeParse(data);
+    if (!checked.success) {
+      const first = checked.error.issues[0];
+      setError(first?.code === 'custom' ? first.message : 'Check the text, links and image settings in your draft before saving.');
+      return;
+    }
+    savePending.current = true;
+    setBusy(publish ? 'publish' : 'draft');
+    setMessage('');
+    setError('');
+    setConflict(false);
+    try {
+      const next = await request<SavedSite>('/api/site?action=editor', jsonRequest('PUT', {
+        data: checked.data, revision: version.revision, publish,
+      }));
+      setVersion(next);
+      setMessage(publish ? 'Published to the website' : 'Draft saved');
+    } catch (cause) {
+      setError(messageFor(cause));
+      setConflict(cause instanceof ApiError && cause.status === 409);
+    } finally {
+      savePending.current = false;
+      setBusy(null);
+    }
+  }
+
+  async function signOut() {
+    if (draftChanged && !window.confirm('Sign out and discard your unsaved edits?')) return;
+    setBusy('logout');
+    try {
+      await onSignOut();
+    } catch (cause) {
+      setBusy(null);
+      setError(messageFor(cause));
+    }
+  }
+
+  const actions = ({ children }: { children: ReactNode }) => (
+    <div className="admin-toolbar">
+      {(error || message) && <span title={error || message} className={error ? 'admin-toolbar-error' : 'admin-toolbar-status'} role={error ? 'alert' : 'status'}>{!error && <Check size={15} />}{error || message}</span>}
+      {!error && !message && draftChanged && <span className="admin-toolbar-status">Unsaved edits</span>}
+      {conflict && <button type="button" className="admin-control" onClick={() => {
+        if (!draftChanged || window.confirm('Reload the latest draft and discard your unsaved edits?')) void onReload();
+      }}>Reload draft</button>}
+      <a className="admin-control admin-live-link" href="/" target="_blank" rel="noreferrer">Live site <ArrowUpRight size={15} /></a>
+      <button type="button" className="admin-control" disabled={!!busy} onClick={() => void save(working, false)}>{busy === 'draft' ? 'Saving…' : 'Save draft'}</button>
+      {children}
+      <button type="button" className="admin-icon admin-logout" disabled={!!busy} onClick={() => void signOut()} aria-label="Sign out" title="Sign out"><LogOut size={18} /></button>
+    </div>
+  );
+
+  return <div className="dasari-admin">
+    <SiteProvider data={working} preview>
+      <Puck
+        config={puckConfig}
+        data={initial.draft}
+        headerTitle="Dasari website"
+        headerPath=""
+        dictionary={{ 'header-publish': 'Publish' }}
+        overrides={{
+          headerActions: actions,
+          fields: ({ children, fields, isLoading, itemSelector }) => (
+            <Inspector
+              fields={fields} isLoading={isLoading}
+              selection={itemSelector ? itemSelector.zone + ':' + itemSelector.index : 'site'}
+            >{children}</Inspector>
+          ),
+        }}
+        iframe={{ enabled: true, syncHostStyles: true }}
+        onChange={(data) => { setWorking(data as SiteData); setMessage(''); }}
+        onPublish={(data) => {
+          if (busy) return;
+          publishData.current = data;
+          confirmPublish.current?.showModal();
+        }}
+        viewports={[{ width: 390, height: 'auto', label: 'Phone' }, { width: 768, height: 'auto', label: 'Tablet' }, { width: 1440, height: 'auto', label: 'Desktop' }, { width: '100%', height: 'auto', label: 'Fit editor' }]}
+      />
+    </SiteProvider>
+    <dialog ref={confirmPublish} className="admin-dialog">
+      <h2>Publish your changes?</h2>
+      <p>Visitors will see the updated landing page and menu.</p>
+      <form method="dialog" className="admin-dialog-actions">
+        <button type="submit" className="admin-control" autoFocus>Keep editing</button>
+        <button type="submit" className="admin-primary" onClick={() => void save(publishData.current, true)}>Publish live</button>
+      </form>
+    </dialog>
+  </div>;
+}

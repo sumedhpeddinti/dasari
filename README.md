@@ -1,0 +1,24 @@
+# Dasari website editor
+
+The existing React site and the Puck editor run in one Vercel project. Open `/admin` to edit the landing page. The left sidebar shows available blocks and the page outline. Select a block to edit dishes, links, images, copy, or colors. Use the viewport controls to review desktop and mobile before publishing.
+
+- **Save draft** stores work for later. **Publish** updates the public site from the current draft.
+- **Items & links** lets you add, remove, and reorder menu entries and carousel slides. Existing promotions may have prices printed inside the artwork. Replace those images when the advertised prices change.
+- **Images** lets you upload, replace, remove, and crop photos. **Style** lets you change colors, move supported image and text columns, and adjust alignment. Use **Photo & text** to add a new section and **New category** to add a menu category.
+- The menus on this site are edited in Dasari. Orders placed through the separate Slice service use the menu maintained in Slice.
+
+## Local development
+
+Run `npm ci` and `npm run dev`, then open `http://localhost:5173/admin`. On localhost the default password is `dasari-local-editor`. Local content and images are stored in the ignored `.dasari/` directory. Set `DASARI_DATA_DIR` to use a separate local workspace.
+
+## Vercel
+
+Connect a **private Vercel Blob store** to the existing project. Vercel can provide `BLOB_STORE_ID` and OIDC automatically. A private `BLOB_READ_WRITE_TOKEN` also works. Add `ADMIN_PASSWORD` (at least 16 characters) and `ADMIN_SESSION_SECRET` (at least 32 characters) as server-side secrets. Give preview environments separate credentials from production. Set `SITE_ORIGIN` to the canonical HTTPS origin for production OAuth when using a custom domain.
+
+Preview branch drafts and uploads use separate storage paths from production. Publishing in a preview updates that preview. Publishing at the production domain updates the live site.
+
+## ChatGPT
+
+In a ChatGPT workspace that supports custom MCP write tools, add a custom MCP plugin with the production URL `https://your-dasari-domain/api/mcp`. Choose OAuth with dynamic client registration. The authorization server advertises the stable ChatGPT callback and redirects to Dasari’s owner login for consent. If ChatGPT displays a different exact callback URI, add that URI to the Vercel `MCP_OAUTH_REDIRECT_URIS` variable and redeploy.
+
+Attach a photo in a chat using the plugin and ask for a named image replacement. For example, “Replace the Butter Chicken photo in Indian Curry Bowls with this attached image.” The tool finds the exact image slot and saves the replacement to the current draft. Open `/admin` to review the result and publish. In an already open editor, reload to see changes made through ChatGPT.

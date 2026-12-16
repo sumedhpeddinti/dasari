@@ -1,0 +1,2017 @@
+{
+  "site": {
+    "title": "Header, footer & contact",
+    "copy": {
+      "dasari-fusion-grill-home": {
+        "label": "Title · Dasari Fusion Grill home",
+        "value": "Dasari Fusion Grill home",
+        "kind": "text"
+      },
+      "dasari-fusion-grill": {
+        "label": "Heading · DASARI FUSION GRILL",
+        "value": "DASARI FUSION GRILL",
+        "kind": "text"
+      },
+      "authentic-flavors-fusion-experience": {
+        "label": "Text · AUTHENTIC FLAVORS · FUSION EXPERIENCE",
+        "value": "AUTHENTIC FLAVORS · FUSION EXPERIENCE",
+        "kind": "text"
+      },
+      "label": {
+        "label": "Label · %",
+        "value": "%",
+        "kind": "text"
+      },
+      "get-directions": {
+        "label": "Link label · GET DIRECTIONS",
+        "value": "GET DIRECTIONS",
+        "kind": "text"
+      },
+      "link-menu": {
+        "label": "Link destination · #menu",
+        "value": "#menu",
+        "kind": "link"
+      },
+      "view-menu": {
+        "label": "Link label · VIEW MENU",
+        "value": "VIEW MENU",
+        "kind": "text"
+      },
+      "get-directions-2": {
+        "label": "Link label · GET DIRECTIONS",
+        "value": "GET DIRECTIONS",
+        "kind": "text"
+      },
+      "google-maps": {
+        "label": "Google Maps link",
+        "value": "https://maps.app.goo.gl/sFDW3pSq3YrCTpS77?g_st=iw",
+        "kind": "link"
+      },
+      "apple-maps": {
+        "label": "Apple Maps link",
+        "value": "https://maps.apple/p/CSG~CZN8E23uHd",
+        "kind": "link"
+      },
+      "phone": {
+        "label": "Phone number",
+        "value": "+1 (234) 208-8523",
+        "kind": "text"
+      },
+      "email": {
+        "label": "Email address",
+        "value": "info@dasarifusiongrill.com",
+        "kind": "text"
+      },
+      "hours": {
+        "label": "Opening hours",
+        "value": "",
+        "kind": "text"
+      },
+      "street": {
+        "label": "Street address",
+        "value": "1163 E Tallmadge Ave",
+        "kind": "text"
+      },
+      "city": {
+        "label": "City, state and ZIP",
+        "value": "Akron, OH 44310",
+        "kind": "text"
+      },
+      "indian-fusion-indian-flavors-bowls-naan": {
+        "label": "Text · INDIAN FUSION · INDIAN FLAVORS · BOWLS · NAAN",
+        "value": "INDIAN FUSION · INDIAN FLAVORS · BOWLS · NAAN",
+        "kind": "text"
+      },
+      "label-2": {
+        "label": "Label · 📞",
+        "value": "📞",
+        "kind": "text"
+      },
+      "label-3": {
+        "label": "Label · ✉",
+        "value": "✉",
+        "kind": "text"
+      },
+      "100-certified": {
+        "label": "Label · 100% CERTIFIED",
+        "value": "100% CERTIFIED",
+        "kind": "text"
+      },
+      "halal-food": {
+        "label": "Label · HALAL FOOD",
+        "value": "HALAL FOOD",
+        "kind": "text"
+      },
+      "all-meats-amp-ingredients-certified-halal": {
+        "label": "Label · All meats & ingredients certified Halal",
+        "value": "All meats & ingredients certified Halal",
+        "kind": "text"
+      },
+      "dine-in-take-out-catering": {
+        "label": "Text · DINE IN · TAKE OUT · CATERING",
+        "value": "DINE IN · TAKE OUT · CATERING",
+        "kind": "text"
+      },
+      "get-directions-3": {
+        "label": "Link label · GET DIRECTIONS",
+        "value": "GET DIRECTIONS",
+        "kind": "text"
+      },
+      "100-halal-food-certified-authentic-indian-taste-your": {
+        "label": "Label · 100% Halal Food Certified · Authentic Indian t",
+        "value": "100% Halal Food Certified · Authentic Indian taste, your way.",
+        "kind": "text"
+      },
+      "gf-gluten-free-v-vegetarian-ve-vegan": {
+        "label": "Label · GF = Gluten Free · V = Vegetarian · VE = Vegan",
+        "value": "GF = Gluten Free · V = Vegetarian · VE = Vegan",
+        "kind": "text"
+      },
+      "link-about": {
+        "label": "Link destination · #about",
+        "value": "#about",
+        "kind": "link"
+      },
+      "100-halal-food-certified": {
+        "label": "Title · 100% Halal Food Certified",
+        "value": "100% Halal Food Certified",
+        "kind": "text"
+      },
+      "100-halal-food-certified-2": {
+        "label": "Title · 100% Halal Food Certified",
+        "value": "100% Halal Food Certified",
+        "kind": "text"
+      }
+    },
+    "images": {
+      "dasari-logo-banner": {
+        "label": "Dasari Fusion Grill Indian Cuisine",
+        "src": "/assets/images/dasari-logo-banner.png",
+        "alt": "Dasari Fusion Grill Indian Cuisine"
+      },
+      "dasari-loading-art": {
+        "label": "Dasari Tandoor Artwork",
+        "src": "/assets/images/dasari-loading-art.png",
+        "alt": "Dasari Tandoor Artwork"
+      },
+      "halal-badge": {
+        "label": "Halal Food Certified",
+        "src": "/assets/images/halal-certified-badge.png",
+        "alt": "Halal Food Certified"
+      }
+    },
+    "items": {
+      "navigation": {
+        "label": "Header links",
+        "fields": [
+          "name",
+          "href"
+        ],
+        "rows": [
+          {
+            "id": "navigation-0",
+            "name": "MENU",
+            "href": "#menu"
+          },
+          {
+            "id": "navigation-1",
+            "name": "POPULAR",
+            "href": "#popular"
+          },
+          {
+            "id": "navigation-2",
+            "name": "ABOUT",
+            "href": "#about"
+          },
+          {
+            "id": "navigation-3",
+            "name": "LOCATION",
+            "href": "#location"
+          }
+        ]
+      },
+      "footer-links": {
+        "label": "Footer links",
+        "fields": [
+          "name",
+          "href"
+        ],
+        "rows": [
+          {
+            "id": "footer-links-0",
+            "name": "MENU",
+            "href": "#menu"
+          },
+          {
+            "id": "footer-links-1",
+            "name": "ABOUT",
+            "href": "#about"
+          },
+          {
+            "id": "footer-links-2",
+            "name": "POPULAR",
+            "href": "#popular"
+          },
+          {
+            "id": "footer-links-3",
+            "name": "LOCATION",
+            "href": "#location"
+          }
+        ]
+      }
+    }
+  },
+  "hero": {
+    "title": "Hero",
+    "copy": {
+      "indian-fusion-indian-flavors-bowls-naan": {
+        "label": "Text · INDIAN FUSION · INDIAN FLAVORS · BOWLS · NAAN",
+        "value": "INDIAN FUSION · INDIAN FLAVORS · BOWLS · NAAN",
+        "kind": "text"
+      },
+      "dasari": {
+        "label": "Label · DASARI",
+        "value": "DASARI",
+        "kind": "text"
+      },
+      "fusion-grill": {
+        "label": "Emphasis · FUSION GRILL",
+        "value": "FUSION GRILL",
+        "kind": "text"
+      },
+      "authentic-indian-flavors": {
+        "label": "Text · AUTHENTIC INDIAN FLAVORS.",
+        "value": "AUTHENTIC INDIAN FLAVORS.",
+        "kind": "text"
+      },
+      "built-your-way": {
+        "label": "Text · BUILT YOUR WAY.",
+        "value": "BUILT YOUR WAY.",
+        "kind": "text"
+      },
+      "slow-roasted-and-spice-simmered": {
+        "label": "Text · Slow-roasted and spice-simmered.",
+        "value": "Slow-roasted and spice-simmered.",
+        "kind": "text"
+      },
+      "est-in-flavor": {
+        "label": "Label · EST. IN FLAVOR",
+        "value": "EST. IN FLAVOR",
+        "kind": "text"
+      }
+    },
+    "images": {
+      "hero-farm-mountains-bg": {
+        "label": "Dasari Fusion Grill farm feast with rotisserie machine, Indian mountains, and table spread",
+        "src": "/assets/images/hero_farm_mountains_bg.jpg",
+        "alt": "Dasari Fusion Grill farm feast with rotisserie machine, Indian mountains, and table spread"
+      }
+    },
+    "items": {}
+  },
+  "highlights": {
+    "title": "Featured carousel",
+    "copy": {
+      "featured-rotisserie-and-fusion-grill-showcase": {
+        "label": "Title · Featured Rotisserie and Fusion Grill Showcase",
+        "value": "Featured Rotisserie and Fusion Grill Showcase",
+        "kind": "text"
+      },
+      "featured-highlights-amp-specials": {
+        "label": "Text · FEATURED HIGHLIGHTS & SPECIALS",
+        "value": "FEATURED HIGHLIGHTS & SPECIALS",
+        "kind": "text"
+      },
+      "fresh-off-the-spit-amp": {
+        "label": "Heading · Fresh Off the Spit &",
+        "value": "Fresh Off the Spit &",
+        "kind": "text"
+      },
+      "tandoor": {
+        "label": "Emphasis · Tandoor.",
+        "value": "Tandoor.",
+        "kind": "text"
+      },
+      "slow-roasted-rotisserie-fresh-tandoori-naan": {
+        "label": "Label · Slow-Roasted Rotisserie · Fresh Tandoori Naan",
+        "value": "Slow-Roasted Rotisserie · Fresh Tandoori Naan",
+        "kind": "text"
+      },
+      "link-menu": {
+        "label": "Link destination · #menu",
+        "value": "#menu",
+        "kind": "link"
+      },
+      "explore-menu": {
+        "label": "Link label · EXPLORE MENU",
+        "value": "EXPLORE MENU",
+        "kind": "text"
+      },
+      "link-menu-2": {
+        "label": "Link destination · #menu",
+        "value": "#menu",
+        "kind": "link"
+      },
+      "curry-bowls-12-99": {
+        "label": "Link label · CURRY BOWLS ($12.99)",
+        "value": "CURRY BOWLS ($12.99)",
+        "kind": "text"
+      },
+      "link-https-maps-app-goo-gl-sfdw3psq3yrctps77": {
+        "label": "Link destination · https://maps.app.goo.gl/sFDW3pSq3YrCTpS77",
+        "value": "https://maps.app.goo.gl/sFDW3pSq3YrCTpS77",
+        "kind": "link"
+      },
+      "get-directions": {
+        "label": "Link label · GET DIRECTIONS",
+        "value": "GET DIRECTIONS",
+        "kind": "text"
+      }
+    },
+    "images": {},
+    "items": {
+      "slides": {
+        "label": "Carousel slides",
+        "rows": [
+          {
+            "id": "hyderabadi-biryani-coming-soon",
+            "name": "Real Hyderabadi Fry Piece Biryani",
+            "image": "/assets/images/hero_banner_hyderabadi_biryani.jpg",
+            "alt": "Real Hyderabadi Fry Piece Biryani Coming Soon to Dasari Fusion Grill South Indian Restaurant Akron Ohio",
+            "description": "Coming Soon · Straight from my Home · Hyderabad to Akron",
+            "href": "#menu"
+          },
+          {
+            "id": "indian-curry-bowls-menu",
+            "name": "Indian Curry Bowls with Tandoori Bread",
+            "image": "/assets/images/hero_banner_indian_curry_bowls.jpg",
+            "alt": "Dasari Fusion Grill Indian Curry Bowls with Fresh Tandoori Bread and White Basmati Rice - $12.99",
+            "description": "Chicken Tikka · Butter Chicken · Chicken Korma · Paneer Tikka · Chana Masala · Saag Paneer · $12.99",
+            "href": "#menu"
+          },
+          {
+            "id": "curry-bowl-combo-special",
+            "name": "Indian Curry Bowl Combo · Only $14.99",
+            "image": "/assets/images/promo_curry_bowl_combo.jpg",
+            "alt": "Dasari Fusion Grill Indian Curry Bowl Combo: Any Curry Bowl + Tandoor Bread + White Basmati Rice + Drink for Only $14.99",
+            "description": "Any Curry Bowl + Tandoor Bread + White Basmati Rice + Drink · Only $14.99",
+            "href": "#menu"
+          },
+          {
+            "id": "crazy-crispy-chicken-combos",
+            "name": "Crazy Crispy Chicken Combos",
+            "image": "/assets/images/hero_banner_crazy_crispy_chicken.jpg",
+            "alt": "Dasari Fusion Grill Crazy Crispy Chicken Combos: 4 Piece $10.99, 6 Piece $14.99, 8 Piece $18.99 with Crispy Fries, Any Drink and Garlic Mayonnaise",
+            "description": "Includes Crispy Chicken + Crispy Fries + Any Drink + Garlic Mayonnaise · From $10.99",
+            "href": "#crispy-chicken-combos"
+          },
+          {
+            "id": "rotisserie-order",
+            "name": "Rotisserie Chicken",
+            "image": "/assets/images/hero_banner_1.png",
+            "alt": "Dasari Fusion Grill Rotisserie Chicken with bold flavors, fresh ingredients, chutneys and naan",
+            "description": "Slow-Roasted · Indian Spiced · Fire Grilled",
+            "href": "#menu"
+          },
+          {
+            "id": "rotisserie-flame",
+            "name": "Fresh Tandoori Naan & Rotisserie",
+            "image": "/assets/images/hero_banner_2.png",
+            "alt": "Dasari Fusion Grill rotisserie oven with flame-roasted chickens and freshly baked tandoori naan",
+            "description": "Flames Roasting · Garlic Butter Naan Baked to Order",
+            "href": "#chef-select"
+          },
+          {
+            "id": "feast-spread",
+            "name": "Great Food Better Together",
+            "image": "/assets/images/hero_banner_3.png",
+            "alt": "Dasari Fusion Grill Indian feast table spread with rotisserie chicken, biryani, curries, lentils and naan",
+            "description": "Curry Bowls · Biryani · Dal Tadka · Family Feasts",
+            "href": "#menu"
+          },
+          {
+            "id": "flavor-fire-fresh",
+            "name": "Flavor · Fire · Fresh",
+            "image": "/assets/images/hero_banner_4.png",
+            "alt": "Dasari Fusion Grill Rotisserie Chicken platter, sliced roasted chicken and fresh tandoori naan",
+            "description": "Bowls, Fresh Tandoori Naan, Succulent Carved Chicken Plates",
+            "href": "#popular"
+          }
+        ],
+        "fields": [
+          "name",
+          "image",
+          "alt",
+          "description",
+          "href"
+        ]
+      }
+    }
+  },
+  "intro": {
+    "title": "Introduction",
+    "copy": {
+      "sacred-indian-temple-architecture": {
+        "label": "Title · Sacred Indian Temple Architecture",
+        "value": "Sacred Indian Temple Architecture",
+        "kind": "text"
+      },
+      "the-dasari-way": {
+        "label": "Text · THE DASARI WAY",
+        "value": "THE DASARI WAY",
+        "kind": "text"
+      },
+      "authentic-flavors": {
+        "label": "Heading · Authentic flavors.",
+        "value": "Authentic flavors.",
+        "kind": "text"
+      },
+      "modern-fusion": {
+        "label": "Emphasis · Modern fusion.",
+        "value": "Modern fusion.",
+        "kind": "text"
+      },
+      "indian-classics-meet-authentic-homestyle-cooking-enj": {
+        "label": "Text · Indian classics meet authentic homestyle cooki",
+        "value": "Indian classics meet authentic homestyle cooking. Enjoy our $12.99 Indian curry bowls with fresh tandoori bread, savory rotisserie chicken, crazy crispy chicken combos, and street snacks.",
+        "kind": "text"
+      },
+      "link-about": {
+        "label": "Link destination · #about",
+        "value": "#about",
+        "kind": "link"
+      },
+      "our-story": {
+        "label": "Link label · OUR STORY",
+        "value": "OUR STORY",
+        "kind": "text"
+      },
+      "royal-indian-ceremonial-elephant": {
+        "label": "Title · Royal Indian Ceremonial Elephant",
+        "value": "Royal Indian Ceremonial Elephant",
+        "kind": "text"
+      }
+    },
+    "images": {},
+    "items": {}
+  },
+  "popular": {
+    "title": "Popular dishes",
+    "copy": {
+      "the-crowd-favorites": {
+        "label": "Small heading · THE CROWD FAVORITES",
+        "value": "THE CROWD FAVORITES",
+        "kind": "text"
+      },
+      "popular-picks": {
+        "label": "Title · Popular picks",
+        "value": "Popular picks",
+        "kind": "text"
+      },
+      "the-plates-people-come-back-for": {
+        "label": "Text · The plates people come back for.",
+        "value": "The plates people come back for.",
+        "kind": "text"
+      },
+      "04": {
+        "label": "Label · / 04",
+        "value": "/ 04",
+        "kind": "text"
+      }
+    },
+    "images": {},
+    "items": {
+      "dishes": {
+        "label": "Popular dishes",
+        "rows": [
+          {
+            "id": "chicken-tikka-masala-bowl-1",
+            "name": "Chicken Tikka Masala Bowl",
+            "price": "$12.99",
+            "calories": "680 cal",
+            "description": "Creamy tomato sauce with aromatic spices. Includes fresh tandoori bread & white basmati rice.",
+            "image": "/assets/images/bowl_chicken_tikka_masala.jpg"
+          },
+          {
+            "id": "butter-chicken-bowl-2",
+            "name": "Butter Chicken Bowl",
+            "price": "$12.99",
+            "calories": "710 cal",
+            "description": "Rich & flavorful creamy curry. Includes fresh tandoori bread & white basmati rice.",
+            "image": "/assets/images/bowl_butter_chicken.jpg"
+          },
+          {
+            "id": "chicken-korma-bowl-3",
+            "name": "Chicken Korma Bowl",
+            "price": "$12.99",
+            "calories": "650 cal",
+            "description": "Mild & creamy curry with cashews and aromatic spices. Includes fresh tandoori bread & white basmati rice.",
+            "image": "/assets/images/bowl_chicken_korma.jpg"
+          },
+          {
+            "id": "paneer-tikka-masala-bowl-4",
+            "name": "Paneer Tikka Masala Bowl",
+            "price": "$12.99",
+            "calories": "640 cal",
+            "description": "Grilled paneer in spiced tomato sauce. Includes fresh tandoori bread & white basmati rice.",
+            "image": "/assets/images/bowl_paneer_tikka_masala.jpg",
+            "badge": "V"
+          },
+          {
+            "id": "chana-masala-bowl-5",
+            "name": "Chana Masala Bowl",
+            "price": "$12.99",
+            "calories": "560 cal",
+            "description": "Classic chickpea curry with Indian spices. Includes fresh tandoori bread & white basmati rice.",
+            "image": "/assets/images/bowl_chana_masala.jpg",
+            "badge": "VE"
+          },
+          {
+            "id": "saag-paneer-bowl-6",
+            "name": "Saag Paneer Bowl",
+            "price": "$12.99",
+            "calories": "620 cal",
+            "description": "Fresh spinach curry with paneer. Includes fresh tandoori bread & white basmati rice.",
+            "image": "/assets/images/bowl_saag_paneer.jpg",
+            "badge": "V"
+          }
+        ],
+        "fields": [
+          "name",
+          "price",
+          "calories",
+          "description",
+          "image",
+          "badge"
+        ]
+      }
+    }
+  },
+  "curry-bowls": {
+    "title": "Indian curry bowls",
+    "copy": {
+      "with-fresh-tandoori-bread-amp-white-basmati-rice": {
+        "label": "Text · WITH FRESH TANDOORI BREAD & WHITE BASMATI RICE",
+        "value": "WITH FRESH TANDOORI BREAD & WHITE BASMATI RICE",
+        "kind": "text"
+      },
+      "indian-curry": {
+        "label": "Heading · Indian Curry",
+        "value": "Indian Curry",
+        "kind": "text"
+      },
+      "bowls": {
+        "label": "Emphasis · Bowls.",
+        "value": "Bowls.",
+        "kind": "text"
+      },
+      "all-bowls": {
+        "label": "Label · ALL BOWLS",
+        "value": "ALL BOWLS",
+        "kind": "text"
+      },
+      "12-99": {
+        "label": "Label · $12.99",
+        "value": "$12.99",
+        "kind": "text"
+      },
+      "choose-your-favorite-indian-curry-bowl-served-comple": {
+        "label": "Text · Choose your favorite Indian curry bowl, served",
+        "value": "Choose your favorite Indian curry bowl, served complete with fresh-baked tandoori bread, fragrant white basmati rice, signature sauces, and a cold drink.",
+        "kind": "text"
+      },
+      "indian-curry-bowls": {
+        "label": "Label · INDIAN CURRY BOWLS",
+        "value": "INDIAN CURRY BOWLS",
+        "kind": "text"
+      },
+      "6-classic-indian-curry-bowls": {
+        "label": "Heading · 6 Classic Indian Curry Bowls",
+        "value": "6 Classic Indian Curry Bowls",
+        "kind": "text"
+      },
+      "all-bowls-12-99": {
+        "label": "Label · ALL BOWLS $12.99",
+        "value": "ALL BOWLS $12.99",
+        "kind": "text"
+      },
+      "includes-tandoori-bread-white-basmati-rice": {
+        "label": "Label · Includes Tandoori Bread & White Basmati Rice",
+        "value": "Includes Tandoori Bread & White Basmati Rice",
+        "kind": "text"
+      },
+      "all-bowls-come-with": {
+        "label": "Label · ✦ ALL BOWLS COME WITH ✦",
+        "value": "✦ ALL BOWLS COME WITH ✦",
+        "kind": "text"
+      },
+      "fresh-tandoori-bread-white-basmati-rice": {
+        "label": "Heading · Fresh Tandoori Bread & White Basmati Rice",
+        "value": "Fresh Tandoori Bread & White Basmati Rice",
+        "kind": "text"
+      },
+      "every-signature-indian-curry-bowl-is-served-complete": {
+        "label": "Text · Every signature Indian curry bowl is served co",
+        "value": "Every signature Indian curry bowl is served complete with blistered, fresh-baked tandoori bread from our clay tandoor oven and slow-steamed aromatic long-grain white basmati rice.",
+        "kind": "text"
+      },
+      "label": {
+        "label": "Label · 🫓",
+        "value": "🫓",
+        "kind": "text"
+      },
+      "fresh-tandoori-bread": {
+        "label": "Label · Fresh Tandoori Bread",
+        "value": "Fresh Tandoori Bread",
+        "kind": "text"
+      },
+      "baked-fresh-in-clay-tandoor-oven": {
+        "label": "Label · Baked fresh in clay tandoor oven",
+        "value": "Baked fresh in clay tandoor oven",
+        "kind": "text"
+      },
+      "label-2": {
+        "label": "Label · 🍚",
+        "value": "🍚",
+        "kind": "text"
+      },
+      "white-basmati-rice": {
+        "label": "Label · White Basmati Rice",
+        "value": "White Basmati Rice",
+        "kind": "text"
+      },
+      "slow-steamed-aromatic": {
+        "label": "Label · Slow-steamed & aromatic",
+        "value": "Slow-steamed & aromatic",
+        "kind": "text"
+      },
+      "fresh-sauces-chutneys": {
+        "label": "Heading · Fresh Sauces & Chutneys",
+        "value": "Fresh Sauces & Chutneys",
+        "kind": "text"
+      },
+      "chutneys": {
+        "label": "Label · CHUTNEYS",
+        "value": "CHUTNEYS",
+        "kind": "text"
+      },
+      "chilled-drinks-amp-lassis": {
+        "label": "Heading · Chilled Drinks & Lassis",
+        "value": "Chilled Drinks & Lassis",
+        "kind": "text"
+      },
+      "individual-drinks": {
+        "label": "Label · INDIVIDUAL DRINKS",
+        "value": "INDIVIDUAL DRINKS",
+        "kind": "text"
+      },
+      "chilled-sodas-med-2-99-lrg-3-25": {
+        "label": "Label · CHILLED SODAS (MED $2.99 · LRG $3.25)",
+        "value": "CHILLED SODAS (MED $2.99 · LRG $3.25)",
+        "kind": "text"
+      },
+      "each-soda-served-crisp-and-chilled-over-ice": {
+        "label": "Label · Each soda served crisp and chilled over ice:",
+        "value": "Each soda served crisp and chilled over ice:",
+        "kind": "text"
+      },
+      "fresh-brewed-teas-amp-craft-drinks": {
+        "label": "Label · FRESH BREWED TEAS & CRAFT DRINKS",
+        "value": "FRESH BREWED TEAS & CRAFT DRINKS",
+        "kind": "text"
+      },
+      "house-specialty-lassis": {
+        "label": "Label · HOUSE SPECIALTY LASSIS",
+        "value": "HOUSE SPECIALTY LASSIS",
+        "kind": "text"
+      }
+    },
+    "images": {
+      "hero-banner-indian-curry-bowls": {
+        "label": "Dasari Fusion Grill Indian Curry Bowls With Fresh Tandoori Bread Included - All Bowls $12.99",
+        "src": "/assets/images/hero_banner_indian_curry_bowls.jpg",
+        "alt": "Dasari Fusion Grill Indian Curry Bowls With Fresh Tandoori Bread Included - All Bowls $12.99"
+      },
+      "rice-and-tandoor-bread": {
+        "label": "Included Fresh Tandoori Bread and White Basmati Rice",
+        "src": "/assets/images/rice_and_tandoor_bread.jpg",
+        "alt": "Included Fresh Tandoori Bread and White Basmati Rice"
+      }
+    },
+    "items": {
+      "dishes": {
+        "label": "Curry bowls",
+        "rows": [
+          {
+            "id": "chicken-tikka",
+            "name": "Chicken Tikka Masala",
+            "price": "$12.99",
+            "description": "Creamy tomato sauce with aromatic spices",
+            "calories": "680 cal",
+            "image": "/assets/images/bowl_chicken_tikka_masala.jpg"
+          },
+          {
+            "id": "butter-chicken",
+            "name": "Butter Chicken",
+            "price": "$12.99",
+            "description": "Rich & flavorful creamy curry",
+            "calories": "710 cal",
+            "image": "/assets/images/bowl_butter_chicken.jpg"
+          },
+          {
+            "id": "chicken-korma",
+            "name": "Chicken Korma",
+            "price": "$12.99",
+            "description": "Mild & creamy curry with cashews and aromatic spices",
+            "calories": "650 cal",
+            "image": "/assets/images/bowl_chicken_korma.jpg"
+          },
+          {
+            "id": "paneer-tikka",
+            "name": "Paneer Tikka Masala",
+            "price": "$12.99",
+            "description": "Grilled paneer in spiced tomato sauce",
+            "calories": "640 cal",
+            "image": "/assets/images/bowl_paneer_tikka_masala.jpg",
+            "badge": "V"
+          },
+          {
+            "id": "chana-masala",
+            "name": "Chana Masala",
+            "price": "$12.99",
+            "description": "Classic chickpea curry with Indian spices",
+            "calories": "560 cal",
+            "image": "/assets/images/bowl_chana_masala.jpg",
+            "badge": "VE"
+          },
+          {
+            "id": "saag-paneer",
+            "name": "Saag Paneer",
+            "price": "$12.99",
+            "description": "Fresh spinach curry with paneer",
+            "calories": "620 cal",
+            "image": "/assets/images/bowl_saag_paneer.jpg",
+            "badge": "V"
+          }
+        ],
+        "fields": [
+          "name",
+          "price",
+          "description",
+          "calories",
+          "image",
+          "badge"
+        ]
+      },
+      "sauces": {
+        "label": "Sauces",
+        "rows": [
+          {
+            "id": "mint",
+            "name": "Mint Sauce",
+            "price": "Included",
+            "description": "Cool, herbaceous fresh mint and cilantro chutney",
+            "image": "/assets/images/sauce_mint.jpg",
+            "included": true
+          },
+          {
+            "id": "tamarind",
+            "name": "Tamarind Sauce",
+            "price": "Included",
+            "description": "Sweet & tangy spiced tamarind chutney",
+            "image": "/assets/images/sauce_tamarind.jpg",
+            "included": true
+          },
+          {
+            "id": "garlic-mayo",
+            "name": "Garlic Mayonnaise",
+            "price": "+$1.25 Extra",
+            "description": "Rich, velvety roasted garlic crema dip",
+            "image": "/assets/images/sauce_garlic_mayo.jpg",
+            "included": false
+          }
+        ],
+        "fields": [
+          "name",
+          "price",
+          "description",
+          "image",
+          "included"
+        ]
+      },
+      "sodas": {
+        "label": "Chilled sodas",
+        "fields": [
+          "name",
+          "description",
+          "price",
+          "image"
+        ],
+        "rows": [
+          {
+            "id": "sprite",
+            "name": "Sprite",
+            "description": "Crisp lemon-lime sparkling soda · 140 cal",
+            "price": "$2.99 | $3.25"
+          },
+          {
+            "id": "coca-cola",
+            "name": "Coca-Cola",
+            "description": "Classic crisp original formula · 140 cal",
+            "price": "$2.99 | $3.25"
+          },
+          {
+            "id": "diet-coke",
+            "name": "Diet Coke",
+            "description": "Crisp & refreshing zero calorie · 0 cal",
+            "price": "$2.99 | $3.25"
+          },
+          {
+            "id": "pepsi",
+            "name": "Pepsi",
+            "description": "Ice-cold bold fountain Pepsi · 150 cal",
+            "price": "$2.99 | $3.25"
+          },
+          {
+            "id": "dr-pepper",
+            "name": "Dr Pepper",
+            "description": "23 signature distinct flavors · 150 cal",
+            "price": "$2.99 | $3.25"
+          },
+          {
+            "id": "mountain-dew",
+            "name": "Mountain Dew",
+            "description": "Exhilarating citrus charged soda · 170 cal",
+            "price": "$2.99 | $3.25"
+          },
+          {
+            "id": "orange-soda",
+            "name": "Orange Soda",
+            "description": "Bright bubbly citrus orange soda · 160 cal",
+            "price": "$2.99 | $3.25"
+          },
+          {
+            "id": "pink-lemonade",
+            "name": "Pink Lemonade",
+            "description": "Groves Best refreshing pink lemonade · 140 cal",
+            "price": "$2.99 | $3.25"
+          }
+        ]
+      },
+      "teas": {
+        "label": "Teas & craft drinks",
+        "fields": [
+          "name",
+          "description",
+          "price",
+          "image"
+        ],
+        "rows": [
+          {
+            "id": "unsweetened-black-tea",
+            "name": "Unsweetened Black Tea",
+            "description": "Groves Best fresh brewed black tea · 0 cal",
+            "price": "$2.99"
+          },
+          {
+            "id": "sweet-black-tea",
+            "name": "Sweet Black Tea",
+            "description": "Groves Best fresh brewed sweet tea · 110 cal",
+            "price": "$2.99"
+          },
+          {
+            "id": "raspberry-tea",
+            "name": "Raspberry Tea",
+            "description": "Groves Best brewed raspberry tea · 120 cal",
+            "price": "$2.99"
+          },
+          {
+            "id": "strawberry-lemonade",
+            "name": "Strawberry Lemonade",
+            "description": "Craft '62 pure cane beverage · 150 cal",
+            "price": "$3.49"
+          },
+          {
+            "id": "filtered-ice-water",
+            "name": "Filtered Ice Water",
+            "description": "Crisp filtered ice water · 0 cal",
+            "price": "Free"
+          }
+        ]
+      },
+      "lassis": {
+        "label": "Lassis",
+        "fields": [
+          "name",
+          "description",
+          "price",
+          "image"
+        ],
+        "rows": [
+          {
+            "id": "mango-lassi",
+            "name": "Mango Lassi",
+            "description": "Sweet Alphonso mango & yogurt · 210 cal",
+            "price": "$3.99"
+          },
+          {
+            "id": "rose-lassi",
+            "name": "Rose Lassi",
+            "description": "Fragrant rose syrup & yogurt · 200 cal",
+            "price": "$3.99"
+          }
+        ]
+      }
+    },
+    "category": "INDIAN CURRY BOWLS"
+  },
+  "menu": {
+    "title": "Menu",
+    "copy": {},
+    "images": {},
+    "items": {}
+  },
+  "about": {
+    "title": "About",
+    "copy": {
+      "authentic": {
+        "label": "Label · AUTHENTIC",
+        "value": "AUTHENTIC",
+        "kind": "text"
+      },
+      "taste": {
+        "label": "Label · TASTE",
+        "value": "TASTE",
+        "kind": "text"
+      },
+      "more-than-a-meal": {
+        "label": "Text · MORE THAN A MEAL",
+        "value": "MORE THAN A MEAL",
+        "kind": "text"
+      },
+      "authentic-indian-taste": {
+        "label": "Heading · Authentic Indian taste,",
+        "value": "Authentic Indian taste,",
+        "kind": "text"
+      },
+      "your-way": {
+        "label": "Emphasis · your way.",
+        "value": "your way.",
+        "kind": "text"
+      },
+      "we-keep-the-classics-close-and-give-you-room-to-make": {
+        "label": "Text · We keep the classics close and give you room t",
+        "value": "We keep the classics close and give you room to make them yours. Fresh ingredients, slow-roasted meats, fresh-baked naan and masalas that take their time.",
+        "kind": "text"
+      },
+      "dine-in": {
+        "label": "Label · DINE IN",
+        "value": "DINE IN",
+        "kind": "text"
+      },
+      "take-out": {
+        "label": "Label · TAKE OUT",
+        "value": "TAKE OUT",
+        "kind": "text"
+      },
+      "catering": {
+        "label": "Label · CATERING",
+        "value": "CATERING",
+        "kind": "text"
+      },
+      "100-halal": {
+        "label": "Label · 100% HALAL",
+        "value": "100% HALAL",
+        "kind": "text"
+      },
+      "ask-us-about-family-meals-catering-trays-and-party-s": {
+        "label": "Text · Ask us about family meals, catering trays and ",
+        "value": "Ask us about family meals, catering trays and party-size orders.",
+        "kind": "text"
+      }
+    },
+    "images": {
+      "dasari-loading-art": {
+        "label": "Dasari Fusion Grill brand artwork",
+        "src": "/assets/images/dasari-loading-art.png",
+        "alt": "Dasari Fusion Grill brand artwork"
+      }
+    },
+    "items": {}
+  },
+  "location": {
+    "title": "Location",
+    "copy": {
+      "make-a-little-room": {
+        "label": "Text · MAKE A LITTLE ROOM",
+        "value": "MAKE A LITTLE ROOM",
+        "kind": "text"
+      },
+      "come-find-us": {
+        "label": "Heading · Come find us.",
+        "value": "Come find us.",
+        "kind": "text"
+      },
+      "dasari-fusion-grill": {
+        "label": "Text · DASARI FUSION GRILL",
+        "value": "DASARI FUSION GRILL",
+        "kind": "text"
+      },
+      "indian-fusion-indian-flavors-bowls-naan": {
+        "label": "Label · Indian fusion · Indian flavors · Bowls · Naan",
+        "value": "Indian fusion · Indian flavors · Bowls · Naan",
+        "kind": "text"
+      },
+      "google-maps": {
+        "label": "Link label · GOOGLE MAPS ↗",
+        "value": "GOOGLE MAPS ↗",
+        "kind": "text"
+      },
+      "apple-maps": {
+        "label": "Link label · APPLE MAPS ↗",
+        "value": "APPLE MAPS ↗",
+        "kind": "text"
+      },
+      "google-maps-2": {
+        "label": "Button label · Google Maps",
+        "value": "Google Maps",
+        "kind": "text"
+      },
+      "apple-maps-2": {
+        "label": "Button label · Apple Maps",
+        "value": "Apple Maps",
+        "kind": "text"
+      },
+      "dasari-fusion-grill-location-on-google-maps-1163-e-t": {
+        "label": "Title · Dasari Fusion Grill location on Google Maps - ",
+        "value": "Dasari Fusion Grill location on Google Maps - 1163 E Tallmadge Ave, Akron, OH 44310",
+        "kind": "text"
+      },
+      "map-embed-url": {
+        "label": "Google Maps embed URL",
+        "value": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2994.482845341209!2d-81.4762186!3d41.1020812!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88312944ddfd8a29%3A0x6ee709f8b7c5ea11!2s1163%20E%20Tallmadge%20Ave%2C%20Akron%2C%20OH%2044310!5e0!3m2!1sen!2sus!4v1710000000000!5m2!1sen!2sus",
+        "kind": "link"
+      },
+      "open-dasari-fusion-grill-in-apple-maps": {
+        "label": "Title · Open Dasari Fusion Grill in Apple Maps",
+        "value": "Open Dasari Fusion Grill in Apple Maps",
+        "kind": "text"
+      },
+      "dasari-fusion-grill-2": {
+        "label": "Label · DASARI FUSION GRILL",
+        "value": "DASARI FUSION GRILL",
+        "kind": "text"
+      },
+      "open-in-apple-maps": {
+        "label": "Title · Open in Apple Maps",
+        "value": "Open in Apple Maps",
+        "kind": "text"
+      },
+      "open-in-apple-maps-2": {
+        "label": "Link label · Open in Apple Maps ↗",
+        "value": "Open in Apple Maps ↗",
+        "kind": "text"
+      },
+      "dasari-fusion-grill-3": {
+        "label": "Label · DASARI FUSION GRILL",
+        "value": "DASARI FUSION GRILL",
+        "kind": "text"
+      },
+      "label": {
+        "label": "Link label · 📞",
+        "value": "📞",
+        "kind": "text"
+      },
+      "label-2": {
+        "label": "Link label · ✉",
+        "value": "✉",
+        "kind": "text"
+      }
+    },
+    "images": {
+      "apple-map-preview": {
+        "label": "Apple Maps preview for Dasari Fusion Grill",
+        "src": "/assets/images/apple-map-preview.png",
+        "alt": "Apple Maps preview for Dasari Fusion Grill"
+      }
+    },
+    "items": {}
+  },
+  "crispy-chicken-combos": {
+    "title": "Crispy chicken combos",
+    "copy": {
+      "extra-crunchy-extra-bold": {
+        "label": "Small heading · EXTRA CRUNCHY · EXTRA BOLD",
+        "value": "EXTRA CRUNCHY · EXTRA BOLD",
+        "kind": "text"
+      },
+      "crazy-crispy-chicken-combos": {
+        "label": "Title · Crazy Crispy Chicken Combos",
+        "value": "Crazy Crispy Chicken Combos",
+        "kind": "text"
+      },
+      "every-combo-includes-golden-crispy-chicken-tossed-in": {
+        "label": "Text · Every combo includes golden crispy chicken tos",
+        "value": "Every combo includes golden crispy chicken tossed in your choice of signature flavor, crispy golden fries, any ice-cold drink, and our house garlic mayonnaise dip.",
+        "kind": "text"
+      },
+      "every-combo-includes": {
+        "label": "Label · EVERY COMBO INCLUDES",
+        "value": "EVERY COMBO INCLUDES",
+        "kind": "text"
+      },
+      "label": {
+        "label": "Label · 🍗",
+        "value": "🍗",
+        "kind": "text"
+      },
+      "crispy-chicken": {
+        "label": "Label · Crispy Chicken",
+        "value": "Crispy Chicken",
+        "kind": "text"
+      },
+      "label-2": {
+        "label": "Label · 🍟",
+        "value": "🍟",
+        "kind": "text"
+      },
+      "crispy-fries": {
+        "label": "Label · Crispy Fries",
+        "value": "Crispy Fries",
+        "kind": "text"
+      },
+      "label-3": {
+        "label": "Label · 🥤",
+        "value": "🥤",
+        "kind": "text"
+      },
+      "any-drink": {
+        "label": "Label · Any Drink",
+        "value": "Any Drink",
+        "kind": "text"
+      },
+      "label-4": {
+        "label": "Label · 🥣",
+        "value": "🥣",
+        "kind": "text"
+      },
+      "garlic-mayonnaise": {
+        "label": "Label · Garlic Mayonnaise",
+        "value": "Garlic Mayonnaise",
+        "kind": "text"
+      },
+      "label-5": {
+        "label": "Label · ✓",
+        "value": "✓",
+        "kind": "text"
+      },
+      "choose-your-flavor": {
+        "label": "Label · CHOOSE YOUR FLAVOR",
+        "value": "CHOOSE YOUR FLAVOR",
+        "kind": "text"
+      },
+      "4-signature-tossed-flavors": {
+        "label": "Heading · 4 Signature Tossed Flavors",
+        "value": "4 Signature Tossed Flavors",
+        "kind": "text"
+      },
+      "every-combo-comes-tossed-in-your-choice-of-our-scrat": {
+        "label": "Text · Every combo comes tossed in your choice of our",
+        "value": "Every combo comes tossed in your choice of our scratch-made bold seasonings.",
+        "kind": "text"
+      }
+    },
+    "images": {
+      "hero-banner-crazy-crispy-chicken": {
+        "label": "Dasari Fusion Grill Crazy Crispy Chicken Combos: 4pc $10.99, 6pc $14.99, 8pc $18.99",
+        "src": "/assets/images/hero_banner_crazy_crispy_chicken.jpg",
+        "alt": "Dasari Fusion Grill Crazy Crispy Chicken Combos: 4pc $10.99, 6pc $14.99, 8pc $18.99"
+      }
+    },
+    "items": {
+      "dishes": {
+        "label": "Chicken combos",
+        "rows": [
+          {
+            "id": "4-piece-combo-1",
+            "name": "4 Piece Combo",
+            "price": "$10.99",
+            "badge": "VALUE COMBO",
+            "description": "4 pieces of golden crispy chicken tossed in your choice of signature flavor. Includes crispy fries, any cold drink, and house garlic mayo dip.",
+            "includes": [
+              "4 Pcs Crispy Chicken",
+              "Crispy Golden Fries",
+              "Any Ice-Cold Drink",
+              "Garlic Mayonnaise Dip"
+            ]
+          },
+          {
+            "id": "6-piece-combo-2",
+            "name": "6 Piece Combo",
+            "price": "$14.99",
+            "badge": "MOST POPULAR",
+            "description": "6 pieces of golden crispy chicken tossed in your choice of signature flavor. Includes crispy fries, any cold drink, and house garlic mayo dip.",
+            "includes": [
+              "6 Pcs Crispy Chicken",
+              "Crispy Golden Fries",
+              "Any Ice-Cold Drink",
+              "Garlic Mayonnaise Dip"
+            ]
+          },
+          {
+            "id": "8-piece-combo-3",
+            "name": "8 Piece Combo",
+            "price": "$18.99",
+            "badge": "HUNGRY FEAST",
+            "description": "8 pieces of golden crispy chicken tossed in your choice of signature flavor. Includes crispy fries, any cold drink, and house garlic mayo dip.",
+            "includes": [
+              "8 Pcs Crispy Chicken",
+              "Crispy Golden Fries",
+              "Any Ice-Cold Drink",
+              "Garlic Mayonnaise Dip"
+            ]
+          }
+        ],
+        "fields": [
+          "name",
+          "price",
+          "badge",
+          "description",
+          "includes",
+          "image"
+        ]
+      },
+      "flavors": {
+        "label": "Flavors",
+        "rows": [
+          {
+            "id": "garlic-parmesan-1",
+            "name": "Garlic Parmesan",
+            "icon": "🧄",
+            "tag": "SAVORY & HERBED",
+            "description": "Rich roasted garlic butter crema tossed with savory aged parmesan cheese."
+          },
+          {
+            "id": "honey-hot-2",
+            "name": "Honey Hot",
+            "icon": "🍯",
+            "tag": "SWEET & SPICY",
+            "description": "Pure sweet clover honey blended with fiery red chili glaze for the perfect kick."
+          },
+          {
+            "id": "buffalo-3",
+            "name": "Buffalo",
+            "icon": "🔥",
+            "tag": "ZESTY CLASSIC",
+            "description": "Classic tangy, zesty cayenne buffalo pepper sauce with signature vinegary heat."
+          },
+          {
+            "id": "spicy-tandoori-4",
+            "name": "Spicy Tandoori",
+            "icon": "🌶️",
+            "tag": "SIGNATURE FUSION",
+            "description": "Fiery tandoori dry rub with crushed cumin, coriander, fenugreek & Indian aromatics."
+          }
+        ],
+        "fields": [
+          "name",
+          "icon",
+          "tag",
+          "description"
+        ]
+      }
+    },
+    "category": "CRISPY CHICKEN COMBOS"
+  },
+  "chef-select": {
+    "title": "Chef select",
+    "copy": {
+      "choose-a-dasari-favorite": {
+        "label": "Small heading · CHOOSE A DASARI FAVORITE",
+        "value": "CHOOSE A DASARI FAVORITE",
+        "kind": "text"
+      },
+      "chef-select-bowls": {
+        "label": "Title · Chef select bowls",
+        "value": "Chef select bowls",
+        "kind": "text"
+      },
+      "already-built-already-balanced-a-dasari-favorite-in": {
+        "label": "Text · Already built, already balanced. A Dasari favo",
+        "value": "Already built, already balanced. A Dasari favorite in one order.",
+        "kind": "text"
+      }
+    },
+    "images": {},
+    "items": {
+      "dishes": {
+        "label": "Chef select dishes",
+        "rows": [
+          {
+            "id": "chicken-tikka-masala-bowl-1",
+            "name": "Chicken Tikka Masala Bowl",
+            "price": "$12.99",
+            "calories": "680 cal",
+            "description": "Creamy tomato sauce with aromatic spices. Includes fresh tandoori bread & white basmati rice."
+          },
+          {
+            "id": "butter-chicken-bowl-2",
+            "name": "Butter Chicken Bowl",
+            "price": "$12.99",
+            "calories": "710 cal",
+            "description": "Rich & flavorful creamy curry. Includes fresh tandoori bread & white basmati rice."
+          },
+          {
+            "id": "chicken-korma-bowl-3",
+            "name": "Chicken Korma Bowl",
+            "price": "$12.99",
+            "calories": "650 cal",
+            "description": "Mild & creamy curry with cashews and aromatic spices. Includes fresh tandoori bread & white basmati rice."
+          },
+          {
+            "id": "paneer-tikka-masala-bowl-4",
+            "name": "Paneer Tikka Masala Bowl",
+            "price": "$12.99",
+            "calories": "640 cal",
+            "description": "Grilled paneer in spiced tomato sauce. Includes fresh tandoori bread & white basmati rice.",
+            "badge": "V"
+          },
+          {
+            "id": "chana-masala-bowl-5",
+            "name": "Chana Masala Bowl",
+            "price": "$12.99",
+            "calories": "560 cal",
+            "description": "Classic chickpea curry with Indian spices. Includes fresh tandoori bread & white basmati rice.",
+            "badge": "VE"
+          },
+          {
+            "id": "saag-paneer-bowl-6",
+            "name": "Saag Paneer Bowl",
+            "price": "$12.99",
+            "calories": "620 cal",
+            "description": "Fresh spinach curry with paneer. Includes fresh tandoori bread & white basmati rice.",
+            "badge": "V"
+          }
+        ],
+        "fields": [
+          "name",
+          "price",
+          "calories",
+          "description",
+          "badge",
+          "image"
+        ]
+      }
+    },
+    "category": "CHEF SELECT"
+  },
+  "food-banner": {
+    "title": "Food banner",
+    "copy": {
+      "slow-roasted": {
+        "label": "Text · Slow-roasted.",
+        "value": "Slow-roasted.",
+        "kind": "text"
+      },
+      "fresh-baked": {
+        "label": "Emphasis · Fresh-baked.",
+        "value": "Fresh-baked.",
+        "kind": "text"
+      },
+      "spice-simmered": {
+        "label": "Text · Spice-simmered.",
+        "value": "Spice-simmered.",
+        "kind": "text"
+      },
+      "dasari-fusion-grill": {
+        "label": "Label · DASARI FUSION GRILL",
+        "value": "DASARI FUSION GRILL",
+        "kind": "text"
+      }
+    },
+    "images": {
+      "curry-masala-bowls": {
+        "label": "Dasari Fusion Grill Indian food spread with curries, basmati rice and fresh tandoori naan",
+        "src": "/assets/images/curry_masala_bowls.jpg",
+        "alt": "Dasari Fusion Grill Indian food spread with curries, basmati rice and fresh tandoori naan"
+      }
+    },
+    "items": {}
+  },
+  "street-snacks": {
+    "title": "Street snacks",
+    "copy": {
+      "small-plates-for-the-table": {
+        "label": "Small heading · SMALL PLATES FOR THE TABLE",
+        "value": "SMALL PLATES FOR THE TABLE",
+        "kind": "text"
+      },
+      "street-snacks": {
+        "label": "Title · Street snacks",
+        "value": "Street snacks",
+        "kind": "text"
+      },
+      "or-for-one-determined-person": {
+        "label": "Text · Or for one determined person.",
+        "value": "Or for one determined person.",
+        "kind": "text"
+      }
+    },
+    "images": {},
+    "items": {
+      "dishes": {
+        "label": "Street snacks",
+        "rows": [
+          {
+            "id": "samosas-1",
+            "name": "Samosas",
+            "price": "$3.35",
+            "calories": "290 cal / 2 pcs",
+            "description": "Savory pastries filled with potatoes, peas and spices.",
+            "image": "/assets/images/samosas_plate.jpg",
+            "badge": "V"
+          }
+        ],
+        "fields": [
+          "name",
+          "price",
+          "calories",
+          "description",
+          "image",
+          "badge"
+        ]
+      }
+    },
+    "category": "STREET SNACKS"
+  },
+  "rotisserie": {
+    "title": "Rotisserie",
+    "copy": {
+      "our-signature": {
+        "label": "Label · OUR SIGNATURE",
+        "value": "OUR SIGNATURE",
+        "kind": "text"
+      },
+      "rotisserie-chicken": {
+        "label": "Emphasis · ROTISSERIE CHICKEN",
+        "value": "ROTISSERIE CHICKEN",
+        "kind": "text"
+      },
+      "slow-roasted-spice-marinated-flame-seared": {
+        "label": "Text · Slow-Roasted · Spice-Marinated · Flame-Seared",
+        "value": "Slow-Roasted · Spice-Marinated · Flame-Seared",
+        "kind": "text"
+      },
+      "slow-roasted-daily-in-our-open-flame-rotisserie-oven": {
+        "label": "Text · Slow-roasted daily in our open-flame rotisseri",
+        "value": "Slow-roasted daily in our open-flame rotisserie oven. Marinated for 24 hours in authentic Indian aromatics, yielding golden crispy skin and exceptionally tender, juicy meat.",
+        "kind": "text"
+      },
+      "slow-open-flame-roasting": {
+        "label": "Label · Slow Open-Flame Roasting",
+        "value": "Slow Open-Flame Roasting",
+        "kind": "text"
+      },
+      "cooked-naturally-over-open-heat-with-zero-heavy-oils": {
+        "label": "Label · Cooked naturally over open heat with zero heav",
+        "value": "Cooked naturally over open heat with zero heavy oils or greases.",
+        "kind": "text"
+      },
+      "100-whole-spices-amp-real-ingredients": {
+        "label": "Label · 100% Whole Spices & Real Ingredients",
+        "value": "100% Whole Spices & Real Ingredients",
+        "kind": "text"
+      },
+      "house-ground-indian-masala-rub-free-from-artificial": {
+        "label": "Label · House-ground Indian masala rub, free from arti",
+        "value": "House-ground Indian masala rub, free from artificial colors or flavorings.",
+        "kind": "text"
+      },
+      "served-fresh-from-the-rotisserie": {
+        "label": "Small heading · SERVED FRESH FROM THE ROTISSERIE",
+        "value": "SERVED FRESH FROM THE ROTISSERIE",
+        "kind": "text"
+      },
+      "rotisserie-chicken-plates": {
+        "label": "Title · Rotisserie Chicken Plates",
+        "value": "Rotisserie Chicken Plates",
+        "kind": "text"
+      },
+      "served-whole-half-or-over-basmati-rice-with-your-cho": {
+        "label": "Text · Served whole, half, or over basmati rice with ",
+        "value": "Served whole, half, or over basmati rice with your choice of signature sauces.",
+        "kind": "text"
+      }
+    },
+    "images": {
+      "rotisserie-farm-bg": {
+        "label": "Dasari farm feast background",
+        "src": "/assets/images/rotisserie_farm_bg.jpg",
+        "alt": "Dasari farm feast background"
+      },
+      "rotisserie-machine": {
+        "label": "Articia Rotisserie Oven with golden roasted chickens at Dasari Fusion Grill",
+        "src": "/assets/images/rotisserie_machine.jpg",
+        "alt": "Articia Rotisserie Oven with golden roasted chickens at Dasari Fusion Grill"
+      }
+    },
+    "items": {
+      "dishes": {
+        "label": "Rotisserie dishes",
+        "rows": [
+          {
+            "id": "half-rotisserie-chicken-1",
+            "name": "Half Rotisserie Chicken",
+            "price": "$9.99",
+            "calories": "540 cal",
+            "description": "Slow-roasted Indian-spiced chicken with your choice of sauce.",
+            "image": "/assets/images/rotisserie_chicken_dish.jpg"
+          },
+          {
+            "id": "whole-rotisserie-chicken-2",
+            "name": "Whole Rotisserie Chicken",
+            "price": "$18.99",
+            "calories": "1,080 cal",
+            "description": "Perfect for sharing. Served with your choice of two sides.",
+            "image": "/assets/images/rotisserie_chicken_dish.jpg"
+          },
+          {
+            "id": "rotisserie-chicken-plate-3",
+            "name": "Rotisserie Chicken Plate",
+            "price": "$13.99",
+            "calories": "720 cal",
+            "description": "Rotisserie chicken, basmati rice, roasted vegetables and your choice of sauce.",
+            "image": "/assets/images/rotisserie_chicken_dish.jpg"
+          },
+          {
+            "id": "rotisserie-chicken-family-meal-4",
+            "name": "Rotisserie Chicken Family Meal",
+            "price": "$34.99",
+            "calories": "2,250 cal",
+            "description": "Whole chicken, large basmati rice, large roasted vegetables, 4 naan and 2 sauces.",
+            "image": "/assets/images/rotisserie_chicken_dish.jpg"
+          }
+        ],
+        "fields": [
+          "name",
+          "price",
+          "calories",
+          "description",
+          "image"
+        ]
+      }
+    },
+    "category": "ROTISSERIE"
+  },
+  "family-meals": {
+    "title": "Family meals",
+    "copy": {
+      "serves-the-table-sold-by-the-pint-or-quart": {
+        "label": "Small heading · SERVES THE TABLE · SOLD BY THE PINT OR QUART",
+        "value": "SERVES THE TABLE · SOLD BY THE PINT OR QUART",
+        "kind": "text"
+      },
+      "family-meals": {
+        "label": "Title · Family meals",
+        "value": "Family meals",
+        "kind": "text"
+      }
+    },
+    "images": {},
+    "items": {
+      "dishes": {
+        "label": "Family meals",
+        "rows": [
+          {
+            "id": "chicken-tikka-masala-1",
+            "name": "Chicken Tikka Masala",
+            "price": "Pint $12.75 · Quart $25.50",
+            "calories": "320 cal / 4 oz"
+          },
+          {
+            "id": "butter-chicken-2",
+            "name": "Butter Chicken",
+            "price": "Pint $12.75 · Quart $25.50",
+            "calories": "340 cal / 4 oz"
+          },
+          {
+            "id": "paneer-tikka-masala-3",
+            "name": "Paneer Tikka Masala",
+            "price": "Pint $12.75 · Quart $25.50",
+            "calories": "310 cal / 4 oz",
+            "badge": "V"
+          },
+          {
+            "id": "butter-paneer-4",
+            "name": "Butter Paneer",
+            "price": "Pint $12.75 · Quart $25.50",
+            "calories": "330 cal / 4 oz",
+            "badge": "V"
+          },
+          {
+            "id": "rotisserie-chicken-5",
+            "name": "Rotisserie Chicken",
+            "price": "Pint $16 · Quart $32",
+            "calories": "280 cal / 4 oz"
+          },
+          {
+            "id": "chicken-6",
+            "name": "Chicken",
+            "price": "Pint $15 · Quart $30",
+            "calories": "240 cal / 4 oz"
+          },
+          {
+            "id": "spicy-chicken-7",
+            "name": "Spicy Chicken",
+            "price": "Pint $15 · Quart $30",
+            "calories": "250 cal / 4 oz"
+          },
+          {
+            "id": "paneer-8",
+            "name": "Paneer",
+            "price": "Pint $15 · Quart $30",
+            "calories": "290 cal / 4 oz",
+            "badge": "V"
+          },
+          {
+            "id": "tofu-9",
+            "name": "Tofu",
+            "price": "Pint $15 · Quart $30",
+            "calories": "180 cal / 4 oz",
+            "badge": "VE"
+          }
+        ],
+        "fields": [
+          "name",
+          "price",
+          "calories",
+          "badge",
+          "image"
+        ]
+      }
+    },
+    "category": "FAMILY MEALS"
+  },
+  "lentils-and-masalas": {
+    "title": "Lentils & masalas",
+    "copy": {
+      "pint-or-quart-on-their-own-or-piled-over-rice": {
+        "label": "Small heading · PINT OR QUART · ON THEIR OWN OR PILED OVER RIC",
+        "value": "PINT OR QUART · ON THEIR OWN OR PILED OVER RICE",
+        "kind": "text"
+      },
+      "lentils-masalas": {
+        "label": "Title · Lentils & masalas",
+        "value": "Lentils & masalas",
+        "kind": "text"
+      }
+    },
+    "images": {},
+    "items": {
+      "dishes": {
+        "label": "Lentils & masalas",
+        "rows": [
+          {
+            "id": "butter-masala-1",
+            "name": "Butter Masala",
+            "price": "$9.95 | $19.90",
+            "calories": "240 cal / 8 oz",
+            "description": "Creamy tomato-based masala.",
+            "image": "/assets/images/curry_masala_bowls.jpg",
+            "badge": "V"
+          },
+          {
+            "id": "tikka-masala-2",
+            "name": "Tikka Masala",
+            "price": "$9.95 | $19.90",
+            "calories": "220 cal / 8 oz",
+            "description": "Classic Indian spiced tomato masala.",
+            "image": "/assets/images/curry_masala_bowls.jpg"
+          },
+          {
+            "id": "chickpea-masala-3",
+            "name": "Chickpea Masala",
+            "price": "$9.95 | $19.90",
+            "calories": "180 cal / 8 oz",
+            "description": "Chickpeas simmered in aromatic spices.",
+            "image": "/assets/images/curry_masala_bowls.jpg",
+            "badge": "VE"
+          },
+          {
+            "id": "yellow-lentil-4",
+            "name": "Yellow Lentil",
+            "price": "$9.95 | $19.90",
+            "calories": "150 cal / 8 oz",
+            "description": "Comforting yellow lentil dal.",
+            "image": "/assets/images/curry_masala_bowls.jpg",
+            "badge": "VE"
+          },
+          {
+            "id": "black-lentil-5",
+            "name": "Black Lentil",
+            "price": "$9.95 | $19.90",
+            "calories": "190 cal / 8 oz",
+            "description": "Rich, slow-cooked lentils.",
+            "image": "/assets/images/curry_masala_bowls.jpg",
+            "badge": "VE"
+          },
+          {
+            "id": "veggie-bhaji-6",
+            "name": "Veggie Bhaji",
+            "price": "$13.95 | $21.90",
+            "calories": "160 cal / 8 oz",
+            "description": "Flavorful vegetable bhaji.",
+            "image": "/assets/images/pav_bhaji.jpg",
+            "badge": "VE"
+          }
+        ],
+        "fields": [
+          "name",
+          "price",
+          "calories",
+          "description",
+          "image",
+          "badge"
+        ]
+      }
+    },
+    "category": "LENTILS & MASALAS"
+  },
+  "sides-and-extras": {
+    "title": "Sides & extras",
+    "copy": {
+      "round-out-any-order": {
+        "label": "Small heading · ROUND OUT ANY ORDER",
+        "value": "ROUND OUT ANY ORDER",
+        "kind": "text"
+      },
+      "sides-extras": {
+        "label": "Title · Sides & extras",
+        "value": "Sides & extras",
+        "kind": "text"
+      }
+    },
+    "images": {},
+    "items": {
+      "dishes": {
+        "label": "Sides & extras",
+        "rows": [
+          {
+            "id": "basmati-rice-1",
+            "name": "Basmati Rice",
+            "price": "$3.25 pint | $6.50 quart",
+            "calories": "210 cal",
+            "description": "Fragrant basmati rice"
+          },
+          {
+            "id": "naan-2",
+            "name": "Naan",
+            "price": "5 for $9 · 10 for $18",
+            "calories": "290 cal",
+            "description": "Housemade. Pillowy soft. Fresh baked."
+          },
+          {
+            "id": "wheat-naan-3",
+            "name": "Wheat Naan",
+            "price": "5 for $9 · 10 for $18",
+            "calories": "270 cal",
+            "description": "Fresh-baked wheat naan."
+          },
+          {
+            "id": "samosas-4",
+            "name": "Samosas",
+            "price": "10 for $11.50",
+            "calories": "140 cal / pc",
+            "description": "Savory pastries filled with potatoes, peas and spices."
+          },
+          {
+            "id": "sauces-5",
+            "name": "Sauces",
+            "price": "$5",
+            "calories": "80 cal / 2 oz",
+            "description": "8 oz signature sauce bottle"
+          },
+          {
+            "id": "hot-sauce-bottle-6",
+            "name": "Hot Sauce Bottle",
+            "price": "$5.99",
+            "calories": "15 cal / tbsp",
+            "description": "Dasari signature spicy hot sauce bottle"
+          }
+        ],
+        "fields": [
+          "name",
+          "price",
+          "calories",
+          "description",
+          "image"
+        ]
+      }
+    },
+    "category": "SIDES & EXTRAS"
+  },
+  "beverages": {
+    "title": "Beverages",
+    "copy": {
+      "lassi-chilled-fountain-drinks": {
+        "label": "Small heading · LASSI & CHILLED FOUNTAIN DRINKS",
+        "value": "LASSI & CHILLED FOUNTAIN DRINKS",
+        "kind": "text"
+      },
+      "beverages": {
+        "label": "Title · Beverages",
+        "value": "Beverages",
+        "kind": "text"
+      },
+      "refreshing-mango-rose-lassis-fountain-sodas-pepsi-co": {
+        "label": "Text · Refreshing Mango & Rose lassis, fountain sodas",
+        "value": "Refreshing Mango & Rose lassis, fountain sodas (Pepsi, Coca-Cola, Orange, Diet Coke, Sprite), brewed teas, and lemonade.",
+        "kind": "text"
+      }
+    },
+    "images": {},
+    "items": {
+      "dishes": {
+        "label": "Beverages",
+        "rows": [
+          {
+            "id": "fountain-soda-medium-20-oz-1",
+            "name": "Fountain Soda (Medium 20 oz)",
+            "price": "$2.99",
+            "calories": "150 cal",
+            "description": "Any fountain flavor: Pepsi, Diet Coke, Sprite, Dr Pepper, Mountain Dew, Orange Soda, Pink Lemonade"
+          },
+          {
+            "id": "fountain-soda-large-32-oz-2",
+            "name": "Fountain Soda (Large 32 oz)",
+            "price": "$3.25",
+            "calories": "240 cal",
+            "description": "Any fountain flavor: Pepsi, Diet Coke, Sprite, Dr Pepper, Mountain Dew, Orange Soda, Pink Lemonade"
+          },
+          {
+            "id": "unsweetened-black-tea-3",
+            "name": "Unsweetened Black Tea",
+            "price": "$2.99",
+            "calories": "0 cal",
+            "description": "Groves Best fresh brewed black tea"
+          },
+          {
+            "id": "sweet-black-tea-4",
+            "name": "Sweet Black Tea",
+            "price": "$2.99",
+            "calories": "110 cal",
+            "description": "Groves Best fresh brewed sweet tea"
+          },
+          {
+            "id": "raspberry-tea-5",
+            "name": "Raspberry Tea",
+            "price": "$2.99",
+            "calories": "120 cal",
+            "description": "Groves Best brewed raspberry tea"
+          },
+          {
+            "id": "strawberry-lemonade-6",
+            "name": "Strawberry Lemonade",
+            "price": "$3.49",
+            "calories": "150 cal",
+            "description": "Craft '62 pure cane beverage"
+          },
+          {
+            "id": "filtered-ice-water-7",
+            "name": "Filtered Ice Water",
+            "price": "$0.00",
+            "calories": "0 cal",
+            "description": "Crisp filtered ice water"
+          },
+          {
+            "id": "mango-lassi-8",
+            "name": "Mango Lassi",
+            "price": "$3.99",
+            "calories": "210 cal",
+            "description": "Traditional creamy sweet yogurt drink blended with ripe Alphonso mango."
+          },
+          {
+            "id": "rose-lassi-9",
+            "name": "Rose Lassi",
+            "price": "$3.99",
+            "calories": "200 cal",
+            "description": "Fragrant chilled sweet yogurt drink infused with delicate rose syrup."
+          },
+          {
+            "id": "sprite-10",
+            "name": "Sprite",
+            "price": "$2.99 | $3.25",
+            "calories": "140 cal",
+            "description": "Crisp lemon-lime sparkling fountain soda served chilled over ice."
+          },
+          {
+            "id": "coca-cola-11",
+            "name": "Coca-Cola",
+            "price": "$2.99 | $3.25",
+            "calories": "140 cal",
+            "description": "Classic crisp fountain Coca-Cola served chilled over ice."
+          },
+          {
+            "id": "diet-coke-12",
+            "name": "Diet Coke",
+            "price": "$2.99 | $3.25",
+            "calories": "0 cal",
+            "description": "Crisp, refreshing zero-calorie Diet Coke served over ice."
+          },
+          {
+            "id": "pepsi-13",
+            "name": "Pepsi",
+            "price": "$2.99 | $3.25",
+            "calories": "150 cal",
+            "description": "Ice-cold refreshing fountain Pepsi served chilled over ice."
+          },
+          {
+            "id": "dr-pepper-14",
+            "name": "Dr Pepper",
+            "price": "$2.99 | $3.25",
+            "calories": "150 cal",
+            "description": "Authentic blend of 23 signature distinct flavors served over ice."
+          },
+          {
+            "id": "mountain-dew-15",
+            "name": "Mountain Dew",
+            "price": "$2.99 | $3.25",
+            "calories": "170 cal",
+            "description": "Exhilarating bold citrus fountain soda served over ice."
+          },
+          {
+            "id": "orange-soda-16",
+            "name": "Orange Soda",
+            "price": "$2.99 | $3.25",
+            "calories": "160 cal",
+            "description": "Bright and bubbly sweet citrus orange fountain soda."
+          },
+          {
+            "id": "pink-lemonade-17",
+            "name": "Pink Lemonade",
+            "price": "$2.99 | $3.25",
+            "calories": "140 cal",
+            "description": "Groves Best refreshing chilled pink lemonade served over ice."
+          },
+          {
+            "id": "unsweetened-black-tea-18",
+            "name": "Unsweetened Black Tea",
+            "price": "$2.99",
+            "calories": "0 cal",
+            "description": "Groves Best fresh brewed black tea"
+          },
+          {
+            "id": "sweet-black-tea-19",
+            "name": "Sweet Black Tea",
+            "price": "$2.99",
+            "calories": "110 cal",
+            "description": "Groves Best fresh brewed sweet tea"
+          },
+          {
+            "id": "raspberry-tea-20",
+            "name": "Raspberry Tea",
+            "price": "$2.99",
+            "calories": "120 cal",
+            "description": "Groves Best brewed raspberry tea"
+          },
+          {
+            "id": "strawberry-lemonade-21",
+            "name": "Strawberry Lemonade",
+            "price": "$3.49",
+            "calories": "150 cal",
+            "description": "Craft '62 pure cane beverage"
+          },
+          {
+            "id": "filtered-ice-water-22",
+            "name": "Filtered Ice Water",
+            "price": "$0.00",
+            "calories": "0 cal",
+            "description": "Crisp filtered ice water"
+          },
+          {
+            "id": "mango-lassi-23",
+            "name": "Mango Lassi",
+            "price": "$3.99",
+            "calories": "210 cal",
+            "description": "Traditional creamy sweet yogurt drink blended with ripe Alphonso mango."
+          },
+          {
+            "id": "rose-lassi-24",
+            "name": "Rose Lassi",
+            "price": "$3.99",
+            "calories": "200 cal",
+            "description": "Fragrant chilled sweet yogurt drink infused with delicate rose syrup."
+          }
+        ],
+        "fields": [
+          "name",
+          "price",
+          "calories",
+          "description",
+          "image"
+        ]
+      }
+    },
+    "category": "BEVERAGES"
+  }
+}
