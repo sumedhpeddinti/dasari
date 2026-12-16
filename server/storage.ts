@@ -82,9 +82,13 @@ export async function write(key: string, value: Buffer, etag: string | null, con
     return;
   }
   try {
+    // Blob delivery prefixes its HTTP tag with W/. Conditional writes use the
+    // same version without that prefix, as returned by Blob's metadata API.
+    const version = etag?.replace(/^W\//, '');
+    if (etag != null && !version) throw new HttpError(503, 'Could not verify this draft version. Reload the editor and try again.');
     await put(pathFor(key), value, {
       access: 'private', contentType, addRandomSuffix: false, allowOverwrite: etag != null,
-      ifMatch: etag ?? undefined, ttlDays,
+      ifMatch: version, ttlDays,
     });
   } catch (error) {
     if (error instanceof BlobPreconditionFailedError || (etag == null && error instanceof Error && /already exists/i.test(error.message))) {
