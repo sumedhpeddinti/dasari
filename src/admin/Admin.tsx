@@ -1,5 +1,5 @@
 import { Puck } from '@puckeditor/core';
-import { ArrowUpRight, Check, LogOut } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Eye, EyeOff, LogOut } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { ApiError, jsonRequest, request, type SavedSite } from '../content/api';
 import { siteDataSchema, type SiteData } from '../content/model';
@@ -18,6 +18,7 @@ export default function Admin() {
   const [authorized, setAuthorized] = useState<boolean>();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [connection, setConnection] = useState(0);
 
   const load = useCallback(async () => {
@@ -57,20 +58,40 @@ export default function Admin() {
   }
 
   if (!saved || !authorized) {
-    return <div className="admin-signin">
-      <div className="admin-signin-card">
-        <img className="admin-brand" src="/assets/images/dasari-logo-banner.png" alt="Dasari Fusion Grill" />
-        <h1>Website editor</h1>
-        {authorized === false ? <form onSubmit={(event) => { void enter(event); }}>
-          <label htmlFor="admin-password">Password</label>
-          <input type="password" id="admin-password" name="password" autoComplete="current-password" autoFocus required />
-          <button type="submit" className="admin-primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
-        </form> : !error && <p role="status">Loading editor…</p>}
-        {error && <p className="admin-inline-error" role="alert">{error}</p>}
-        {error && authorized !== false && <button type="button" className="admin-control" onClick={() => void load()}>Try again</button>}
-        <a href="/">Back to Dasari <ArrowUpRight size={15} /></a>
+    return <main className="admin-signin">
+      <div className="admin-signin-shell">
+        <div className="admin-signin-art">
+          <img src="/assets/images/admin-signin-table.webp" alt="" />
+          <div className="admin-signin-wordmark">
+            Dasari <span>Fusion Grill</span>
+          </div>
+        </div>
+        <div className="admin-signin-card">
+          <img className="admin-brand" src="/assets/images/admin-signin-logo.webp" width="60" height="59" alt="" />
+          <h1>Website editor</h1>
+          <p className="admin-signin-intro">Sign in to update your menu, photos, and pages.</p>
+          {authorized === false ? <form onSubmit={(event) => { void enter(event); }}>
+            <label htmlFor="admin-password">Password</label>
+            <div className="admin-password-field">
+              <input type={showPassword ? 'text' : 'password'} id="admin-password" name="password" autoComplete="current-password" autoCapitalize="none" spellCheck={false} required />
+              <button type="button" className="admin-password-toggle" aria-label={showPassword ? 'Hide password' : 'Show password'} onClick={() => setShowPassword((visible) => !visible)}>
+                {showPassword ? <EyeOff size={19} aria-hidden="true" /> : <Eye size={19} aria-hidden="true" />}
+              </button>
+            </div>
+            {error && <p className="admin-inline-error" role="alert">{error}</p>}
+            <button type="submit" className="admin-primary admin-signin-submit" disabled={busy}>
+              {busy ? 'Signing in…' : 'Sign in'} <ArrowRight size={18} aria-hidden="true" />
+            </button>
+          </form> : <div className="admin-signin-status">
+            {error ? <>
+              <p className="admin-inline-error" role="alert">{error}</p>
+              <button type="button" className="admin-control" onClick={() => void load()}>Try again</button>
+            </> : <p role="status">Loading editor…</p>}
+          </div>}
+          <a href="/">Back to Dasari <ArrowUpRight size={15} aria-hidden="true" /></a>
+        </div>
       </div>
-    </div>;
+    </main>;
   }
 
   return <Editor key={connection} initial={saved} onReload={async () => {
