@@ -48,13 +48,22 @@ function imageSlots(data: SiteData) {
 
 const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
+// Words that ask for everything rather than name a dish or section.
+const generic = new Set(['a', 'all', 'the', 'my', 'every', 'photo', 'photos', 'image', 'images', 'picture', 'pictures', 'dish', 'dishes', 'menu', 'item', 'items', 'site', 'website']);
+
 function matches(query: string, label: string) {
-  const words = normalize(query).split(' ').filter(Boolean);
+  const words = normalize(query).split(' ').filter((word) => word && !generic.has(word));
   const target = normalize(label);
   return words.every((word) => target.includes(word));
 }
 
-const trimList = (items: unknown[]) => items.slice(0, 40);
+const pageSize = 100;
+const page = <T>(items: T[], offset: number) => ({
+  matches: items.slice(offset, offset + pageSize),
+  total: items.length,
+  next_offset: offset + pageSize < items.length ? offset + pageSize : null,
+});
+const offset = z.number().int().min(0).default(0);
 
 function response(data: Record<string, unknown>) {
   return { content: [{ type: 'text' as const, text: JSON.stringify(data) }] };
@@ -80,16 +89,23 @@ export function createDasariMcp(request: Request) {
 
   server.registerTool('find_image_slots', {
     title: 'Find images on the Dasari site',
-    description: 'Find image slots by dish name, section, or image description. Returns exact slot IDs, current photos and the draft revision for a replacement. If multiple slots match, let the user choose the section.',
-    inputSchema: { query: z.string().max(200), section: z.string().max(120).optional() },
+    description: 'List or search the image slots on the site. Leave query empty to list every slot, for example to count photos; the summary then covers the whole site. Or search by dish name, section, or image description. Returns exact slot IDs, current photos and the draft revision for a replacement. Follow next_offset for more results. If multiple slots match a replacement, let the user choose the section.',
+    inputSchema: { query: z.string().max(200).default(''), section: z.string().max(120).optional(), offset },
     annotations: { readOnlyHint: true, openWorldHint: false },
     _meta: labels,
-  }, ({ query, section }) => run(async () => {
+  }, ({ query, section, offset }) => run(async () => {
     const { state } = await readSite();
     const all = imageSlots(state.draft)
       .filter((slot) => matches(query, slot.name + ' ' + slot.section) && (!section || matches(section, slot.section)))
       .map(({ id, name, section, src }) => ({ id, name, section, photo: src || null }));
-    return { revision: state.revision, matches: trimList(all), total: all.length };
+    const filled = all.filter((slot) => slot.photo);
+    const bySection: Record<string, number> = {};
+    for (const slot of filled) bySection[slot.section] = (bySection[slot.section] ?? 0) + 1;
+    const summary = {
+      slots: all.length, slots_with_photo: filled.length,
+      different_photos: new Set(filled.map((slot) => slot.photo)).size, photos_by_section: bySection,
+    };
+    return { revision: state.revision, summary, ...page(all, offset) };
   }));
 
   server.registerTool('replace_image_in_draft', {
@@ -121,16 +137,16 @@ export function createDasariMcp(request: Request) {
 
   server.registerTool('find_dishes', {
     title: 'Find dishes on the Dasari menu',
-    description: 'Find menu dishes and their current prices, descriptions and visibility. Use the returned section and item IDs for edits.',
-    inputSchema: { query: z.string().max(200) },
+    description: 'List or search menu dishes with their current prices, descriptions and visibility. Leave query empty to list every dish. Follow next_offset for more results. Use the returned section and item IDs for edits.',
+    inputSchema: { query: z.string().max(200).default(''), offset },
     annotations: { readOnlyHint: true, openWorldHint: false },
     _meta: labels,
-  }, ({ query }) => run(async () => {
+  }, ({ query, offset }) => run(async () => {
     const { state } = await readSite();
     const results = walkBlocks(state.draft).flatMap(({ type, props }) => (props.lists.dishes ?? [])
       .filter((item) => matches(query, item.name + ' ' + definitions[type].title))
       .map((item) => ({ ...item, section: definitions[type].title, section_id: props.id })));
-    return { revision: state.revision, matches: trimList(results), total: results.length };
+    return { revision: state.revision, ...page(results, offset) };
   }));
 
   server.registerTool('update_dish_in_draft', {
