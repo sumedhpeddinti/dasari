@@ -591,8 +591,8 @@
         "kind": "text"
       },
       "all-bowls-12-99": {
-        "label": "Label · ALL BOWLS $12.99",
-        "value": "ALL BOWLS $12.99",
+        "label": "Optional price note",
+        "value": "",
         "kind": "text"
       },
       "includes-tandoori-bread-white-basmati-rice": {
@@ -601,8 +601,8 @@
         "kind": "text"
       },
       "all-bowls-come-with": {
-        "label": "Label · ✦ ALL BOWLS COME WITH ✦",
-        "value": "✦ ALL BOWLS COME WITH ✦",
+        "label": "Bread and rice eyebrow",
+        "value": "All bowls come with",
         "kind": "text"
       },
       "fresh-tandoori-bread-white-basmati-rice": {

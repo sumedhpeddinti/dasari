@@ -7,7 +7,7 @@ import {
 import { SiteBlock, SiteLayout } from './SiteBlocks';
 
 type SectionFields = EditableFields & { entries?: Slot };
-type PageFields = EditableFields & { sections: Slot };
+type PageFields = EditableFields & { sections: Slot; sectionOrderVersion?: 1 };
 type SiteConfig = Config<{ components: Record<string, SectionFields>; root: PageFields }>;
 
 const appearanceLabels: Partial<Record<keyof Appearance, string>> = {
@@ -186,7 +186,7 @@ export const puckConfig: SiteConfig = {
   root: {
     label: 'Site settings',
     fields: { ...editingFields('site') as Fields<EditableFields>, sections: { type: 'slot', allow: topTypes } },
-    defaultProps: { ...defaultFields('site'), sections: [] },
+    defaultProps: { ...defaultFields('site'), sections: [], sectionOrderVersion: 1 },
     render: ({ sections: Sections, ...saved }) => (
       <SiteLayout fields={saved}><Sections minEmptyHeight={144} /></SiteLayout>
     ),

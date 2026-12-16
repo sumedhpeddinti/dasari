@@ -99,114 +99,23 @@ function TempleWireframe({ className = "", light = false }: { className?: string
   );
 }
 
-import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Flame, Leaf, MapPin, Menu, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowRight, Flame, Leaf, MapPin, Menu, X } from 'lucide-react';
 import {
   PuneFloralBorder,
   FloralFleuronDivider,
-  FloralCornerAccent,
   SerlioArabesqueTailpiece
 } from './components/FloralMotifs';
 import { TopHeroCarousel } from './components/TopHeroCarousel';
 import { themeStyle, useEditableFields, useSitePreview, useSiteText } from './content/site-context';
-import { imageProps, safeMapEmbed, type ContentItem } from './content/model';
-import { CrispyChickenMenu, CurryExtras } from './content/MenuSections';
+import { safeMapEmbed } from './content/model';
+import { CrispyChickenMenu, CurryBowlsMenu, MenuRows } from './content/MenuSections';
 
 function AppleIcon({ size = 14 }: { size?: number }) {
   return (
     <svg viewBox="0 0 170 170" width={size} height={size} fill="currentColor" style={{ display: 'inline-block', verticalAlign: '-0.15em' }}>
       <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.7.13-9.43-1.92-14.19-6.14-3.23-2.76-7.14-7.46-11.75-14.1-6.19-8.9-11.01-18.78-14.46-29.62-3.46-10.84-5.19-21.2-5.19-31.08 0-14.54 3.73-26.6 11.2-36.19 7.47-9.59 16.9-14.48 28.29-14.67 4.96 0 10.38 1.25 16.27 3.74 5.89 2.49 9.87 3.74 11.94 3.74 1.8 0 5.86-1.32 12.18-3.97 6.32-2.65 11.76-3.83 16.32-3.54 8.71.61 16.03 3.66 21.95 9.15 5.92 5.49 9.87 12.21 11.85 20.16-10.6 6.4-15.8 15.22-15.6 26.46.2 9.07 3.74 16.7 10.63 22.89 6.89 6.19 14.88 9.77 23.97 10.74-2.22 6.64-5.16 13.06-8.82 19.26zM119.22 31.08c0-7.25 2.68-14.28 8.04-21.09 5.36-6.81 12.1-10.87 20.22-12.18.23 1.18.35 2.23.35 3.17 0 7.37-2.74 14.47-8.22 21.3-5.48 6.83-12.3 10.92-20.46 12.27-.12-.82-.18-1.98-.18-3.47z" />
     </svg>
-  );
-}
-
-type FoodItem = ContentItem;
-type MenuItem = ContentItem;
-
-function IndianCurryBowlsShowcase() {
-  const { text, media, items } = useEditableFields();
-  const signatureBowls = items("dishes");
-  return (
-    <div className="bowl-showcase-container">
-      {/* Indian Curry Bowls Menu Poster Banner */}
-      <div className="curry-bowls-poster-card">
-        <img
-          {...media("hero-banner-indian-curry-bowls")}
-          className="curry-bowls-poster-img"
-          loading="lazy"
-        />
-      </div>
-
-      {/* 6 Signature Curry Bowls */}
-      <div className="showcase-block">
-        <div className="showcase-block-header">
-          <div>
-            <span className="showcase-badge">{text("indian-curry-bowls")}</span>
-            <h3>{text("6-classic-indian-curry-bowls")}</h3>
-          </div>
-          <span className="showcase-price-pill">{text("all-bowls-12-99")}</span>
-        </div>
-
-        <div className="signature-bowls-showcase-grid">
-          {signatureBowls.map((bowl) => (
-            <div key={bowl.id} className="signature-bowl-card-display">
-              <div className="bowl-card-img-wrap">
-                <img {...imageProps(bowl)} alt={bowl.alt || bowl.name} loading="lazy" />
-                {bowl.badge && (
-                  <span className={`card-badge badge-${bowl.badge.toLowerCase()}`}>
-                    {bowl.badge}
-                  </span>
-                )}
-                <span className="bowl-card-price-badge">{bowl.price}</span>
-              </div>
-              <div className="bowl-card-info">
-                <div className="bowl-card-title-row">
-                  <h4>{bowl.name}</h4>
-                  <span className="card-cal">{bowl.calories}</span>
-                </div>
-                <p>{bowl.description}</p>
-                <div className="bowl-card-foot">
-                  <span>{text("includes-tandoori-bread-white-basmati-rice")}</span>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Inclusions Banner */}
-      <div className="showcase-inclusions-card">
-        <div className="inclusions-photo-wrap">
-          <img
-            {...media("rice-and-tandoor-bread")}
-            loading="lazy"
-          />
-        </div>
-        <div className="inclusions-info-col">
-          <span className="inclusions-eyebrow">{text("all-bowls-come-with")}</span>
-          <h3>{text("fresh-tandoori-bread-white-basmati-rice")}</h3>
-          <p className="inclusions-desc">{text("every-signature-indian-curry-bowl-is-served-complete")}</p>
-          <div className="inclusions-tags-row">
-            <div className="inclusion-tag-item">
-              <span className="tag-icon">{text("label")}</span>
-              <div>
-                <strong>{text("fresh-tandoori-bread")}</strong>
-                <small>{text("baked-fresh-in-clay-tandoor-oven")}</small>
-              </div>
-            </div>
-            <div className="inclusion-tag-item">
-              <span className="tag-icon">{text("label-2")}</span>
-              <div>
-                <strong>{text("white-basmati-rice")}</strong>
-                <small>{text("slow-steamed-aromatic")}</small>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <CurryExtras />
-    </div>
   );
 }
 
@@ -256,170 +165,6 @@ function LoadingScreen() {
           <span className="loading-percentage">{progress}{text("label")}</span>
         </div>
       </div>
-    </div>
-  );
-}
-
-function Badge({ value }: { value?: string }) {
-  return value ? <span className={`badge badge-${value.toLowerCase()}`}>{value}</span> : null;
-}
-
-function PlateCard({ item, active }: { item: FoodItem; active?: boolean }) {
-  return (
-    <article className={`plate-card ${active ? 'plate-active' : ''}`}>
-      <div className="plate">
-        <div className="plate-inner">
-          <img {...imageProps(item)} alt={item.alt || item.name} loading="lazy" />
-        </div>
-      </div>
-      <div className="plate-copy">
-        <div className="item-heading">
-          <h3>{item.name}</h3>
-          <Badge value={item.badge} />
-        </div>
-        <div className="item-price-row">
-          <strong>{item.price}</strong>
-          {item.calories && <span className="calorie-tag">{item.calories}</span>}
-        </div>
-        <p>{item.description}</p>
-      </div>
-    </article>
-  );
-}
-
-function PlateCarousel({ items, id }: { items: FoodItem[]; id?: string }) {
-  if (items.length <= 1) return <div className="single-plate-wrapper" id={id}>{items.map(item => <PlateCard key={item.id} item={item} />)}</div>;
-  return <ScrollingPlates items={items} id={id} />;
-}
-
-function ScrollingPlates({ items, id }: { items: FoodItem[]; id?: string }) {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [dragging, setDragging] = useState(false);
-  const dragStart = useRef(0);
-  const scrollStart = useRef(0);
-
-  // Repeat items to create a seamless infinite loop (at least 18 cards)
-  const totalCopies = Math.max(6, Math.ceil(18 / (items.length || 1)));
-  const displayItems = Array.from({ length: totalCopies }, () => items).flat();
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    const setInitialPos = () => {
-      if (!track || track.scrollWidth === 0) return;
-      const singleSetWidth = track.scrollWidth / totalCopies;
-      const middleIndex = Math.floor(totalCopies / 2);
-      track.scrollLeft = singleSetWidth * middleIndex;
-    };
-
-    setInitialPos();
-    const raf = requestAnimationFrame(setInitialPos);
-    const timer = setTimeout(setInitialPos, 150);
-
-    return () => {
-      cancelAnimationFrame(raf);
-      clearTimeout(timer);
-    };
-  }, [items, totalCopies]);
-
-  const handleScroll = () => {
-    const track = trackRef.current;
-    if (!track || dragging) return;
-
-    const singleSetWidth = track.scrollWidth / totalCopies;
-    const middleIndex = Math.floor(totalCopies / 2);
-
-    if (track.scrollLeft < singleSetWidth * 1) {
-      track.scrollLeft += singleSetWidth * middleIndex;
-    } else if (track.scrollLeft > singleSetWidth * (totalCopies - 2)) {
-      track.scrollLeft -= singleSetWidth * middleIndex;
-    }
-  };
-
-  const scrollByCard = (direction: number) => {
-    if (!trackRef.current) return;
-    const cardWidth = 338; // 310px width + 28px gap
-    trackRef.current.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
-  };
-
-  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!trackRef.current) return;
-    setDragging(true);
-    dragStart.current = event.clientX;
-    scrollStart.current = trackRef.current.scrollLeft;
-    trackRef.current.setPointerCapture(event.pointerId);
-  };
-
-  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragging || !trackRef.current) return;
-    const delta = event.clientX - dragStart.current;
-    const track = trackRef.current;
-    track.scrollLeft = scrollStart.current - delta;
-
-    const singleSetWidth = track.scrollWidth / totalCopies;
-    const middleIndex = Math.floor(totalCopies / 2);
-
-    if (track.scrollLeft < singleSetWidth * 1) {
-      track.scrollLeft += singleSetWidth * middleIndex;
-      dragStart.current = event.clientX;
-      scrollStart.current = track.scrollLeft;
-    } else if (track.scrollLeft > singleSetWidth * (totalCopies - 2)) {
-      track.scrollLeft -= singleSetWidth * middleIndex;
-      dragStart.current = event.clientX;
-      scrollStart.current = track.scrollLeft;
-    }
-  };
-
-  return (
-    <div className="carousel" id={id}>
-      <div className="carousel-controls">
-        <span>Drag the plates to explore</span>
-        <div>
-          <button aria-label="Previous dish" onClick={() => scrollByCard(-1)}>
-            <ChevronLeft size={18} />
-          </button>
-          <button aria-label="Next dish" onClick={() => scrollByCard(1)}>
-            <ChevronRight size={18} />
-          </button>
-        </div>
-      </div>
-      <div
-        className={`plate-track ${dragging ? 'is-dragging' : ''}`}
-        ref={trackRef}
-        onScroll={handleScroll}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={() => setDragging(false)}
-        onPointerCancel={() => setDragging(false)}
-      >
-        {displayItems.map((item, idx) => (
-          <PlateCard key={`${item.name}-${idx}`} item={item} active={false} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function MenuRows({ items }: { items: MenuItem[] }) {
-  return (
-    <div className="menu-rows">
-      {items.map((item) => (
-        <article className="menu-row" key={item.id}>
-          <div className="managed-menu-row-content">
-            {item.image && <img className="managed-menu-thumbnail" {...imageProps(item)} alt={item.alt || item.name} loading="lazy" />}
-            <div>
-            <div className="row-title">
-              <h3>{item.name}</h3>
-              <Badge value={item.badge} />
-              {item.calories && <span className="calorie-tag">{item.calories}</span>}
-            </div>
-            {item.description && <p>{item.description}</p>}
-            </div>
-          </div>
-          {item.price && <strong>{item.price}</strong>}
-        </article>
-      ))}
     </div>
   );
 }
@@ -658,338 +403,6 @@ function ElephantFloralArt({ className = "", light = false }: { className?: stri
 
 
 /* ── Royal Indian Floral Scroll Frieze (Directly modeled on the reference wireframe) ── */
-function RoyalFloralFrieze({
-  className = "",
-  light = false,
-  color,
-  flipY = false
-}: {
-  className?: string;
-  light?: boolean;
-  color?: string;
-  flipY?: boolean;
-}) {
-  const strokeColor = color || (light ? "#d4a74a" : "#2d4e30");
-  return (
-    <div
-      className={`royal-floral-frieze ${className}`}
-      aria-hidden="true"
-      style={{ transform: flipY ? 'scaleY(-1)' : undefined }}
-    >
-      <svg
-        viewBox="0 0 1000 220"
-        fill="none"
-        stroke={strokeColor}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        {/* 1. HORIZONTAL BEADED SPINES */}
-        <g opacity="0.6" strokeWidth="1">
-          <line x1="20" y1="115" x2="330" y2="115" strokeWidth="0.8" />
-          <line x1="20" y1="115" x2="330" y2="115" strokeDasharray="2 8" strokeWidth="2.5" />
-          <line x1="670" y1="115" x2="980" y2="115" strokeWidth="0.8" />
-          <line x1="670" y1="115" x2="980" y2="115" strokeDasharray="2 8" strokeWidth="2.5" />
-        </g>
-
-        {/* 2. UPPER FLOATING FLORAL BRANCH SWAGS */}
-        <g transform="translate(190, 68)" strokeWidth="1.1">
-          <path d="M -130 15 C -90 -10 -40 -15 0 0 C 40 -15 90 -10 130 15" strokeWidth="1.3" />
-          <path d="M -90 -4 C -70 -25 -50 -15 -40 2" />
-          <path d="M 90 -4 C 70 -25 50 -15 40 2" />
-          <path d="M 0 0 C -12 -18 -4 -30 0 -32 C 4 -30 12 -18 0 0 Z" strokeWidth="1.2" />
-          <path d="M 0 0 C -22 -10 -25 -25 -10 -28 C -4 -25 -2 -14 0 0 Z" strokeWidth="1" />
-          <path d="M 0 0 C 22 -10 25 -25 10 -28 C 4 -25 2 -14 0 0 Z" strokeWidth="1" />
-          <circle cx="0" cy="-35" r="2" fill={strokeColor} />
-          <path d="M -70 -8 C -85 -22 -100 -12 -92 2 C -85 2 -78 -2 -70 -8 Z" />
-          <path d="M -115 10 C -130 0 -140 12 -125 20 C -120 18 -118 12 -115 10 Z" />
-          <path d="M 70 -8 C 85 -22 100 -12 92 2 C 85 2 78 -2 70 -8 Z" />
-          <path d="M 115 10 C 130 0 140 12 125 20 C 120 18 118 12 115 10 Z" />
-          <path d="M -130 15 C -145 22 -150 15 -142 8" />
-          <path d="M 130 15 C 145 22 150 15 142 8" />
-        </g>
-
-        <g transform="translate(810, 68)" strokeWidth="1.1">
-          <path d="M -130 15 C -90 -10 -40 -15 0 0 C 40 -15 90 -10 130 15" strokeWidth="1.3" />
-          <path d="M -90 -4 C -70 -25 -50 -15 -40 2" />
-          <path d="M 90 -4 C 70 -25 50 -15 40 2" />
-          <path d="M 0 0 C -12 -18 -4 -30 0 -32 C 4 -30 12 -18 0 0 Z" strokeWidth="1.2" />
-          <path d="M 0 0 C -22 -10 -25 -25 -10 -28 C -4 -25 -2 -14 0 0 Z" strokeWidth="1" />
-          <path d="M 0 0 C 22 -10 25 -25 10 -28 C 4 -25 2 -14 0 0 Z" strokeWidth="1" />
-          <circle cx="0" cy="-35" r="2" fill={strokeColor} />
-          <path d="M -70 -8 C -85 -22 -100 -12 -92 2 C -85 2 -78 -2 -70 -8 Z" />
-          <path d="M -115 10 C -130 0 -140 12 -125 20 C -120 18 -118 12 -115 10 Z" />
-          <path d="M 70 -8 C 85 -22 100 -12 92 2 C 85 2 78 -2 70 -8 Z" />
-          <path d="M 115 10 C 130 0 140 12 125 20 C 120 18 118 12 115 10 Z" />
-          <path d="M -130 15 C -145 22 -150 15 -142 8" />
-          <path d="M 130 15 C 145 22 150 15 142 8" />
-        </g>
-
-        {/* 3. LOWER OUTER FLOURISH WINGS */}
-        <g strokeWidth="1.2">
-          <path d="M 15 180 C 40 150 80 165 120 175 C 160 185 210 155 250 145 C 280 138 310 135 340 142" strokeWidth="1.6" />
-          <path d="M 25 185 C 55 160 95 175 130 182 C 170 190 215 165 250 152" strokeWidth="0.8" opacity="0.7" />
-
-          <g transform="translate(65, 168)" strokeWidth="1">
-            <circle cx="0" cy="0" r="4" strokeWidth="1.2" />
-            <circle cx="0" cy="0" r="1.5" fill={strokeColor} />
-            <path d="M 0 -4 C -3 -9 3 -9 0 -4 Z" />
-            <path d="M 3.5 -2 C 8 -5 9 1 3.5 -2 Z" />
-            <path d="M 3.5 2 C 9 -1 8 5 3.5 2 Z" />
-            <path d="M 0 4 C 3 9 -3 9 0 4 Z" />
-            <path d="M -3.5 2 C -8 5 -9 -1 -3.5 2 Z" />
-            <path d="M -3.5 -2 C -9 1 -8 -5 -3.5 -2 Z" />
-          </g>
-
-          <g transform="translate(145, 172)" strokeWidth="1">
-            <circle cx="0" cy="0" r="5" strokeWidth="1.2" />
-            <circle cx="0" cy="0" r="2" fill={strokeColor} />
-            <path d="M 0 -5 C -4 -12 4 -12 0 -5 Z" />
-            <path d="M 4 -3 C 11 -7 12 1 4 -3 Z" />
-            <path d="M 4 3 C 12 -1 11 7 4 3 Z" />
-            <path d="M 0 5 C 4 12 -4 12 0 5 Z" />
-            <path d="M -4 3 C -11 7 -12 -1 -4 3 Z" />
-            <path d="M -4 -3 C -12 1 -11 -7 -4 -3 Z" />
-          </g>
-
-          <g transform="translate(275, 142)" strokeWidth="1.1">
-            <circle cx="0" cy="0" r="7" strokeWidth="1.3" />
-            <circle cx="0" cy="0" r="3" />
-            <circle cx="0" cy="0" r="1.2" fill={strokeColor} />
-            <path d="M 0 -7 C -4 -16 4 -16 0 -7 Z" strokeWidth="1.2" />
-            <path d="M 5 -5 C 13 -13 16 -4 5 -5 Z" />
-            <path d="M 7 0 C 16 -4 16 4 7 0 Z" strokeWidth="1.2" />
-            <path d="M 5 5 C 16 4 13 13 5 5 Z" />
-            <path d="M 0 7 C 4 16 -4 16 0 7 Z" strokeWidth="1.2" />
-            <path d="M -5 5 C -13 13 -16 4 -5 5 Z" />
-            <path d="M -7 0 C -16 4 -16 -4 -7 0 Z" strokeWidth="1.2" />
-            <path d="M -5 -5 C -16 -4 -13 -13 -5 -5 Z" />
-          </g>
-
-          <path d="M 15 180 C 2 188 -6 178 0 168 C 6 158 18 162 14 172 C 10 178 2 174 4 168" strokeWidth="1.3" />
-          <path d="M 100 168 C 95 152 80 148 85 162 C 90 170 95 168 100 168 Z" />
-          <path d="M 180 178 C 175 162 160 160 168 174" />
-          <path d="M 215 168 C 225 150 240 152 232 165" />
-        </g>
-
-        <g strokeWidth="1.2">
-          <path d="M 985 180 C 960 150 920 165 880 175 C 840 185 790 155 750 145 C 720 138 690 135 660 142" strokeWidth="1.6" />
-          <path d="M 975 185 C 945 160 905 175 870 182 C 830 190 785 165 750 152" strokeWidth="0.8" opacity="0.7" />
-
-          <g transform="translate(935, 168)" strokeWidth="1">
-            <circle cx="0" cy="0" r="4" strokeWidth="1.2" />
-            <circle cx="0" cy="0" r="1.5" fill={strokeColor} />
-            <path d="M 0 -4 C -3 -9 3 -9 0 -4 Z" />
-            <path d="M 3.5 -2 C 8 -5 9 1 3.5 -2 Z" />
-            <path d="M 3.5 2 C 9 -1 8 5 3.5 2 Z" />
-            <path d="M 0 4 C 3 9 -3 9 0 4 Z" />
-            <path d="M -3.5 2 C -8 5 -9 -1 -3.5 2 Z" />
-            <path d="M -3.5 -2 C -9 1 -8 -5 -3.5 -2 Z" />
-          </g>
-
-          <g transform="translate(855, 172)" strokeWidth="1">
-            <circle cx="0" cy="0" r="5" strokeWidth="1.2" />
-            <circle cx="0" cy="0" r="2" fill={strokeColor} />
-            <path d="M 0 -5 C -4 -12 4 -12 0 -5 Z" />
-            <path d="M 4 -3 C 11 -7 12 1 4 -3 Z" />
-            <path d="M 4 3 C 12 -1 11 7 4 3 Z" />
-            <path d="M 0 5 C 4 12 -4 12 0 5 Z" />
-            <path d="M -4 3 C -11 7 -12 -1 -4 3 Z" />
-            <path d="M -4 -3 C -12 1 -11 -7 -4 -3 Z" />
-          </g>
-
-          <g transform="translate(725, 142)" strokeWidth="1.1">
-            <circle cx="0" cy="0" r="7" strokeWidth="1.3" />
-            <circle cx="0" cy="0" r="3" />
-            <circle cx="0" cy="0" r="1.2" fill={strokeColor} />
-            <path d="M 0 -7 C -4 -16 4 -16 0 -7 Z" strokeWidth="1.2" />
-            <path d="M 5 -5 C 13 -13 16 -4 5 -5 Z" />
-            <path d="M 7 0 C 16 -4 16 4 7 0 Z" strokeWidth="1.2" />
-            <path d="M 5 5 C 16 4 13 13 5 5 Z" />
-            <path d="M 0 7 C 4 16 -4 16 0 7 Z" strokeWidth="1.2" />
-            <path d="M -5 5 C -13 13 -16 4 -5 5 Z" />
-            <path d="M -7 0 C -16 4 -16 -4 -7 0 Z" strokeWidth="1.2" />
-            <path d="M -5 -5 C -16 -4 -13 -13 -5 -5 Z" />
-          </g>
-
-          <path d="M 985 180 C 998 188 1006 178 1000 168 C 994 158 982 162 986 172 C 990 178 998 174 996 168" strokeWidth="1.3" />
-          <path d="M 900 168 C 905 152 920 148 915 162 C 910 170 905 168 900 168 Z" />
-          <path d="M 820 178 C 825 162 840 160 832 174" />
-          <path d="M 785 168 C 775 150 760 152 768 165" />
-        </g>
-
-        {/* 4. CENTERPIECE: ORNATE ROYAL DAMASK CREST */}
-        <g transform="translate(500, 95)">
-          <g strokeWidth="1.3">
-            <path d="M 0 -88 C -8 -75 -12 -65 0 -45 C 12 -65 8 -75 0 -88 Z" strokeWidth="1.5" />
-            <path d="M 0 -88 L 0 -45" strokeWidth="0.9" />
-            <circle cx="0" cy="-92" r="2.5" fill={strokeColor} />
-            <circle cx="0" cy="-98" r="1.5" />
-
-            <path d="M 0 -65 C -16 -62 -22 -50 -12 -40 C -6 -44 0 -46 0 -65 Z" strokeWidth="1.2" />
-            <path d="M 0 -65 C 16 -62 22 -50 12 -40 C 6 -44 0 -46 0 -65 Z" strokeWidth="1.2" />
-            <path d="M -12 -40 C -28 -38 -34 -25 -20 -15 C -12 -22 -6 -28 -12 -40 Z" />
-            <path d="M 12 -40 C 28 -38 34 -25 20 -15 C 12 -22 6 -28 12 -40 Z" />
-            <path d="M -20 -15 C -36 -12 -42 4 -26 15 C -18 7 -14 0 -20 -15 Z" />
-            <path d="M 20 -15 C 36 -12 42 4 26 15 C 18 7 14 0 20 -15 Z" />
-          </g>
-
-          <g strokeWidth="1.2">
-            <ellipse cx="0" cy="0" rx="14" ry="18" strokeWidth="1.5" />
-            <ellipse cx="0" cy="0" rx="8" ry="11" strokeWidth="1" />
-            <circle cx="0" cy="0" r="3.5" fill={strokeColor} />
-            <path d="M 0 -18 L 0 18 M -14 0 L 14 0" strokeWidth="0.8" opacity="0.7" />
-
-            <path d="M 0 -18 C -18 -32 18 -32 0 -18 Z" strokeWidth="1.2" />
-            <path d="M -14 0 C -28 -14 -28 14 -14 0 Z" strokeWidth="1.1" />
-            <path d="M 14 0 C 28 -14 28 14 14 0 Z" strokeWidth="1.1" />
-            <path d="M 0 18 C -18 32 18 32 0 18 Z" strokeWidth="1.2" />
-
-            <path d="M -14 -12 C -24 -24 -36 -16 -32 -2 C -24 -4 -18 -8 -14 -12 Z" />
-            <path d="M 14 -12 C 24 -24 36 -16 32 -2 C 24 -4 18 -8 14 -12 Z" />
-            <path d="M -14 12 C -24 24 -36 16 -32 2 C -24 4 -18 8 -14 12 Z" />
-            <path d="M 14 12 C 24 24 36 16 32 2 C 24 4 18 8 14 12 Z" />
-          </g>
-
-          <g strokeWidth="1.4">
-            <path d="M -10 25 C -50 35 -110 40 -160 22 C -185 14 -210 -2 -225 -25" strokeWidth="1.8" />
-            <path d="M -20 32 C -60 42 -115 45 -155 30" strokeWidth="0.9" opacity="0.75" />
-            <path d="M 10 25 C 50 35 110 40 160 22 C 185 14 210 -2 225 -25" strokeWidth="1.8" />
-            <path d="M 20 32 C 60 42 115 45 155 30" strokeWidth="0.9" opacity="0.75" />
-            <path d="M -30 20 C -45 12 -52 24 -44 32 C -36 40 -20 30 -28 18 C -32 12 -40 15 -38 22" strokeWidth="1.2" />
-            <path d="M 30 20 C 45 12 52 24 44 32 C 36 40 20 30 28 18 C 32 12 40 15 38 22" strokeWidth="1.2" />
-          </g>
-
-          <g transform="translate(-115, 12) rotate(-22)" strokeWidth="1.1">
-            <circle cx="0" cy="0" r="7" strokeWidth="1.3" />
-            <circle cx="0" cy="0" r="3" fill={strokeColor} />
-            <path d="M 0 -7 C -4 -15 4 -15 0 -7 Z" />
-            <path d="M 5 -5 C 13 -13 15 -4 5 -5 Z" />
-            <path d="M 7 0 C 15 -4 15 4 7 0 Z" />
-            <path d="M 5 5 C 15 4 13 13 5 5 Z" />
-            <path d="M 0 7 C 4 15 -4 15 0 7 Z" />
-            <path d="M -5 5 C -13 13 -15 4 -5 5 Z" />
-            <path d="M -7 0 C -15 4 -15 -4 -7 0 Z" />
-            <path d="M -5 -5 C -15 -4 -13 -13 -5 -5 Z" />
-            <path d="M -10 -10 C -18 -22 -6 -24 -4 -12" />
-            <path d="M 10 -10 C 18 -22 6 -24 4 -12" />
-          </g>
-
-          <g transform="translate(115, 12) rotate(22)" strokeWidth="1.1">
-            <circle cx="0" cy="0" r="7" strokeWidth="1.3" />
-            <circle cx="0" cy="0" r="3" fill={strokeColor} />
-            <path d="M 0 -7 C -4 -15 4 -15 0 -7 Z" />
-            <path d="M 5 -5 C 13 -13 15 -4 5 -5 Z" />
-            <path d="M 7 0 C 15 -4 15 4 7 0 Z" />
-            <path d="M 5 5 C 15 4 13 13 5 5 Z" />
-            <path d="M 0 7 C 4 15 -4 15 0 7 Z" />
-            <path d="M -5 5 C -13 13 -15 4 -5 5 Z" />
-            <path d="M -7 0 C -15 4 -15 -4 -7 0 Z" />
-            <path d="M -5 -5 C -15 -4 -13 -13 -5 -5 Z" />
-            <path d="M -10 -10 C -18 -22 -6 -24 -4 -12" />
-            <path d="M 10 -10 C 18 -22 6 -24 4 -12" />
-          </g>
-
-          <g transform="translate(0, 68)" strokeWidth="1.1">
-            <line x1="0" y1="-36" x2="0" y2="-8" strokeWidth="1.3" />
-            <circle cx="0" cy="-22" r="1.5" />
-            <circle cx="0" cy="-14" r="2" />
-            <circle cx="0" cy="0" r="6" strokeWidth="1.2" />
-            <circle cx="0" cy="0" r="2" fill={strokeColor} />
-            <path d="M 0 -6 C -3 -12 3 -12 0 -6 Z" />
-            <path d="M 4 -4 C 10 -10 12 -2 4 -4 Z" />
-            <path d="M 6 0 C 12 -3 12 3 6 0 Z" />
-            <path d="M 4 4 C 12 2 10 10 4 4 Z" />
-            <path d="M 0 6 C 3 12 -3 12 0 6 Z" />
-            <path d="M -4 4 C -10 10 -12 2 -4 4 Z" />
-            <path d="M -6 0 C -12 3 -12 -3 -6 0 Z" />
-            <path d="M -4 -4 C -12 -2 -10 -10 -4 -4 Z" />
-            <path d="M 0 6 L 0 16 M -3 12 Q 0 18 3 12" strokeWidth="1.1" />
-            <circle cx="0" cy="18" r="1.5" fill={strokeColor} />
-
-            <path d="M -8 -4 C -25 -12 -38 0 -48 10 C -38 8 -22 5 -8 -4 Z" />
-            <path d="M -30 2 C -42 -5 -50 5 -40 10" />
-            <path d="M 8 -4 C 25 -12 38 0 48 10 C 38 8 22 5 8 -4 Z" />
-            <path d="M 30 2 C 42 -5 50 5 40 10" />
-          </g>
-        </g>
-      </svg>
-    </div>
-  );
-}
-
-function LotusBorderTop({ className = "" }: { className?: string }) {
-  return <RoyalFloralFrieze className={`lotus-border-top ${className}`} color="#3a5c3a" />;
-}
-
-function LotusBorderBottom({ className = "" }: { className?: string }) {
-  return <RoyalFloralFrieze className={`lotus-border-bottom ${className}`} color="#3a5c3a" flipY />;
-}
-
-function EdgeFiligreeDecor({ className = "", light = false, flip = false }: { className?: string; light?: boolean; flip?: boolean }) {
-  const strokeColor = light ? "#d4a74a" : "#3a5c3a";
-  return (
-    <div
-      className={`edge-filigree-decor ${className}`}
-      aria-hidden="true"
-      style={{ transform: flip ? 'scaleX(-1)' : undefined }}
-    >
-      <svg viewBox="0 0 280 130" fill="none" stroke={strokeColor} strokeLinecap="round" strokeLinejoin="round">
-        {/* Horizontal beaded line */}
-        <line x1="10" y1="65" x2="270" y2="65" strokeWidth="0.8" opacity="0.6" />
-        <line x1="10" y1="65" x2="270" y2="65" strokeDasharray="2 6" strokeWidth="2.2" opacity="0.6" />
-
-        {/* Upper branch */}
-        <g strokeWidth="1.1">
-          <path d="M 20 65 C 60 40 120 30 180 45 C 220 55 250 45 270 30" strokeWidth="1.3" />
-          <path d="M 120 38 C 105 20 125 10 135 25" />
-          <path d="M 180 45 C 170 25 190 15 205 32" />
-          {/* Small Rosette */}
-          <g transform="translate(155, 32)">
-            <circle cx="0" cy="0" r="4" strokeWidth="1.2" />
-            <circle cx="0" cy="0" r="1.5" fill={strokeColor} />
-            <path d="M 0 -4 C -2 -8 2 -8 0 -4 Z" />
-            <path d="M 3.5 -2 C 7 -4 8 1 3.5 -2 Z" />
-            <path d="M 3.5 2 C 8 -1 7 4 3.5 2 Z" />
-            <path d="M 0 4 C 2 8 -2 8 0 4 Z" />
-            <path d="M -3.5 2 C -7 4 -8 -1 -3.5 2 Z" />
-            <path d="M -3.5 -2 C -7 1 -8 -4 -3.5 -2 Z" />
-          </g>
-        </g>
-
-        {/* Lower sweeping main flourish */}
-        <g strokeWidth="1.2">
-          <path d="M 10 65 C 40 95 90 110 140 100 C 190 90 230 105 260 120" strokeWidth="1.5" />
-          <path d="M 25 72 C 55 98 100 108 145 96" strokeWidth="0.8" opacity="0.7" />
-
-          {/* Main Rosette at (110, 95) */}
-          <g transform="translate(110, 92)" strokeWidth="1.1">
-            <circle cx="0" cy="0" r="6" strokeWidth="1.3" />
-            <circle cx="0" cy="0" r="2.5" />
-            <circle cx="0" cy="0" r="1" fill={strokeColor} />
-            <path d="M 0 -6 C -3 -13 3 -13 0 -6 Z" />
-            <path d="M 4 -3 C 11 -7 12 1 4 -3 Z" />
-            <path d="M 4 3 C 12 -1 11 7 4 3 Z" />
-            <path d="M 0 6 C 3 13 -3 13 0 6 Z" />
-            <path d="M -4 3 C -11 7 -12 -1 -4 3 Z" />
-            <path d="M -4 -3 C -12 1 -11 -7 -4 -3 Z" />
-          </g>
-
-          {/* Acanthus Leaves */}
-          <path d="M 70 85 C 62 70 48 72 54 84 Z" />
-          <path d="M 170 95 C 160 80 178 75 182 88 Z" />
-          <path d="M 220 102 C 215 88 232 85 235 98 Z" />
-
-          {/* Terminal spiral flourish at tip */}
-          <path d="M 260 120 C 272 126 278 118 272 110 C 266 102 254 106 258 114" strokeWidth="1.3" />
-        </g>
-      </svg>
-    </div>
-  );
-}
-
-/* ── Mandala Decor ── */
-/* ── Kolam / Rangoli Grid Pattern ── */
-/* ── Vine/Flower corner decoration ── */
 function SectionIntro({ eyebrow, title, copy, light = false }: { eyebrow?: string; title: string; copy?: string; light?: boolean }) {
   return (
     <div className="section-intro">
@@ -1138,42 +551,10 @@ export function OriginalSection({type}: {type: string}) {
           <SectionIntro eyebrow={text("the-crowd-favorites")} title={text("popular-picks")} copy={text("the-plates-people-come-back-for")} light />
           <div className="section-number">01 <span>{text("04")}</span></div>
         </div>
-        <PlateCarousel items={items("dishes")} />
+        <MenuRows items={items("dishes")} />
       </section>);
     case "curry-bowls":
-      return (<section className="bowl-section section-pad" id="menu">
-        <FloralCornerAccent position="top-left" size={64} color="#d4a74a" opacity={0.35} />
-        <FloralCornerAccent position="top-right" size={64} color="#d4a74a" opacity={0.35} />
-        <div className="bowl-edge-decor-left">
-          <EdgeFiligreeDecor />
-        </div>
-        <div className="bowl-edge-decor-right">
-          <EdgeFiligreeDecor flip />
-        </div>
-
-        <LotusBorderTop />
-        <PuneFloralBorder color="#3a5c3a" opacity={0.28} className="pune-rim-top" />
-
-        <div className="bowl-heading">
-          <div>
-            <p className="eyebrow">{text("with-fresh-tandoori-bread-amp-white-basmati-rice")}</p>
-            <h2>{text("indian-curry")}{' '}<i>{text("bowls")}</i></h2>
-          </div>
-          <div className="price-callout">
-            <span>{text("all-bowls")}</span>
-            <strong>{text("12-99")}</strong>
-          </div>
-        </div>
-
-        <p className="bowl-lede">{text("choose-your-favorite-indian-curry-bowl-served-comple")}</p>
-
-        <IndianCurryBowlsShowcase />
-
-        <PuneFloralBorder color="#3a5c3a" opacity={0.28} flipY className="pune-rim-bottom" />
-        <LotusBorderBottom />
-        <FloralCornerAccent position="bottom-left" size={64} color="#d4a74a" opacity={0.35} />
-        <FloralCornerAccent position="bottom-right" size={64} color="#d4a74a" opacity={0.35} />
-      </section>);
+      return <CurryBowlsMenu />;
     case "about":
       return (<section className="about-section section-pad" id="about"><div className="about-art"><div className="art-circle"><img {...media("dasari-loading-art")}  loading="lazy" /></div><span className="art-label">{text("authentic")}<br />{text("taste")}</span></div><div className="about-copy"><p className="eyebrow">{text("more-than-a-meal")}</p><h2>{text("authentic-indian-taste")}<br /><i>{text("your-way")}</i></h2><p>{text("we-keep-the-classics-close-and-give-you-room-to-make")}</p><div className="service-list"><span>{text("dine-in")}</span><span>{text("take-out")}</span><span>{text("catering")}</span><span>{text("100-halal")}</span></div><p className="small-note">{text("ask-us-about-family-meals-catering-trays-and-party-s")}</p></div></section>);
     case "location":
@@ -1288,7 +669,7 @@ export function OriginalSection({type}: {type: string}) {
     case "food-banner":
       return (<div className="visual-break"><img {...media("curry-masala-bowls")}  loading="lazy" /><div><p>{text("slow-roasted")}<br /><i>{text("fresh-baked")}</i><br />{text("spice-simmered")}</p><FloralFleuronDivider color="#d4a74a" size={38} opacity={0.75} /><span>{text("dasari-fusion-grill")}</span></div></div>);
     case "street-snacks":
-      return (<section className="menu-block snack-block" id="street-snacks"><div className="menu-block-head"><SectionIntro eyebrow={text("small-plates-for-the-table")} title={text("street-snacks")} copy={text("or-for-one-determined-person")} /><span className="menu-index">04</span></div><PlateCarousel items={items("dishes")} /></section>);
+      return (<section className="menu-block snack-block" id="street-snacks"><div className="menu-block-head"><SectionIntro eyebrow={text("small-plates-for-the-table")} title={text("street-snacks")} copy={text("or-for-one-determined-person")} /><span className="menu-index">04</span></div><MenuRows items={items("dishes")} /></section>);
     case "rotisserie":
       return (<section className="rotisserie-showcase-section" id="rotisserie">
           <div className="rotisserie-showcase-bg">
@@ -1297,13 +678,7 @@ export function OriginalSection({type}: {type: string}) {
           </div>
           <div className="rotisserie-showcase-container">
             <div className="rotisserie-machine-col">
-              <div className="rotisserie-machine-card">
-                <div className="rotisserie-oven-glow" />
-                <img
-                  {...media("rotisserie-machine")}
-                  className="rotisserie-machine-img"
-                />
-              </div>
+              <img {...media("rotisserie-machine")} className="rotisserie-machine-img" loading="lazy" />
             </div>
             <div className="rotisserie-content-col">
               <h2 className="rotisserie-hero-title">
@@ -1335,7 +710,7 @@ export function OriginalSection({type}: {type: string}) {
           <div className="rotisserie-dishes-header">
             <SectionIntro eyebrow={text("served-fresh-from-the-rotisserie")} title={text("rotisserie-chicken-plates")} copy={text("served-whole-half-or-over-basmati-rice-with-your-cho")} />
           </div>
-          <PlateCarousel items={items("dishes")} />
+          <MenuRows items={items("dishes")} />
         </section>);
     case "family-meals":
       return (<section className="menu-block compact-block" id="family-meals"><div className="menu-block-head"><SectionIntro eyebrow={text("serves-the-table-sold-by-the-pint-or-quart")} title={text("family-meals")} /><span className="menu-index">05</span></div><MenuRows items={items("dishes")} /></section>);
