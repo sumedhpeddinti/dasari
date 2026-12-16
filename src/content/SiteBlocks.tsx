@@ -29,7 +29,14 @@ export function SiteBlock({ type, id, fields, children }: { type: string; id: st
   if (!fields.visible) return preview ? <div className="managed-hidden-note">{definitions[type].title} is hidden</div> : null;
   if (type === 'custom-category') fields.category.anchor = categoryAnchor({ type, props: { ...fields, id } });
   const appearance = fields.appearance;
-  const style = { '--block-background': appearance.background || undefined, '--block-foreground': appearance.foreground || undefined } as CSSProperties;
+  const style = {
+    '--block-background': appearance.background || undefined,
+    '--block-foreground': appearance.foreground || undefined,
+    '--block-accent': appearance.accent || undefined,
+    '--block-sauces-background': appearance.saucesBackground || undefined,
+    '--block-drinks-background': appearance.drinksBackground || undefined,
+    '--block-flavors-background': appearance.flavorsBackground || undefined,
+  } as CSSProperties;
   return (
     <div className="managed-section" data-block={type} data-placement={appearance.placement} data-alignment={appearance.alignment} style={style}>
       <FieldsProvider fields={fields}>

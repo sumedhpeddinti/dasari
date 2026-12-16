@@ -59,6 +59,10 @@ const appearanceSchema = z.object({
   footerText: color.optional(),
   accent: color.optional(),
   buttonText: color.optional(),
+  saucesBackground: color.optional(),
+  drinksBackground: color.optional(),
+  flavorsBackground: color.optional(),
+  extrasOrder: z.enum(['sauces-first', 'drinks-first']).optional(),
   placement: z.enum(['default', 'left', 'right', 'top']).optional(),
   alignment: z.enum(['default', 'left', 'center', 'right']).optional(),
 });
@@ -192,6 +196,59 @@ export function defaultSite(): SiteData {
     };
   }
   return { content: [], root: { props: { ...defaultFields('site'), sections: sectionOrder.top.map(section) } } };
+}
+
+const retiredMenuCopy: Record<string, Record<string, string>> = {
+  'curry-bowls': {
+    chutneys: 'CHUTNEYS',
+    'individual-drinks': 'INDIVIDUAL DRINKS',
+    'chilled-sodas-med-2-99-lrg-3-25': 'CHILLED SODAS (MED $2.99 · LRG $3.25)',
+    'each-soda-served-crisp-and-chilled-over-ice': 'Each soda served crisp and chilled over ice:',
+    'fresh-brewed-teas-amp-craft-drinks': 'FRESH BREWED TEAS & CRAFT DRINKS',
+    'house-specialty-lassis': 'HOUSE SPECIALTY LASSIS',
+  },
+  'crispy-chicken-combos': {
+    'every-combo-includes-golden-crispy-chicken-tossed-in': 'Every combo includes golden crispy chicken tossed in your choice of signature flavor, crispy golden fries, any ice-cold drink, and our house garlic mayonnaise dip.',
+    '4-signature-tossed-flavors': '4 Signature Tossed Flavors',
+    'every-combo-comes-tossed-in-your-choice-of-our-scrat': 'Every combo comes tossed in your choice of our scratch-made bold seasonings.',
+  },
+};
+
+export function upgradeMenuContent(data: SiteData): SiteData {
+  function upgrade(block: BlockData): BlockData {
+    const retired = retiredMenuCopy[block.type];
+    if (block.type === 'menu') {
+      return { ...block, props: { ...block.props, entries: block.props.entries?.map(upgrade) } };
+    }
+    if (!retired) return block;
+
+    const props = block.props;
+    const defaults = defaultFields(block.type);
+    const copy = { ...props.copy };
+    const images = { ...props.images };
+    const lists = { ...props.lists };
+    for (const [key, previous] of Object.entries(retired)) {
+      if (copy[key] === previous) copy[key] = defaults.copy[key];
+    }
+
+    if (block.type === 'crispy-chicken-combos') {
+      const photo = images['hero-banner-crazy-crispy-chicken'];
+      if (photo?.src === '/assets/images/hero_banner_crazy_crispy_chicken.jpg' && photo.x == null && photo.y == null) {
+        const replacement = defaults.images['hero-banner-crazy-crispy-chicken'];
+        const oldAlt = 'Dasari Fusion Grill Crazy Crispy Chicken Combos: 4pc $10.99, 6pc $14.99, 8pc $18.99';
+        images['hero-banner-crazy-crispy-chicken'] = { ...replacement, alt: photo.alt === oldAlt ? replacement.alt : photo.alt };
+      }
+      const inclusions = defaults.lists['combo-inclusions'];
+      lists['combo-inclusions'] ??= inclusions.map((item) => ({ ...item, name: copy[item.id] ?? item.name }));
+      for (const { id } of inclusions) delete copy[id];
+      for (const key of ['label-3', 'label-4', 'label-5']) delete copy[key];
+    }
+    delete copy.label;
+    delete copy['label-2'];
+    return { ...block, props: { ...props, copy, images, lists } };
+  }
+
+  return { ...data, root: { props: { ...data.root.props, sections: data.root.props.sections.map(upgrade) } } };
 }
 
 export function walkBlocks(data: SiteData): BlockData[] {

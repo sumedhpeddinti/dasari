@@ -25,8 +25,6 @@
 .app[style*="--site-button-text"] :is(.button, .top-hero-ribbon-btn.primary-btn) { color: var(--site-button-text); }
 .managed-menu-row-content { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .managed-menu-thumbnail { width: 64px; height: 54px; object-fit: cover; border-radius: 6px; flex: none; }
-.managed-drink-thumbnail { width: 54px; height: 42px; object-fit: cover; border-radius: 6px; }
-.managed-combo-photo { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 6px; margin-bottom: 12px; }
 .managed-photo-section { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(24px, 6vw, 88px); }
 .managed-photo-section[data-has-image="false"] { grid-template-columns: 1fr; }
 .managed-photo-section img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; }

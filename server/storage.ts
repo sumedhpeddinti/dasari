@@ -3,7 +3,7 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { basename, dirname, join, resolve } from 'node:path';
 import { BlobNotFoundError, BlobPreconditionFailedError, get, put } from '@vercel/blob';
 import { z } from 'zod';
-import { defaultSite, siteDataSchema, type SiteData } from '../src/content/model.js';
+import { defaultSite, siteDataSchema, upgradeMenuContent, type SiteData } from '../src/content/model.js';
 
 export class HttpError extends Error {
   constructor(readonly status: number, message: string) {
@@ -111,7 +111,13 @@ const statePath = 'site.json';
 
 export async function readSite() {
   const stored = await read(statePath);
-  if (stored) return { state: stateSchema.parse(JSON.parse(stored.bytes.toString('utf8'))), etag: stored.etag };
+  if (stored) {
+    const state = stateSchema.parse(JSON.parse(stored.bytes.toString('utf8')));
+    return {
+      state: { ...state, draft: upgradeMenuContent(state.draft), published: upgradeMenuContent(state.published) },
+      etag: stored.etag,
+    };
+  }
   const initial = defaultSite();
   return { state: { draft: initial, published: initial, revision: 'original', draftAt: null, publishedAt: null } satisfies SavedSite, etag: null };
 }
