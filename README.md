@@ -21,4 +21,6 @@ Preview branch drafts and uploads use separate storage paths from production. Pu
 
 In a ChatGPT workspace that supports custom MCP write tools, add a custom MCP plugin with the production URL `https://your-dasari-domain/api/mcp`. Choose OAuth with dynamic client registration. The authorization server advertises the stable ChatGPT callback and redirects to Dasari’s owner login for consent. If ChatGPT displays a different exact callback URI, add that URI to the Vercel `MCP_OAUTH_REDIRECT_URIS` variable and redeploy.
 
+The **MCP** button in `/admin` copies the configured server URL. Clients that support bearer API keys can also use **Copy key** and send it in the `Authorization: Bearer <key>` header. For each deployment that needs key access, set a sensitive `MCP_API_KEY` environment variable with the prefix `dasari_mcp_` followed by 32 random bytes encoded as unpadded Base64URL. Replace that variable and redeploy to rotate the key.
+
 Attach a photo in a chat using the plugin and ask for a named image replacement. For example, “Replace the Butter Chicken photo in Indian Curry Bowls with this attached image.” The tool finds the exact image slot and saves the replacement to the current draft. Open `/admin` to review the result and publish. In an already open editor, reload to see changes made through ChatGPT.

@@ -119,7 +119,10 @@ export async function readSite() {
     };
   }
   const initial = defaultSite();
-  return { state: { draft: initial, published: initial, revision: 'original', draftAt: null, publishedAt: null } satisfies SavedSite, etag: null };
+  return {
+    state: { draft: initial, published: structuredClone(initial), revision: 'original', draftAt: null, publishedAt: null } satisfies SavedSite,
+    etag: null,
+  };
 }
 
 export async function saveSite(draft: SiteData, revision: string, publish: boolean) {

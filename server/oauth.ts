@@ -43,9 +43,18 @@ export function mcpUrl(request: Request) {
   return requestOrigin(request) + '/api/mcp';
 }
 
+export function configuredMcpKey() {
+  const key = process.env.MCP_API_KEY;
+  return key && /^dasari_mcp_[A-Za-z0-9_-]{43}$/.test(key) ? key : undefined;
+}
+
 export async function authorizedMcp(request: Request) {
   const token = request.headers.get('Authorization')?.match(/^Bearer ([^\s]+)$/i)?.[1];
   if (!token) return false;
+  if (token.startsWith('dasari_mcp_')) {
+    const key = configuredMcpKey();
+    return !!key && equalSecrets(token, key);
+  }
   const metadata = await verify(token, mcpUrl(request), requestOrigin(request));
   return metadata?.scope === mcpScope && metadata?.kind === 'access';
 }

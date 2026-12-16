@@ -183,7 +183,7 @@ export function defaultFields(type: string): EditableFields {
   return {
     copy: Object.fromEntries(Object.entries(definition.copy).map(([key, value]) => [key, value.value])),
     images: Object.fromEntries(Object.entries(definition.images).map(([key, { src, alt }]) => [key, { src, alt }])),
-    lists: Object.fromEntries(Object.entries(definition.items).map(([key, value]) => [key, value.rows])),
+    lists: Object.fromEntries(Object.entries(definition.items).map(([key, value]) => [key, structuredClone(value.rows)])),
     appearance: {},
     category: { label: definition.category ?? '', anchor: definition.category && type !== 'custom-category' ? type : '' },
     visible: true,
