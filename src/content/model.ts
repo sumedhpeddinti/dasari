@@ -89,7 +89,12 @@ const menuComponent = component.extend({
 });
 
 export const siteDataSchema = z.object({
-  root: z.object({ props: editableFieldsSchema.extend({ sections: z.array(menuComponent).max(45) }) }),
+  root: z.object({
+    props: editableFieldsSchema.extend({
+      sections: z.array(menuComponent).max(45),
+      sectionOrderVersion: z.literal(1).optional(),
+    }),
+  }),
   content: z.array(z.never()).length(0),
 }).superRefine((data, ctx) => {
   const seen = new Set<string>();
@@ -195,7 +200,7 @@ export function defaultSite(): SiteData {
       },
     };
   }
-  return { content: [], root: { props: { ...defaultFields('site'), sections: sectionOrder.top.map(section) } } };
+  return { content: [], root: { props: { ...defaultFields('site'), sections: sectionOrder.top.map(section), sectionOrderVersion: 1 } } };
 }
 
 const retiredMenuCopy: Record<string, Record<string, string>> = {
@@ -206,6 +211,8 @@ const retiredMenuCopy: Record<string, Record<string, string>> = {
     'each-soda-served-crisp-and-chilled-over-ice': 'Each soda served crisp and chilled over ice:',
     'fresh-brewed-teas-amp-craft-drinks': 'FRESH BREWED TEAS & CRAFT DRINKS',
     'house-specialty-lassis': 'HOUSE SPECIALTY LASSIS',
+    'all-bowls-12-99': 'ALL BOWLS $12.99',
+    'all-bowls-come-with': '✦ ALL BOWLS COME WITH ✦',
   },
   'crispy-chicken-combos': {
     'every-combo-includes-golden-crispy-chicken-tossed-in': 'Every combo includes golden crispy chicken tossed in your choice of signature flavor, crispy golden fries, any ice-cold drink, and our house garlic mayonnaise dip.',
@@ -248,7 +255,15 @@ export function upgradeMenuContent(data: SiteData): SiteData {
     return { ...block, props: { ...props, copy, images, lists } };
   }
 
-  return { ...data, root: { props: { ...data.root.props, sections: data.root.props.sections.map(upgrade) } } };
+  const props = data.root.props;
+  const sections = props.sections.map(upgrade);
+  const previousDefaultOrder = ['hero', 'highlights', 'intro', 'popular', 'curry-bowls', 'menu', 'about', 'location'];
+  if (!props.sectionOrderVersion && sections.length === previousDefaultOrder.length
+    && sections.every(({ type }, index) => type === previousDefaultOrder[index])) {
+    const [bowls] = sections.splice(4, 1);
+    sections.splice(1, 0, bowls);
+  }
+  return { ...data, root: { props: { ...props, sections, sectionOrderVersion: 1 } } };
 }
 
 export function walkBlocks(data: SiteData): BlockData[] {
