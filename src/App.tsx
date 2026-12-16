@@ -1195,7 +1195,7 @@ export function OriginalLayout({children}: {children: React.ReactNode}) {
     window.addEventListener("scroll", onScroll, {passive: true});
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  return <div id="top" className="app" style={themeStyle(appearance)}>
+  return <div id="top" className="app" data-site-preview={preview} style={themeStyle(appearance)}>
     {!preview && <LoadingScreen />}
     <Header scrolled={scrolled} onMenuToggle={setMenuOpen} />
     <main>{children}</main>

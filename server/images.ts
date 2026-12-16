@@ -1,6 +1,6 @@
 import sharp from 'sharp';
-import { readLimit } from './http';
-import { digest, HttpError, read, write, WriteConflict } from './storage';
+import { readLimit } from './http.js';
+import { digest, HttpError, read, write, WriteConflict } from './storage.js';
 
 export const maxImageSize = 4 * 1024 * 1024;
 const maxChatImageSize = 16 * 1024 * 1024;

@@ -1,9 +1,9 @@
 import { z } from 'zod';
-import { siteDataSchema } from '../src/content/model';
-import { assertSameOrigin, requireSession, signIn, signOut } from '../server/auth';
-import { json, nodeHandler, readJson, readLimit } from '../server/http';
-import { maxImageSize, saveImage, serveImage } from '../server/images';
-import { hasStore, HttpError, readSite, saveSite } from '../server/storage';
+import { siteDataSchema } from '../src/content/model.js';
+import { assertSameOrigin, requireSession, signIn, signOut } from '../server/auth.js';
+import { json, nodeHandler, readJson, readLimit } from '../server/http.js';
+import { maxImageSize, saveImage, serveImage } from '../server/images.js';
+import { hasStore, HttpError, readSite, saveSite } from '../server/storage.js';
 
 const editRequest = z.object({ data: siteDataSchema, revision: z.string(), publish: z.boolean() });
 const loginRequest = z.object({ password: z.string().min(1).max(300) });

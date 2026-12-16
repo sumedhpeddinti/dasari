@@ -1,9 +1,9 @@
 import { createHash, createHmac, randomUUID } from 'node:crypto';
 import { jwtVerify, SignJWT, type JWTPayload } from 'jose';
 import { z } from 'zod';
-import { assertSameOrigin, equalSecrets, hasSession, secret } from './auth';
-import { json, noStore, readLimit, requestOrigin } from './http';
-import { digest, HttpError, write, WriteConflict } from './storage';
+import { assertSameOrigin, equalSecrets, hasSession, secret } from './auth.js';
+import { json, noStore, readLimit, requestOrigin } from './http.js';
+import { digest, HttpError, write, WriteConflict } from './storage.js';
 
 export const mcpScope = 'dasari:draft';
 const pkceValue = z.string().regex(/^[A-Za-z0-9._~-]{43,128}$/);

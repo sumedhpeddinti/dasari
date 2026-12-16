@@ -1,6 +1,6 @@
 import { timingSafeEqual } from 'node:crypto';
 import { jwtVerify, SignJWT } from 'jose';
-import { digest, HttpError, isLocal, read, write, WriteConflict } from './storage';
+import { digest, HttpError, isLocal, read, write, WriteConflict } from './storage.js';
 
 const sessionName = 'dasari_editor';
 const adminIssuer = 'dasari-admin';

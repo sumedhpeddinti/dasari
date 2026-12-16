@@ -1,6 +1,6 @@
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
-import { nodeHandler } from '../server/http';
-import { createDasariMcp } from '../server/mcp-tools';
+import { nodeHandler } from '../server/http.js';
+import { createDasariMcp } from '../server/mcp-tools.js';
 
 export async function handleMcp(request: Request) {
   if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } });

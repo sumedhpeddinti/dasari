@@ -3,7 +3,7 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { basename, dirname, join, resolve } from 'node:path';
 import { BlobNotFoundError, BlobPreconditionFailedError, get, put } from '@vercel/blob';
 import { z } from 'zod';
-import { defaultSite, siteDataSchema, type SiteData } from '../src/content/model';
+import { defaultSite, siteDataSchema, type SiteData } from '../src/content/model.js';
 
 export class HttpError extends Error {
   constructor(readonly status: number, message: string) {

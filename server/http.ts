@@ -1,7 +1,7 @@
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { HttpError } from './storage';
+import { HttpError } from './storage.js';
 
 export const noStore = { 'Cache-Control': 'no-store' };
 export const json = (data: unknown, status = 200, headers?: HeadersInit) => {

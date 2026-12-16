@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import seed from './seed.json';
-import sectionOrder from './section-order.json';
+import seed from './seed.json' with { type: 'json' };
+import sectionOrder from './section-order.json' with { type: 'json' };
 
 export const optionalUrl = z.string().max(2200).refine((value) => {
   if (!value) return true;

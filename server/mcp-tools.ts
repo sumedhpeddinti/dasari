@@ -1,9 +1,9 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import { definitions, walkBlocks, type ContentItem, type EditableFields, type SiteData } from '../src/content/model';
-import { fetchChatImage, saveImage } from './images';
-import { authorizedMcp, mcpChallenge, mcpScope } from './oauth';
-import { HttpError, readSite, saveSite, WriteConflict } from './storage';
+import { definitions, walkBlocks, type ContentItem, type EditableFields, type SiteData } from '../src/content/model.js';
+import { fetchChatImage, saveImage } from './images.js';
+import { authorizedMcp, mcpChallenge, mcpScope } from './oauth.js';
+import { HttpError, readSite, saveSite, WriteConflict } from './storage.js';
 
 const authenticated = [{ type: 'oauth2', scopes: [mcpScope] }];
 const labels = { securitySchemes: authenticated };

@@ -1,5 +1,6 @@
 .app img[hidden] { display: none !important; }
 .managed-section { display: flow-root; position: relative; }
+.app[data-site-preview="false"] .menu-section .managed-section { display: contents; }
 .managed-section[style*="--block-background"] > :is(section, .visual-break) { background: var(--block-background); }
 .managed-section[style*="--block-foreground"] > :is(section, .visual-break) :is(h1, h2, h3, h4, h5, p, .eyebrow, .row-title, .section-copy) { color: var(--block-foreground); }
 .managed-section[data-alignment="left"] :is(.hero-content, .intro-content, .about-copy, .managed-photo-section) { text-align: left; }

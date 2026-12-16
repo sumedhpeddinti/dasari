@@ -1677,7 +1677,6 @@
             "price": "$9.95 | $19.90",
             "calories": "240 cal / 8 oz",
             "description": "Creamy tomato-based masala.",
-            "image": "/assets/images/curry_masala_bowls.jpg",
             "badge": "V"
           },
           {
@@ -1685,8 +1684,7 @@
             "name": "Tikka Masala",
             "price": "$9.95 | $19.90",
             "calories": "220 cal / 8 oz",
-            "description": "Classic Indian spiced tomato masala.",
-            "image": "/assets/images/curry_masala_bowls.jpg"
+            "description": "Classic Indian spiced tomato masala."
           },
           {
             "id": "chickpea-masala-3",
@@ -1694,7 +1692,6 @@
             "price": "$9.95 | $19.90",
             "calories": "180 cal / 8 oz",
             "description": "Chickpeas simmered in aromatic spices.",
-            "image": "/assets/images/curry_masala_bowls.jpg",
             "badge": "VE"
           },
           {
@@ -1703,7 +1700,6 @@
             "price": "$9.95 | $19.90",
             "calories": "150 cal / 8 oz",
             "description": "Comforting yellow lentil dal.",
-            "image": "/assets/images/curry_masala_bowls.jpg",
             "badge": "VE"
           },
           {
@@ -1712,7 +1708,6 @@
             "price": "$9.95 | $19.90",
             "calories": "190 cal / 8 oz",
             "description": "Rich, slow-cooked lentils.",
-            "image": "/assets/images/curry_masala_bowls.jpg",
             "badge": "VE"
           },
           {
@@ -1721,7 +1716,6 @@
             "price": "$13.95 | $21.90",
             "calories": "160 cal / 8 oz",
             "description": "Flavorful vegetable bhaji.",
-            "image": "/assets/images/pav_bhaji.jpg",
             "badge": "VE"
           }
         ],

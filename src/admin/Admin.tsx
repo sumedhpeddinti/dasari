@@ -1,6 +1,6 @@
 import { Puck } from '@puckeditor/core';
 import { ArrowUpRight, Check, LogOut } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { ApiError, jsonRequest, request, type SavedSite } from '../content/api';
 import { siteDataSchema, type SiteData } from '../content/model';
 import { puckConfig } from '../content/puck-config';
@@ -143,7 +143,13 @@ function Editor({ initial, onReload, onSignOut }: { initial: SavedSite; onReload
     }
   }
 
-  const actions = ({ children }: { children: ReactNode }) => (
+  function previewPublish(data: unknown) {
+    if (busy) return;
+    publishData.current = data;
+    confirmPublish.current?.showModal();
+  }
+
+  const actions = () => (
     <div className="admin-toolbar">
       {(error || message) && <span title={error || message} className={error ? 'admin-toolbar-error' : 'admin-toolbar-status'} role={error ? 'alert' : 'status'}>{!error && <Check size={15} />}{error || message}</span>}
       {!error && !message && draftChanged && <span className="admin-toolbar-status">Unsaved edits</span>}
@@ -152,7 +158,7 @@ function Editor({ initial, onReload, onSignOut }: { initial: SavedSite; onReload
       }}>Reload draft</button>}
       <a className="admin-control admin-live-link" href="/" target="_blank" rel="noreferrer">Live site <ArrowUpRight size={15} /></a>
       <button type="button" className="admin-control" disabled={!!busy} onClick={() => void save(working, false)}>{busy === 'draft' ? 'Saving…' : 'Save draft'}</button>
-      {children}
+      <button type="button" className="admin-primary" disabled={!!busy} onClick={() => previewPublish(working)}>{busy === 'publish' ? 'Publishing…' : 'Publish'}</button>
       <button type="button" className="admin-icon admin-logout" disabled={!!busy} onClick={() => void signOut()} aria-label="Sign out" title="Sign out"><LogOut size={18} /></button>
     </div>
   );
@@ -176,11 +182,7 @@ function Editor({ initial, onReload, onSignOut }: { initial: SavedSite; onReload
         }}
         iframe={{ enabled: true, syncHostStyles: true }}
         onChange={(data) => { setWorking(data as SiteData); setMessage(''); }}
-        onPublish={(data) => {
-          if (busy) return;
-          publishData.current = data;
-          confirmPublish.current?.showModal();
-        }}
+        onPublish={previewPublish}
         viewports={[{ width: 390, height: 'auto', label: 'Phone' }, { width: 768, height: 'auto', label: 'Tablet' }, { width: 1440, height: 'auto', label: 'Desktop' }, { width: '100%', height: 'auto', label: 'Fit editor' }]}
       />
     </SiteProvider>
