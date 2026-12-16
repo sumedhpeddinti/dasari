@@ -27,7 +27,9 @@ Add `https://your-dasari-domain/api/mcp` as a custom MCP connector and sign in w
 
 `server/oauth-clients.ts` lists the accepted callback addresses (ChatGPT, Claude, Gemini, VS Code, Cursor and apps on your own computer). Add any other exact callback URI to `MCP_OAUTH_REDIRECT_URIS` and redeploy. Set `SITE_ORIGIN_ALIASES` to other addresses of the site, comma-separated, that should also work as MCP URLs.
 
-Dish edits work from every app. Replacing a photo with a chat attachment works from ChatGPT only; in other apps, upload photos in `/admin`.
+The MCP tools cover everything the editor does: every section's text, links and contact details, colours (reported as hex, custom or theme default), layout, visibility, adding, moving and removing sections, menu categories and list items (dishes, sauces, drinks, flavors, navigation links), photos, the list of unpublished changes, discarding them and publishing. Edits save to the draft; `publish_draft` makes them live and is meant to run only when the owner asks. The editing rules are shared with `/admin` through `src/content/editable-options.ts`.
+
+New photos can come from a ChatGPT attachment, a public https link to the image file, or base64 data. Links to private network addresses are refused.
 
 The **MCP** button in `/admin` copies the configured server URL. Clients that support bearer API keys can also use **Copy key** and send it in the `Authorization: Bearer <key>` header. For each deployment that needs key access, set a sensitive `MCP_API_KEY` environment variable with the prefix `dasari_mcp_` followed by 32 random bytes encoded as unpadded Base64URL. Replace that variable and redeploy to rotate the key.
 

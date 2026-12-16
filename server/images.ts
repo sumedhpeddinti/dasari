@@ -1,3 +1,5 @@
+import { lookup } from 'node:dns/promises';
+import { isIP } from 'node:net';
 import sharp from 'sharp';
 import { readLimit } from './http.js';
 import { digest, HttpError, read, write, WriteConflict } from './storage.js';
@@ -69,4 +71,57 @@ export async function fetchChatImage(downloadUrl: string) {
     return readLimit(response.body, maxChatImageSize);
   }
   throw new HttpError(400, 'The image download was redirected too many times. Attach the photo again.');
+}
+
+function privateAddress(ip: string): boolean {
+  const value = ip.toLowerCase();
+  if (value.includes(':')) {
+    const mapped = value.match(/::ffff:(\d+\.\d+\.\d+\.\d+)$/);
+    if (mapped) return privateAddress(mapped[1]);
+    return value === '::' || value === '::1' || /^(fc|fd|fe[89ab])/.test(value);
+  }
+  const [a, b] = value.split('.').map(Number);
+  return a === 0 || a === 10 || a === 127 || a >= 224 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31)
+    || (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127);
+}
+
+// Downloads a photo from a public https link, for apps that cannot attach files to tools.
+export async function fetchPublicImage(link: string) {
+  let url: URL;
+  try {
+    url = new URL(link);
+  } catch {
+    throw new HttpError(400, 'Give the full https:// link to the photo.');
+  }
+  const timeout = AbortSignal.timeout(15_000);
+  for (let hop = 0; hop < 4; hop++) {
+    const host = url.hostname.replace(/^\[|\]$/g, '');
+    if (url.protocol !== 'https:' || url.username || url.password || (url.port && url.port !== '443')) {
+      throw new HttpError(400, 'The photo link must be a public https:// address.');
+    }
+    const addresses = isIP(host) ? [host] : await lookup(host, { all: true }).then((found) => found.map(({ address }) => address))
+      .catch(() => { throw new HttpError(400, 'The website in that photo link could not be found.'); });
+    if (!addresses.length || addresses.some(privateAddress)) throw new HttpError(400, 'The photo link must be a public https:// address.');
+    const response = await fetch(url, { redirect: 'manual', signal: timeout, headers: { Accept: 'image/*' } })
+      .catch(() => { throw new HttpError(400, 'The photo could not be downloaded from that link.'); });
+    const location = response.headers.get('Location');
+    if (response.status >= 300 && response.status < 400 && location) {
+      await response.body?.cancel();
+      url = new URL(location, url);
+      continue;
+    }
+    if (!response.ok) throw new HttpError(400, 'The photo link returned an error (' + response.status + '). Use a direct link to the image.');
+    if (response.headers.get('Content-Type')?.startsWith('text/html')) {
+      await response.body?.cancel();
+      throw new HttpError(400, 'That link opens a web page, not the image file. Use the direct link to the image.');
+    }
+    return readLimit(response.body, maxChatImageSize);
+  }
+  throw new HttpError(400, 'The photo link was redirected too many times.');
+}
+
+export function decodeImage(base64: string) {
+  const bytes = Buffer.from(base64.replace(/^data:[^,]*,/, '').replace(/\s/g, ''), 'base64');
+  if (!bytes.length) throw new HttpError(400, 'The image data is empty.');
+  return bytes;
 }
