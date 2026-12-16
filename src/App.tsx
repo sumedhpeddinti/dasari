@@ -110,6 +110,7 @@ import {
 import { TopHeroCarousel } from './components/TopHeroCarousel';
 import { themeStyle, useEditableFields, useSitePreview, useSiteText } from './content/site-context';
 import { imageProps, safeMapEmbed, type ContentItem } from './content/model';
+import { CrispyChickenMenu, CurryExtras } from './content/MenuSections';
 
 function AppleIcon({ size = 14 }: { size?: number }) {
   return (
@@ -125,7 +126,6 @@ type MenuItem = ContentItem;
 function IndianCurryBowlsShowcase() {
   const { text, media, items } = useEditableFields();
   const signatureBowls = items("dishes");
-  const sauceOptions = items("sauces");
   return (
     <div className="bowl-showcase-container">
       {/* Indian Curry Bowls Menu Poster Banner */}
@@ -205,186 +205,7 @@ function IndianCurryBowlsShowcase() {
         </div>
       </div>
 
-      {/* Sauces & Fountain Soda Side-by-Side Showcase */}
-      <div className="showcase-extras-grid">
-        {/* Sauces Showcase */}
-        <div className="showcase-extra-card sauces-card">
-          <div className="extra-card-head">
-            <h4>{text("fresh-sauces-chutneys")}</h4>
-            <span className="extra-badge">{text("chutneys")}</span>
-          </div>
-          <div className="sauces-showcase-list">
-            {sauceOptions.map((sauce) => (
-              <div key={sauce.id} className="sauce-display-item">
-                <div className="sauce-display-thumb">
-                  <img {...imageProps(sauce)} alt={sauce.alt || sauce.name} loading="lazy" />
-                </div>
-                <div className="sauce-display-info">
-                  <div className="sauce-display-title">
-                    <strong>{sauce.name}</strong>
-                    <span className={sauce.included ? 'sauce-included-pill' : 'sauce-extra-pill'}>
-                      {sauce.price}
-                    </span>
-                  </div>
-                  <p>{sauce.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Drinks Showcase - Each Drink Listed Separately */}
-        <div className="showcase-extra-card soda-card">
-          <div className="extra-card-head">
-            <h4>{text("chilled-drinks-amp-lassis")}</h4>
-            <span className="extra-badge">{text("individual-drinks")}</span>
-          </div>
-          <div className="soda-showcase-text-body">
-            {/* Chilled Sodas - Each Drink Separate */}
-            <div className="drinks-text-section">
-              <div className="drinks-text-sec-head">
-                <span className="drinks-sec-title">{text("chilled-sodas-med-2-99-lrg-3-25")}</span>
-                <span className="drinks-sec-sub">{text("each-soda-served-crisp-and-chilled-over-ice")}</span>
-              </div>
-              <div className="separate-drinks-grid">
-                {items("sodas").map((drink) => (
-                  <div className="separate-drink-item" key={drink.id}>
-                    <div className="separate-drink-info">
-                      {drink.image && <img className="managed-drink-thumbnail" {...imageProps(drink)} alt={drink.alt || drink.name} loading="lazy" />}
-                      <strong>{drink.name}</strong>
-                      <small>{drink.description}</small>
-                    </div>
-                    <span className="separate-drink-price">{drink.price}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Fresh Brewed Teas & Lemonade */}
-            <div className="drinks-text-section">
-              <span className="drinks-sec-title">{text("fresh-brewed-teas-amp-craft-drinks")}</span>
-              <div className="brewed-drinks-text-list">
-                {items("teas").map((drink) => (
-                  <div className="brewed-drink-row" key={drink.id}>
-                    <div>
-                      {drink.image && <img className="managed-drink-thumbnail" {...imageProps(drink)} alt={drink.alt || drink.name} loading="lazy" />}
-                      <strong>{drink.name}</strong>
-                      <small>{drink.description}</small>
-                    </div>
-                    <span className={drink.price === "Free" ? "drink-row-free" : "drink-row-price"}>{drink.price}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* House Specialty Lassis */}
-            <div className="drinks-text-section lassi-section">
-              <span className="drinks-sec-title">{text("house-specialty-lassis")}</span>
-              <div className="lassi-drinks-row">
-                {items("lassis").map((drink) => (
-                  <div className="lassi-drink-pill" key={drink.id}>
-                    <div>
-                      {drink.image && <img className="managed-drink-thumbnail" {...imageProps(drink)} alt={drink.alt || drink.name} loading="lazy" />}
-                      <strong>{drink.name}</strong>
-                      <small>{drink.description}</small>
-                    </div>
-                    <span className="lassi-price">{drink.price}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function CrazyCrispyChickenShowcase() {
-  const { text, media, items } = useEditableFields();
-  const crispyCombosList = items("dishes");
-  const crispyFlavorsList = items("flavors");
-  return (
-    <div className="crispy-showcase-container">
-      {/* Visual Banner */}
-      <div className="crispy-banner-card">
-        <img
-          {...media("hero-banner-crazy-crispy-chicken")}
-          className="crispy-banner-img"
-          loading="lazy"
-        />
-      </div>
-
-      {/* Every Combo Includes Ribbon */}
-      <div className="crispy-inclusions-ribbon">
-        <div className="crispy-ribbon-title">
-          <span>{text("every-combo-includes")}</span>
-        </div>
-        <div className="crispy-ribbon-items">
-          <div className="crispy-ribbon-item">
-            <span className="ribbon-item-icon">{text("label")}</span>
-            <strong>{text("crispy-chicken")}</strong>
-          </div>
-          <span className="ribbon-plus">+</span>
-          <div className="crispy-ribbon-item">
-            <span className="ribbon-item-icon">{text("label-2")}</span>
-            <strong>{text("crispy-fries")}</strong>
-          </div>
-          <span className="ribbon-plus">+</span>
-          <div className="crispy-ribbon-item">
-            <span className="ribbon-item-icon">{text("label-3")}</span>
-            <strong>{text("any-drink")}</strong>
-          </div>
-          <span className="ribbon-plus">+</span>
-          <div className="crispy-ribbon-item">
-            <span className="ribbon-item-icon">{text("label-4")}</span>
-            <strong>{text("garlic-mayonnaise")}</strong>
-          </div>
-        </div>
-      </div>
-
-      {/* 3 Combo Cards */}
-      <div className="crispy-combos-grid">
-        {crispyCombosList.map((combo) => (
-          <div key={combo.name} className="crispy-combo-card">
-            {combo.image && <img className="managed-combo-photo" {...imageProps(combo)} alt={combo.alt || combo.name} loading="lazy" />}
-            <div className="crispy-card-top">
-              <span className="crispy-combo-badge">{combo.badge}</span>
-              <div className="crispy-combo-price">{combo.price}</div>
-            </div>
-            <h3 className="crispy-combo-name">{combo.name}</h3>
-            <p className="crispy-combo-desc">{combo.description}</p>
-            <ul className="crispy-combo-includes-list">
-              {(combo.includes ?? []).map((inc, i) => (
-                <li key={i}>
-                  <span className="check-bullet">{text("label-5")}</span> {inc}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-
-      {/* Flavors Section */}
-      <div className="crispy-flavors-block">
-        <div className="crispy-flavors-head">
-          <span className="flavors-eyebrow">{text("choose-your-flavor")}</span>
-          <h4>{text("4-signature-tossed-flavors")}</h4>
-          <p>{text("every-combo-comes-tossed-in-your-choice-of-our-scrat")}</p>
-        </div>
-        <div className="crispy-flavors-grid">
-          {crispyFlavorsList.map((flavor) => (
-            <div key={flavor.name} className="crispy-flavor-card">
-              <div className="flavor-icon-circle">{flavor.icon}</div>
-              <div className="flavor-info">
-                <span className="flavor-tag">{flavor.tag}</span>
-                <h5>{flavor.name}</h5>
-                <p>{flavor.description}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+      <CurryExtras />
     </div>
   );
 }
@@ -1461,17 +1282,7 @@ export function OriginalSection({type}: {type: string}) {
         </div>
       </section>);
     case "crispy-chicken-combos":
-      return (<section className="menu-block" id="crispy-chicken-combos">
-          <div className="menu-block-head">
-            <SectionIntro
-              eyebrow={text("extra-crunchy-extra-bold")}
-              title={text("crazy-crispy-chicken-combos")}
-              copy={text("every-combo-includes-golden-crispy-chicken-tossed-in")}
-            />
-            <span className="menu-index">02</span>
-          </div>
-          <CrazyCrispyChickenShowcase />
-        </section>);
+      return <CrispyChickenMenu />;
     case "chef-select":
       return (<section className="menu-block" id="chef-select"><div className="menu-block-head"><SectionIntro eyebrow={text("choose-a-dasari-favorite")} title={text("chef-select-bowls")} copy={text("already-built-already-balanced-a-dasari-favorite-in")} /><span className="menu-index">03</span></div><MenuRows items={items("dishes")} /></section>);
     case "food-banner":

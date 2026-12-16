@@ -615,11 +615,6 @@
         "value": "Every signature Indian curry bowl is served complete with blistered, fresh-baked tandoori bread from our clay tandoor oven and slow-steamed aromatic long-grain white basmati rice.",
         "kind": "text"
       },
-      "label": {
-        "label": "Label · 🫓",
-        "value": "🫓",
-        "kind": "text"
-      },
       "fresh-tandoori-bread": {
         "label": "Label · Fresh Tandoori Bread",
         "value": "Fresh Tandoori Bread",
@@ -628,11 +623,6 @@
       "baked-fresh-in-clay-tandoor-oven": {
         "label": "Label · Baked fresh in clay tandoor oven",
         "value": "Baked fresh in clay tandoor oven",
-        "kind": "text"
-      },
-      "label-2": {
-        "label": "Label · 🍚",
-        "value": "🍚",
         "kind": "text"
       },
       "white-basmati-rice": {
@@ -646,43 +636,43 @@
         "kind": "text"
       },
       "fresh-sauces-chutneys": {
-        "label": "Heading · Fresh Sauces & Chutneys",
+        "label": "Sauces heading",
         "value": "Fresh Sauces & Chutneys",
         "kind": "text"
       },
       "chutneys": {
-        "label": "Label · CHUTNEYS",
-        "value": "CHUTNEYS",
+        "label": "Sauces eyebrow",
+        "value": "",
         "kind": "text"
       },
       "chilled-drinks-amp-lassis": {
-        "label": "Heading · Chilled Drinks & Lassis",
+        "label": "Drinks heading",
         "value": "Chilled Drinks & Lassis",
         "kind": "text"
       },
       "individual-drinks": {
-        "label": "Label · INDIVIDUAL DRINKS",
-        "value": "INDIVIDUAL DRINKS",
+        "label": "Drinks eyebrow",
+        "value": "",
         "kind": "text"
       },
       "chilled-sodas-med-2-99-lrg-3-25": {
-        "label": "Label · CHILLED SODAS (MED $2.99 · LRG $3.25)",
-        "value": "CHILLED SODAS (MED $2.99 · LRG $3.25)",
+        "label": "Sodas heading",
+        "value": "Chilled Sodas",
         "kind": "text"
       },
       "each-soda-served-crisp-and-chilled-over-ice": {
-        "label": "Label · Each soda served crisp and chilled over ice:",
-        "value": "Each soda served crisp and chilled over ice:",
+        "label": "Soda note",
+        "value": "Medium or large, served over ice.",
         "kind": "text"
       },
       "fresh-brewed-teas-amp-craft-drinks": {
-        "label": "Label · FRESH BREWED TEAS & CRAFT DRINKS",
-        "value": "FRESH BREWED TEAS & CRAFT DRINKS",
+        "label": "Teas heading",
+        "value": "Brewed Teas & Craft Drinks",
         "kind": "text"
       },
       "house-specialty-lassis": {
-        "label": "Label · HOUSE SPECIALTY LASSIS",
-        "value": "HOUSE SPECIALTY LASSIS",
+        "label": "Lassis heading",
+        "value": "House Lassis",
         "kind": "text"
       }
     },
@@ -1111,58 +1101,13 @@
         "kind": "text"
       },
       "every-combo-includes-golden-crispy-chicken-tossed-in": {
-        "label": "Text · Every combo includes golden crispy chicken tos",
-        "value": "Every combo includes golden crispy chicken tossed in your choice of signature flavor, crispy golden fries, any ice-cold drink, and our house garlic mayonnaise dip.",
+        "label": "Chicken section description",
+        "value": "Golden fried chicken, tossed in your choice of house seasoning.",
         "kind": "text"
       },
       "every-combo-includes": {
         "label": "Label · EVERY COMBO INCLUDES",
         "value": "EVERY COMBO INCLUDES",
-        "kind": "text"
-      },
-      "label": {
-        "label": "Label · 🍗",
-        "value": "🍗",
-        "kind": "text"
-      },
-      "crispy-chicken": {
-        "label": "Label · Crispy Chicken",
-        "value": "Crispy Chicken",
-        "kind": "text"
-      },
-      "label-2": {
-        "label": "Label · 🍟",
-        "value": "🍟",
-        "kind": "text"
-      },
-      "crispy-fries": {
-        "label": "Label · Crispy Fries",
-        "value": "Crispy Fries",
-        "kind": "text"
-      },
-      "label-3": {
-        "label": "Label · 🥤",
-        "value": "🥤",
-        "kind": "text"
-      },
-      "any-drink": {
-        "label": "Label · Any Drink",
-        "value": "Any Drink",
-        "kind": "text"
-      },
-      "label-4": {
-        "label": "Label · 🥣",
-        "value": "🥣",
-        "kind": "text"
-      },
-      "garlic-mayonnaise": {
-        "label": "Label · Garlic Mayonnaise",
-        "value": "Garlic Mayonnaise",
-        "kind": "text"
-      },
-      "label-5": {
-        "label": "Label · ✓",
-        "value": "✓",
         "kind": "text"
       },
       "choose-your-flavor": {
@@ -1171,21 +1116,21 @@
         "kind": "text"
       },
       "4-signature-tossed-flavors": {
-        "label": "Heading · 4 Signature Tossed Flavors",
-        "value": "4 Signature Tossed Flavors",
+        "label": "Flavors heading",
+        "value": "Signature Tossed Flavors",
         "kind": "text"
       },
       "every-combo-comes-tossed-in-your-choice-of-our-scrat": {
-        "label": "Text · Every combo comes tossed in your choice of our",
-        "value": "Every combo comes tossed in your choice of our scratch-made bold seasonings.",
+        "label": "Flavors description",
+        "value": "",
         "kind": "text"
       }
     },
     "images": {
       "hero-banner-crazy-crispy-chicken": {
-        "label": "Dasari Fusion Grill Crazy Crispy Chicken Combos: 4pc $10.99, 6pc $14.99, 8pc $18.99",
-        "src": "/assets/images/hero_banner_crazy_crispy_chicken.jpg",
-        "alt": "Dasari Fusion Grill Crazy Crispy Chicken Combos: 4pc $10.99, 6pc $14.99, 8pc $18.99"
+        "label": "Chicken section photo",
+        "src": "/assets/images/crispy-chicken-menu.webp",
+        "alt": "Crispy fried chicken and golden fries"
       }
     },
     "items": {
@@ -1247,37 +1192,57 @@
           {
             "id": "garlic-parmesan-1",
             "name": "Garlic Parmesan",
-            "icon": "🧄",
             "tag": "SAVORY & HERBED",
             "description": "Rich roasted garlic butter crema tossed with savory aged parmesan cheese."
           },
           {
             "id": "honey-hot-2",
             "name": "Honey Hot",
-            "icon": "🍯",
             "tag": "SWEET & SPICY",
             "description": "Pure sweet clover honey blended with fiery red chili glaze for the perfect kick."
           },
           {
             "id": "buffalo-3",
             "name": "Buffalo",
-            "icon": "🔥",
             "tag": "ZESTY CLASSIC",
             "description": "Classic tangy, zesty cayenne buffalo pepper sauce with signature vinegary heat."
           },
           {
             "id": "spicy-tandoori-4",
             "name": "Spicy Tandoori",
-            "icon": "🌶️",
             "tag": "SIGNATURE FUSION",
             "description": "Fiery tandoori dry rub with crushed cumin, coriander, fenugreek & Indian aromatics."
           }
         ],
         "fields": [
           "name",
-          "icon",
           "tag",
-          "description"
+          "description",
+          "image"
+        ]
+      },
+      "combo-inclusions": {
+        "label": "Every combo includes",
+        "rows": [
+          {
+            "id": "crispy-chicken",
+            "name": "Crispy Chicken"
+          },
+          {
+            "id": "crispy-fries",
+            "name": "Crispy Fries"
+          },
+          {
+            "id": "any-drink",
+            "name": "Any Drink"
+          },
+          {
+            "id": "garlic-mayonnaise",
+            "name": "Garlic Mayonnaise"
+          }
+        ],
+        "fields": [
+          "name"
         ]
       }
     },

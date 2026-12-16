@@ -14,6 +14,8 @@ const appearanceLabels: Partial<Record<keyof Appearance, string>> = {
   background: 'Background', foreground: 'Text', navigation: 'Navigation background',
   navigationText: 'Navigation text', footer: 'Footer background', footerText: 'Footer text',
   accent: 'Button and accent color', buttonText: 'Button text',
+  saucesBackground: 'Sauces panel background', drinksBackground: 'Drinks panel background',
+  flavorsBackground: 'Flavors panel background',
 };
 const itemLabels: Record<string, string> = {
   name: 'Name', price: 'Price', calories: 'Calories', description: 'Description', badge: 'Badge',
@@ -130,12 +132,22 @@ function editingFields(type: string): Fields<Partial<EditableFields>> {
     { label: 'Original position', value: 'default' }, { label: 'Left', value: 'left' },
     { label: 'Right', value: 'right' }, { label: 'Above the text', value: 'top' },
   ];
+  const colors: (keyof Appearance)[] = isRoot
+    ? ['background', 'foreground', 'navigation', 'navigationText', 'footer', 'footerText', 'accent', 'buttonText']
+    : ['background', 'foreground'];
+  if (type === 'curry-bowls') colors.push('accent', 'saucesBackground', 'drinksBackground');
+  if (type === 'crispy-chicken-combos') colors.push('accent', 'flavorsBackground');
   fields.appearance = {
     type: 'object', label: 'Appearance',
     objectFields: {
-      ...colorFields(isRoot ? ['background', 'foreground', 'navigation', 'navigationText', 'footer', 'footerText', 'accent', 'buttonText'] : ['background', 'foreground']),
-      ...(['about', 'food-banner', 'rotisserie', 'curry-bowls', 'photo-section'].includes(type) ? {
+      ...colorFields(colors),
+      ...(['about', 'food-banner', 'rotisserie', 'curry-bowls', 'crispy-chicken-combos', 'photo-section'].includes(type) ? {
         placement: { type: 'select', label: 'Image placement', options: placement },
+      } : {}),
+      ...(type === 'curry-bowls' ? {
+        extrasOrder: { type: 'select', label: 'Sauces and drinks order', options: [
+          { label: 'Sauces first', value: 'sauces-first' }, { label: 'Drinks first', value: 'drinks-first' },
+        ] },
       } : {}),
       ...(['hero', 'intro', 'about', 'photo-section'].includes(type) ? {
         alignment: { type: 'select', label: 'Text alignment', options: [
