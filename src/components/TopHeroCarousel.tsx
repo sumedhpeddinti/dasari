@@ -15,16 +15,15 @@ export function TopHeroCarousel() {
 
 function Carousel({ slides, text }: { slides: ContentItem[]; text: (key: string) => string }) {
   const preview = useSitePreview();
-  // Clones: [slide4, slide1, slide2, slide3, slide4, slide1]
-  // Indices:  0        1       2       3       4       5
   const slideCount = slides.length;
-  const extendedSlides = [
+  const canSlide = slideCount > 1;
+  const extendedSlides = canSlide ? [
     slides[slideCount - 1],
     ...slides,
     slides[0]
-  ];
+  ] : slides;
 
-  const [currentIndex, setCurrentIndex] = useState(1);
+  const [currentIndex, setCurrentIndex] = useState(canSlide ? 1 : 0);
   const [isTransitioning, setIsTransitioning] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
@@ -33,19 +32,22 @@ function Carousel({ slides, text }: { slides: ContentItem[]; text: (key: string)
 
   const containerRef = useRef<HTMLDivElement>(null);
   const autoplayTimerRef = useRef<number | null>(null);
+  const dragged = useRef(false);
+  const lastTouch = useRef(0);
 
   const goToNext = useCallback(() => {
     setIsTransitioning(true);
-    setCurrentIndex(prev => prev + 1);
-  }, []);
+    setCurrentIndex(prev => Math.min(prev + 1, slideCount + 1));
+  }, [slideCount]);
 
   const goToPrev = useCallback(() => {
     setIsTransitioning(true);
-    setCurrentIndex(prev => prev - 1);
+    setCurrentIndex(prev => Math.max(prev - 1, 0));
   }, []);
 
   // Handle seamless infinite loop jump on transition end
-  const handleTransitionEnd = useCallback(() => {
+  const handleTransitionEnd = useCallback((event: React.TransitionEvent) => {
+    if (!canSlide || event.target !== event.currentTarget || event.propertyName !== 'transform') return;
     if (currentIndex >= slideCount + 1) {
       // Reached the right clone (slide 1) -> jump back to real slide 1
       setIsTransitioning(false);
@@ -55,7 +57,7 @@ function Carousel({ slides, text }: { slides: ContentItem[]; text: (key: string)
       setIsTransitioning(false);
       setCurrentIndex(slideCount);
     }
-  }, [currentIndex, slideCount]);
+  }, [canSlide, currentIndex, slideCount]);
 
   // Autoplay loop
   useEffect(() => {
@@ -75,6 +77,8 @@ function Carousel({ slides, text }: { slides: ContentItem[]; text: (key: string)
 
   // Touch gesture handlers for mobile
   const handleTouchStart = (e: React.TouchEvent) => {
+    lastTouch.current = Date.now();
+    dragged.current = false;
     setIsPaused(true);
     setIsDragging(true);
     setTouchStartX(e.touches[0].clientX);
@@ -85,25 +89,28 @@ function Carousel({ slides, text }: { slides: ContentItem[]; text: (key: string)
     if (touchStartX === null) return;
     const currentX = e.touches[0].clientX;
     const diff = currentX - touchStartX;
+    if (Math.abs(diff) > 12) dragged.current = true;
     setDragOffset(diff);
   };
 
-  const handleTouchEnd = () => {
-    if (touchStartX === null) return;
-    const threshold = 45; // min px drag to trigger slide
-    if (dragOffset < -threshold) {
-      goToNext();
-    } else if (dragOffset > threshold) {
-      goToPrev();
-    }
+  const resetDrag = () => {
     setTouchStartX(null);
     setDragOffset(0);
     setIsDragging(false);
     setIsPaused(false);
   };
 
+  const handleTouchEnd = () => {
+    lastTouch.current = Date.now();
+    if (dragOffset < -45) goToNext();
+    else if (dragOffset > 45) goToPrev();
+    resetDrag();
+  };
+
   // Mouse drag handlers for desktop
   const handleMouseDown = (e: React.MouseEvent) => {
+    if (e.button !== 0 || Date.now() - lastTouch.current < 450) return;
+    dragged.current = false;
     setIsPaused(true);
     setIsDragging(true);
     setTouchStartX(e.clientX);
@@ -113,6 +120,7 @@ function Carousel({ slides, text }: { slides: ContentItem[]; text: (key: string)
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!isDragging || touchStartX === null) return;
     const diff = e.clientX - touchStartX;
+    if (Math.abs(diff) > 12) dragged.current = true;
     setDragOffset(diff);
   };
 
@@ -124,10 +132,7 @@ function Carousel({ slides, text }: { slides: ContentItem[]; text: (key: string)
     } else if (dragOffset > threshold) {
       goToPrev();
     }
-    setTouchStartX(null);
-    setDragOffset(0);
-    setIsDragging(false);
-    setIsPaused(false);
+    resetDrag();
   };
 
   // Transform calculation
@@ -138,6 +143,7 @@ function Carousel({ slides, text }: { slides: ContentItem[]; text: (key: string)
 
   return (
     <section
+      id="highlights"
       className="top-hero-carousel-section"
       aria-label={text("featured-rotisserie-and-fusion-grill-showcase")}
       onMouseEnter={() => setIsPaused(true)}
@@ -155,95 +161,103 @@ function Carousel({ slides, text }: { slides: ContentItem[]; text: (key: string)
         <FloralFleuronDivider color="#d4a74a" size={36} opacity={0.75} />
       </div>
 
-      {/* Main Carousel Viewport */}
-      <div
-        className="top-hero-carousel-viewport"
-        ref={containerRef}
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-        onMouseDown={handleMouseDown}
-        onMouseMove={handleMouseMove}
-        onMouseUp={handleMouseUp}
-      >
-        {/* Slides Track */}
+      <div className="top-hero-gallery">
         <div
-          className="top-hero-carousel-track"
-          style={{
-            transform: transformStyle,
-            transition: isTransitioning && !isDragging ? 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)' : 'none'
-          }}
-          onTransitionEnd={handleTransitionEnd}
+          className="top-hero-carousel-viewport"
+          ref={containerRef}
+          onTouchStart={canSlide ? handleTouchStart : undefined}
+          onTouchMove={canSlide ? handleTouchMove : undefined}
+          onTouchEnd={canSlide ? handleTouchEnd : undefined}
+          onTouchCancel={canSlide ? resetDrag : undefined}
+          onMouseDown={canSlide ? handleMouseDown : undefined}
+          onMouseMove={canSlide ? handleMouseMove : undefined}
+          onMouseUp={canSlide ? handleMouseUp : undefined}
+          onMouseLeave={canSlide ? resetDrag : undefined}
         >
-          {extendedSlides.map((slide, idx) => (
-            <div
-              key={`${slide.id}-${idx}`}
-              className="top-hero-carousel-slide"
-              aria-hidden={idx !== currentIndex}
-            >
-              <a
-                href={slide.href || undefined}
-                className="top-hero-slide-link"
-                tabIndex={idx === currentIndex ? 0 : -1}
-                aria-label={`${slide.name}: ${slide.description}`}
+          {/* Slides Track */}
+          <div
+            className="top-hero-carousel-track"
+            style={{
+              transform: transformStyle,
+              transition: isTransitioning && !isDragging ? 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)' : 'none'
+            }}
+            onTransitionEnd={handleTransitionEnd}
+          >
+            {extendedSlides.map((slide, idx) => (
+              <div
+                key={`${slide.id}-${idx}`}
+                className="top-hero-carousel-slide"
+                aria-hidden={idx !== currentIndex}
               >
-                <div
-                  className="top-hero-slide-bg-glow"
-                  style={{ backgroundImage: `url(${slide.image})` }}
-                  aria-hidden="true"
-                />
-                <img
-                  {...imageProps(slide)}
-                  alt={slide.alt || slide.name}
-                  className="top-hero-image-main"
-                  loading={idx === 1 || idx === 0 ? "eager" : "lazy"}
-                  decoding="async"
-                />
-              </a>
-            </div>
-          ))}
+                <a
+                  href={slide.href || undefined}
+                  className="top-hero-slide-link"
+                  tabIndex={idx === currentIndex ? 0 : -1}
+                  aria-label={`${slide.name}: ${slide.description}`}
+                  draggable={false}
+                  onClick={(event) => {
+                    if (!event.detail || !dragged.current) return;
+                    dragged.current = false;
+                    event.preventDefault();
+                  }}
+                >
+                  <div
+                    className="top-hero-slide-bg-glow"
+                    style={{ backgroundImage: `url(${slide.image})` }}
+                    aria-hidden="true"
+                  />
+                  <img
+                    {...imageProps(slide)}
+                    alt={slide.alt || slide.name}
+                    className="top-hero-image-main"
+                    loading={idx === 1 || idx === 0 ? "eager" : "lazy"}
+                    decoding="async"
+                    draggable={false}
+                  />
+                </a>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* Previous Button */}
-        <button
-          type="button"
-          className="top-hero-nav-btn top-hero-prev-btn"
-          onClick={(e) => { e.preventDefault(); goToPrev(); }}
-          aria-label="Previous slide"
-        >
-          <ChevronLeft size={20} />
-        </button>
+        {canSlide && <div className="top-hero-controls">
+          <button
+            type="button"
+            className="top-hero-nav-btn top-hero-prev-btn"
+            onClick={goToPrev}
+            aria-label="Previous slide"
+          >
+            <ChevronLeft size={20} />
+          </button>
 
-        {/* Next Button */}
-        <button
-          type="button"
-          className="top-hero-nav-btn top-hero-next-btn"
-          onClick={(e) => { e.preventDefault(); goToNext(); }}
-          aria-label="Next slide"
-        >
-          <ChevronRight size={20} />
-        </button>
-      </div>
+          <div className="top-hero-minimal-dots" role="group" aria-label="Slide indicators">
+            {slides.map((slide, idx) => {
+              const isActive = idx === ((currentIndex - 1 + slideCount) % slideCount);
+              return (
+                <button
+                  key={slide.id}
+                  type="button"
+                  aria-current={isActive ? 'true' : undefined}
+                  aria-label={`Slide ${idx + 1}`}
+                  className={`top-hero-dot ${isActive ? 'active' : ''}`}
+                  onClick={() => {
+                    setIsTransitioning(true);
+                    setCurrentIndex(idx + 1);
+                  }}
+                />
+              );
+            })}
+          </div>
 
-      {/* Minimal Clean Dots */}
-      <div className="top-hero-minimal-dots" role="tablist" aria-label="Slide indicators">
-        {slides.map((slide, idx) => {
-          const isActive = idx === ((currentIndex - 1 + slideCount) % slideCount);
-          return (
-            <button
-              key={slide.id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              aria-label={`Slide ${idx + 1}`}
-              className={`top-hero-dot ${isActive ? 'active' : ''}`}
-              onClick={() => {
-                setIsTransitioning(true);
-                setCurrentIndex(idx + 1);
-              }}
-            />
-          );
-        })}
+          <button
+            type="button"
+            className="top-hero-nav-btn top-hero-next-btn"
+            onClick={goToNext}
+            aria-label="Next slide"
+          >
+            <ChevronRight size={20} />
+          </button>
+        </div>}
       </div>
 
       {/* Quick Action Ribbon Bar directly under carousel */}

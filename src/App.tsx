@@ -170,11 +170,12 @@ function LoadingScreen() {
 }
 
 function Header({ scrolled, onMenuToggle }: { scrolled: boolean; onMenuToggle?: (open: boolean) => void }) {
-  const { text, items } = useEditableFields();
+  const { text, items, media } = useEditableFields();
 
   const [open, setOpen] = useState(false);
   const links = items("navigation");
   const mapsUrl = text("google-maps");
+  const halalBadge = media("halal-badge");
   const toggleMenu = () => {
     const next = !open;
     setOpen(next);
@@ -195,21 +196,23 @@ function Header({ scrolled, onMenuToggle }: { scrolled: boolean; onMenuToggle?: 
           <a className="text-link" href={mapsUrl} target="_blank" rel="noreferrer">{text("get-directions")}</a>
           <a className="button button-small" href={text("link-menu")}>{text("view-menu")}{' '}<ArrowRight size={15} /></a>
         </div>
-        <button className="menu-toggle" aria-label={open ? 'Close menu' : 'Open menu'} onClick={toggleMenu}>
-          {open ? <X /> : <Menu />}
-        </button>
-      </div>
-      {open && (
-        <div className="mobile-nav">
-          {links.map(({ id, name, href }) => (
-            <a key={id} href={href} onClick={closeMenu}>
-              {name}<ArrowRight size={18} />
-            </a>
-          ))}
-          <a href={mapsUrl} target="_blank" rel="noreferrer" onClick={closeMenu}>{text("get-directions-2")}<ArrowRight size={18} />
-          </a>
+        <div className="mobile-header-actions">
+          {halalBadge.src && <a className="mobile-halal-badge" href={text("link-about")} aria-label={text("100-halal-food-certified-2")} onClick={closeMenu}>
+            <img {...halalBadge} alt="" />
+          </a>}
+          <button type="button" className="menu-toggle" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-menu" onClick={toggleMenu}>
+            {open ? <X /> : <Menu />}
+          </button>
         </div>
-      )}
+      </div>
+      <div className="mobile-nav" id="mobile-menu" hidden={!open}>
+        {links.map(({ id, name, href }) => (
+          <a key={id} href={href} onClick={closeMenu}>
+            {name}<ArrowRight size={18} />
+          </a>
+        ))}
+        <a href={mapsUrl} target="_blank" rel="noreferrer" onClick={closeMenu}>{text("get-directions-2")}<ArrowRight size={18} /></a>
+      </div>
     </header>
   );
 }
