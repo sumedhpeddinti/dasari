@@ -1,11 +1,12 @@
 import { Puck } from '@puckeditor/core';
-import { ArrowRight, ArrowUpRight, Check, Eye, EyeOff, LogOut } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Eye, EyeOff, KeyRound, LogOut } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { ApiError, jsonRequest, request, type SavedSite } from '../content/api';
 import { siteDataSchema, type SiteData } from '../content/model';
 import { puckConfig } from '../content/puck-config';
 import { SiteProvider } from '../content/SiteProvider';
 import { Inspector } from './Inspector';
+import { McpDialog } from './McpDialog';
 import '@puckeditor/core/puck.css';
 import './admin.css';
 
@@ -111,6 +112,7 @@ function Editor({ initial, onReload, onSignOut }: { initial: SavedSite; onReload
   const [message, setMessage] = useState(initial.draftAt && initial.draftAt !== initial.publishedAt ? 'Draft ready for review' : '');
   const [error, setError] = useState('');
   const [conflict, setConflict] = useState(false);
+  const [mcpOpen, setMcpOpen] = useState(false);
   const savePending = useRef(false);
   const confirmPublish = useRef<HTMLDialogElement>(null);
   const publishData = useRef<unknown>(null);
@@ -179,6 +181,9 @@ function Editor({ initial, onReload, onSignOut }: { initial: SavedSite; onReload
         if (!draftChanged || window.confirm('Reload the latest draft and discard your unsaved edits?')) void onReload();
       }}>Reload draft</button>}
       <a className="admin-control admin-live-link" href="/" target="_blank" rel="noreferrer">Live site <ArrowUpRight size={15} /></a>
+      <button type="button" className="admin-control" aria-haspopup="dialog" onClick={() => setMcpOpen(true)}>
+        <KeyRound size={15} aria-hidden="true" /> MCP
+      </button>
       <button type="button" className="admin-control" disabled={!!busy} onClick={() => void save(working, false)}>{busy === 'draft' ? 'Saving…' : 'Save draft'}</button>
       <button type="button" className="admin-primary" disabled={!!busy} onClick={() => previewPublish(working)}>{busy === 'publish' ? 'Publishing…' : 'Publish'}</button>
       <button type="button" className="admin-icon admin-logout" disabled={!!busy} onClick={() => void signOut()} aria-label="Sign out" title="Sign out"><LogOut size={18} /></button>
@@ -208,6 +213,7 @@ function Editor({ initial, onReload, onSignOut }: { initial: SavedSite; onReload
         viewports={[{ width: 390, height: 'auto', label: 'Phone' }, { width: 768, height: 'auto', label: 'Tablet' }, { width: 1440, height: 'auto', label: 'Desktop' }, { width: '100%', height: 'auto', label: 'Fit editor' }]}
       />
     </SiteProvider>
+    {mcpOpen && <McpDialog onClose={() => setMcpOpen(false)} />}
     <dialog ref={confirmPublish} className="admin-dialog">
       <h2>Publish your changes?</h2>
       <p>Visitors will see the updated landing page and menu.</p>

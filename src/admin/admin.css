@@ -173,6 +173,35 @@
 .admin-dialog h2 { font: 700 23px/1.2 'DM Sans', system-ui, sans-serif; margin: 0 0 10px; color: var(--admin-ink); }
 .admin-dialog p { color: var(--admin-muted); }
 .admin-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+.admin-mcp-dialog { width: min(510px, calc(100vw - 32px)); padding: clamp(16px, 5vw, 24px); }
+.admin-mcp-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.admin-mcp-heading h2 { margin: 0; }
+.admin-mcp-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+.admin-mcp-field label { grid-column: 1 / -1; font-size: 13px; font-weight: 700; }
+.admin-mcp-field input {
+  min-width: 0;
+  width: 100%;
+  min-height: 36px;
+  border: 1px solid var(--admin-line);
+  border-radius: 6px;
+  padding: 7px 9px;
+  background: #f5f7f3;
+  color: var(--admin-ink);
+  font: 12px/1.4 ui-monospace, monospace;
+}
+.admin-mcp-field input:focus-visible { outline: 2px solid var(--admin-focus); outline-offset: 2px; }
+.admin-mcp-field p { grid-column: 1 / -1; font-size: 13px; line-height: 1.45; }
+.admin-mcp-key-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.admin-mcp-feedback { margin-top: 14px; font-size: 13px; }
+@media (max-width: 460px) {
+  .admin-mcp-field { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+}
 @media (max-width: 660px) {
   .admin-live-link { display: none; }
   .admin-toolbar { gap: 4px; }
