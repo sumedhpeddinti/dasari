@@ -4,26 +4,17 @@ import {
   defaultFields, definitions, menuTypes, topTypes,
   type Appearance, type ContentItem, type EditableFields, type ImageField, type SiteData,
 } from './model';
+import {
+  alignmentOptions, appearanceLabels, badgeOptions, colorKeys, extrasOrderOptions, freeTextBadge,
+  hasAlignment, hasExtrasOrder, hasPlacement, itemLabels, placementOptions, type ColorKey,
+} from './editable-options';
 import { SiteBlock, SiteLayout } from './SiteBlocks';
 
 type SectionFields = EditableFields & { entries?: Slot };
 type PageFields = Omit<SiteData['root']['props'], 'sections'> & { sections: Slot };
 type SiteConfig = Config<{ components: Record<string, SectionFields>; root: PageFields }>;
 
-const appearanceLabels: Partial<Record<keyof Appearance, string>> = {
-  background: 'Background', foreground: 'Text', navigation: 'Navigation background',
-  navigationText: 'Navigation text', footer: 'Footer background', footerText: 'Footer text',
-  accent: 'Button and accent color', buttonText: 'Button text',
-  saucesBackground: 'Sauces panel background', drinksBackground: 'Drinks panel background',
-  flavorsBackground: 'Flavors panel background',
-};
-const itemLabels: Record<string, string> = {
-  name: 'Name', price: 'Price', calories: 'Calories', description: 'Description', badge: 'Badge',
-  image: 'Photo', alt: 'Image description', href: 'Link destination', icon: 'Icon', tag: 'Label',
-  included: 'Included with order', includes: 'What’s included',
-};
-
-function colorFields(keys: (keyof Appearance)[]): Fields<Appearance> {
+function colorFields(keys: ColorKey[]): Fields<Appearance> {
   return Object.fromEntries(keys.map((key) => {
     const label = appearanceLabels[key] ?? key;
     return [key, {
@@ -35,7 +26,7 @@ function colorFields(keys: (keyof Appearance)[]): Fields<Appearance> {
   }));
 }
 
-function itemFields(keys: string[], isCombo: boolean): Fields<ContentItem> {
+function itemFields(keys: string[], freeBadge: boolean): Fields<ContentItem> {
   const fields: Fields<ContentItem> = {
     id: { type: 'text', visible: false },
     name: { type: 'text', label: 'Name' },
@@ -54,10 +45,7 @@ function itemFields(keys: string[], isCombo: boolean): Fields<ContentItem> {
         fields.description = { type: 'textarea', label };
         break;
       case 'badge':
-        fields.badge = isCombo ? { type: 'text', label } : {
-          type: 'select', label,
-          options: [{ label: 'None', value: '' }, { label: 'Vegetarian', value: 'V' }, { label: 'Vegan', value: 'VE' }, { label: 'Gluten free', value: 'GF' }],
-        };
+        fields.badge = freeBadge ? { type: 'text', label } : { type: 'select', label, options: [...badgeOptions] };
         break;
       case 'included':
         fields.included = { type: 'select', label, options: [{ label: 'Included', value: true }, { label: 'Extra', value: false }] };
@@ -106,7 +94,7 @@ function editingFields(type: string): Fields<Partial<EditableFields>> {
   if (Object.keys(definition.items).length) fields.lists = {
     type: 'object', label: isRoot ? 'Navigation links' : 'Items',
     objectFields: Object.fromEntries(Object.entries(definition.items).map(([key, list]) => [key, {
-      type: 'array', label: list.label, arrayFields: itemFields(list.fields, type === 'crispy-chicken-combos' && key === 'dishes'),
+      type: 'array', label: list.label, arrayFields: itemFields(list.fields, freeTextBadge(type, key)),
       getItemSummary: (item: ContentItem) => item.name || 'New item',
       defaultItemProps: () => ({ id: crypto.randomUUID(), name: '', hidden: false }),
       max: 160,
@@ -128,33 +116,13 @@ function editingFields(type: string): Fields<Partial<EditableFields>> {
       label: field.label,
     }])),
   };
-  const placement = [
-    { label: 'Original position', value: 'default' }, { label: 'Left', value: 'left' },
-    { label: 'Right', value: 'right' }, { label: 'Above the text', value: 'top' },
-  ];
-  const colors: (keyof Appearance)[] = isRoot
-    ? ['background', 'foreground', 'navigation', 'navigationText', 'footer', 'footerText', 'accent', 'buttonText']
-    : ['background', 'foreground'];
-  if (type === 'curry-bowls') colors.push('accent', 'saucesBackground', 'drinksBackground');
-  if (type === 'crispy-chicken-combos') colors.push('accent', 'flavorsBackground');
   fields.appearance = {
     type: 'object', label: 'Appearance',
     objectFields: {
-      ...colorFields(colors),
-      ...(['about', 'food-banner', 'rotisserie', 'curry-bowls', 'crispy-chicken-combos', 'photo-section'].includes(type) ? {
-        placement: { type: 'select', label: 'Image placement', options: placement },
-      } : {}),
-      ...(type === 'curry-bowls' ? {
-        extrasOrder: { type: 'select', label: 'Sauces and drinks order', options: [
-          { label: 'Sauces first', value: 'sauces-first' }, { label: 'Drinks first', value: 'drinks-first' },
-        ] },
-      } : {}),
-      ...(['hero', 'intro', 'about', 'photo-section'].includes(type) ? {
-        alignment: { type: 'select', label: 'Text alignment', options: [
-          { label: 'Original alignment', value: 'default' }, { label: 'Left', value: 'left' },
-          { label: 'Centered', value: 'center' }, { label: 'Right', value: 'right' },
-        ] },
-      } : {}),
+      ...colorFields(colorKeys(type)),
+      ...(hasPlacement(type) ? { placement: { type: 'select', label: 'Image placement', options: [...placementOptions] } } : {}),
+      ...(hasExtrasOrder(type) ? { extrasOrder: { type: 'select', label: 'Sauces and drinks order', options: [...extrasOrderOptions] } } : {}),
+      ...(hasAlignment(type) ? { alignment: { type: 'select', label: 'Text alignment', options: [...alignmentOptions] } } : {}),
     },
   };
   return fields;
