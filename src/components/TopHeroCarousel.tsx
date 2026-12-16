@@ -151,14 +151,11 @@ function Carousel({ slides, text }: { slides: ContentItem[]; text: (key: string)
         if (!isDragging) setIsPaused(false);
       }}
     >
-      {/* Background ambient lighting */}
-      <div className="top-hero-ambient-glow" aria-hidden="true" />
-
       {/* Section Head for Second Section */}
       <div className="top-hero-section-head">
         <p className="eyebrow top-hero-head-eyebrow">{text("featured-highlights-amp-specials")}</p>
         <h2 className="top-hero-head-title">{text("fresh-off-the-spit-amp")}{' '}<i>{text("tandoor")}</i></h2>
-        <FloralFleuronDivider color="#d4a74a" size={36} opacity={0.75} />
+        <FloralFleuronDivider color="#9c3f1d" size={36} opacity={0.75} />
       </div>
 
       <div className="top-hero-gallery">
@@ -201,11 +198,6 @@ function Carousel({ slides, text }: { slides: ContentItem[]; text: (key: string)
                     event.preventDefault();
                   }}
                 >
-                  <div
-                    className="top-hero-slide-bg-glow"
-                    style={{ backgroundImage: `url(${slide.image})` }}
-                    aria-hidden="true"
-                  />
                   <img
                     {...imageProps(slide)}
                     alt={slide.alt || slide.name}
