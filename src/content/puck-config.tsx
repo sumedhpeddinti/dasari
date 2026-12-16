@@ -2,12 +2,12 @@ import type { ComponentConfig, Config, Fields, Slot } from '@puckeditor/core';
 import { ColorField, MediaField } from '../admin/MediaField';
 import {
   defaultFields, definitions, menuTypes, topTypes,
-  type Appearance, type ContentItem, type EditableFields, type ImageField,
+  type Appearance, type ContentItem, type EditableFields, type ImageField, type SiteData,
 } from './model';
 import { SiteBlock, SiteLayout } from './SiteBlocks';
 
 type SectionFields = EditableFields & { entries?: Slot };
-type PageFields = EditableFields & { sections: Slot; sectionOrderVersion?: 1 };
+type PageFields = Omit<SiteData['root']['props'], 'sections'> & { sections: Slot };
 type SiteConfig = Config<{ components: Record<string, SectionFields>; root: PageFields }>;
 
 const appearanceLabels: Partial<Record<keyof Appearance, string>> = {
@@ -186,7 +186,7 @@ export const puckConfig: SiteConfig = {
   root: {
     label: 'Site settings',
     fields: { ...editingFields('site') as Fields<EditableFields>, sections: { type: 'slot', allow: topTypes } },
-    defaultProps: { ...defaultFields('site'), sections: [], sectionOrderVersion: 1 },
+    defaultProps: { ...defaultFields('site'), sections: [], sectionOrderVersion: 2 },
     render: ({ sections: Sections, ...saved }) => (
       <SiteLayout fields={saved}><Sections minEmptyHeight={144} /></SiteLayout>
     ),

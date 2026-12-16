@@ -92,7 +92,7 @@ export const siteDataSchema = z.object({
   root: z.object({
     props: editableFieldsSchema.extend({
       sections: z.array(menuComponent).max(45),
-      sectionOrderVersion: z.literal(1).optional(),
+      sectionOrderVersion: z.literal([1, 2]).optional(),
     }),
   }),
   content: z.array(z.never()).length(0),
@@ -200,7 +200,7 @@ export function defaultSite(): SiteData {
       },
     };
   }
-  return { content: [], root: { props: { ...defaultFields('site'), sections: sectionOrder.top.map(section), sectionOrderVersion: 1 } } };
+  return { content: [], root: { props: { ...defaultFields('site'), sections: sectionOrder.top.map(section), sectionOrderVersion: 2 } } };
 }
 
 const retiredMenuCopy: Record<string, Record<string, string>> = {
@@ -257,13 +257,16 @@ export function upgradeMenuContent(data: SiteData): SiteData {
 
   const props = data.root.props;
   const sections = props.sections.map(upgrade);
-  const previousDefaultOrder = ['hero', 'highlights', 'intro', 'popular', 'curry-bowls', 'menu', 'about', 'location'];
-  if (!props.sectionOrderVersion && sections.length === previousDefaultOrder.length
-    && sections.every(({ type }, index) => type === previousDefaultOrder[index])) {
-    const [bowls] = sections.splice(4, 1);
-    sections.splice(1, 0, bowls);
+  const previousDefaultOrders = [
+    ['hero', 'highlights', 'intro', 'popular', 'curry-bowls', 'menu', 'about', 'location'],
+    ['hero', 'curry-bowls', 'highlights', 'intro', 'popular', 'menu', 'about', 'location'],
+  ];
+  if (props.sectionOrderVersion !== 2 && previousDefaultOrders.some((order) =>
+    sections.length === order.length && sections.every(({ type }, index) => type === order[index]))) {
+    const [bowls] = sections.splice(sections.findIndex(({ type }) => type === 'curry-bowls'), 1);
+    sections.splice(2, 0, bowls);
   }
-  return { ...data, root: { props: { ...props, sections, sectionOrderVersion: 1 } } };
+  return { ...data, root: { props: { ...props, sections, sectionOrderVersion: 2 } } };
 }
 
 export function walkBlocks(data: SiteData): BlockData[] {
